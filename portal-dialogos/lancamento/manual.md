@@ -1,6 +1,6 @@
 ## Dia do lançamento (11 de dezembro de 2026)
 
-Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 22/11/2026, 22h55. Abaixo, o mesmo roteiro.
+Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 30/11/2026. Abaixo, o mesmo roteiro.
 
 ### Até quarta, 09/12: preparação
 
@@ -39,7 +39,7 @@ Começar às 7h, nesta ordem. Não pular etapas.
 - [ ] **8h40 · Cookies no domínio definitivo.** Complianz › Assistente › Varredura do site: Iniciar (autenticar de novo, agora no domínio definitivo) e Examinar. Cookiedatabase.org: Sincronizar. Limpar o cache. *Como conferir:* Janela anônima: o banner aparece; "Preferências de cookies" no rodapé reabre o banner. *Se der errado:* Banner não aparece: limpar o cache e testar de novo; persistindo, Complianz › Banner de consentimento e conferir se está ativado.
 - [ ] **8h50 · Medição.** GTM › Visualizar com https://dialogosestruturantes.com.br. GA4 › Relatórios › Tempo real. *Como conferir:* Antes de aceitar: consentimento denied. Depois de aceitar: granted, e a visita aparece no Tempo real do GA4. *Se der errado:* Nada no Tempo real: conferir se o contêiner GTM-MNKNGL3X foi publicado e se o Complianz está com o ID certo.
 - [ ] **9h00 · Newsletter e RD.** Inscrever um e-mail de teste no portal (rodapé ou página Newsletter). No RD, conferir o contato com a conversão newsletter-portal. Agendar ou disparar a newsletter da estreia para o segmento Newsletter do portal. *Como conferir:* Contato de teste no RD; newsletter enviada; links abrem o portal. *Se der errado:* Inscrição não chegou: Configurações › Portal › "Último erro do RD". As inscrições ficam guardadas em Ferramentas › Inscritos da newsletter e podem ser reenviadas pelo botão "Enviar ao RD as inscrições pendentes".
-- [ ] **9h10 · Volta da equipe e divulgação.** Avisar a equipe que o painel está liberado, agora em dialogosestruturantes.com.br/wp-admin. Trocar o link da bio do Instagram e do LinkedIn para o portal. *Como conferir:* Equipe consegue entrar com verificação em duas etapas.
+- [ ] **9h10 · Volta da equipe e divulgação.** Avisar a equipe que a Redação está liberada, agora em dialogosestruturantes.com.br/entrar. Trocar o link da bio do Instagram e do LinkedIn para o portal. *Como conferir:* Equipe consegue entrar com verificação em duas etapas.
 
 ### De 12/12 a 18/12: primeira semana
 

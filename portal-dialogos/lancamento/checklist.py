@@ -5,7 +5,7 @@ Edite só este arquivo e rode:  python3 gerar.py
 Isso gera index.html (página no GitHub) e manual.md (texto para o manual).
 """
 
-ATUALIZADO = '22/11/2026, 22h55'
+ATUALIZADO = '30/11/2026'
 LANCAMENTO = 'sexta-feira, 11 de dezembro de 2026'
 
 # Valores de DNS atuais (para conferir e para voltar atrás, se preciso).
@@ -154,7 +154,7 @@ FASES = [
          'Contato de teste no RD; newsletter enviada; links abrem o portal.',
          'Inscrição não chegou: Configurações › Portal › "Último erro do RD". As inscrições ficam guardadas em Ferramentas › Inscritos da newsletter e podem ser reenviadas pelo botão "Enviar ao RD as inscrições pendentes".'),
         ('d13', '9h10 · Volta da equipe e divulgação',
-         ['Avisar a equipe que o painel está liberado, agora em dialogosestruturantes.com.br/wp-admin.',
+         ['Avisar a equipe que a Redação está liberada, agora em dialogosestruturantes.com.br/entrar.',
           'Trocar o link da bio do Instagram e do LinkedIn para o portal.'],
          'Equipe consegue entrar com verificação em duas etapas.',
          ''),
@@ -192,5 +192,6 @@ MUDANCAS = [
     ('22/11/2026', 'Checklist criado. Lançamento definido para 11/12, dia do evento do II Prêmio.'),
     ('22/11/2026', 'Incluídos os itens do GA4: evento principal minuta_inscricao (marcar a partir de 23/11) e configurações da propriedade.'),
     ('22/11/2026', 'Retirado o popup do II Prêmio: não haverá popup do evento.'),
+    ('30/11/2026', 'Redação no portal: login em /entrar, matérias em /redacao. Equipe editorial usa a Redação; só administradores veem o painel do WordPress.'),
     ('22/11/2026', 'Levantados os endereços da LP: só / e /old-home. Redirecionamento do dia 11 reduzido a /old-home (ou nenhum, se a página for apagada no Framer).'),
 ]
