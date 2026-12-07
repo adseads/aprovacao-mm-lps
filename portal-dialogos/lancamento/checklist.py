@@ -5,7 +5,7 @@ Edite só este arquivo e rode:  python3 gerar.py
 Isso gera index.html (página no GitHub) e manual.md (texto para o manual).
 """
 
-ATUALIZADO = '30/11/2026'
+ATUALIZADO = '06/12/2026'
 LANCAMENTO = 'sexta-feira, 11 de dezembro de 2026'
 
 # Valores de DNS atuais (para conferir e para voltar atrás, se preciso).
@@ -62,10 +62,17 @@ FASES = [
           'Medição otimizada sem Interações com formulários e sem Engajamento com vídeo.'],
          'GA4 › Administrador: cada item conferido na tela correspondente.',
          ''),
-        ('a5', 'Decidir os anúncios do lançamento',
-         ['Em Configurações › Portal, definir se os anúncios ficam Desligados ou em Prévia no dia 11.',
-          'Sem a conta do Ad Manager, o recomendado é Desligado.'],
-         'Abrir uma matéria numa janela anônima e ver se aparecem ou não os espaços cinza de "Publicidade".',
+        ('a5', 'Anúncios no lançamento: Desligados',
+         ['Redação › Anúncios › Situação: Desligados (portal sem anúncios). Salvar e limpar o cache.',
+          'Quando houver peça cadastrada (interna ou do Ad Manager), trocar para No ar: só os espaços com peça aparecem.',
+          'Nunca deixar em Prévia depois do lançamento: a Prévia mostra caixas cinza numeradas para todos os leitores.'],
+         'Abrir uma matéria e a capa numa janela anônima: nenhum "Publicidade" na página.',
+         'Ainda aparece "Publicidade": limpar o cache (losango › Limpar tudo) e abrir de novo na janela anônima.'),
+        ('a6', 'Autores com foto',
+         ['Redação › Autores: conferir se cada articulista da 7ª edição tem foto, cargo e mini currículo.',
+          'Quem estiver com "?" na coluna da foto: clicar no nome, Escolher foto, Salvar.',
+          'Matérias com mais de um autor: abrir na Redação e escolher o Autor 2 (e o 3, se houver).'],
+         'Abrir cada artigo de opinião numa janela anônima: as fotos aparecem no topo, sem a silhueta cinza.',
          ''),
     ]),
     ('vespera', 'Quinta, 10/12: véspera', 'Ajustes que encurtam a troca do dia seguinte.', [
@@ -193,5 +200,6 @@ MUDANCAS = [
     ('22/11/2026', 'Incluídos os itens do GA4: evento principal minuta_inscricao (marcar a partir de 23/11) e configurações da propriedade.'),
     ('22/11/2026', 'Retirado o popup do II Prêmio: não haverá popup do evento.'),
     ('30/11/2026', 'Redação no portal: login em /entrar, matérias em /redacao. Equipe editorial usa a Redação; só administradores veem o painel do WordPress.'),
+    ('06/12/2026', 'Ajustes do documento da editora (tema 0.2.0 e plugin 0.3.0): até 3 autores com foto, caixa de autor do pé retirada, No Direito virou No Judiciário, capa sem matérias repetidas, termo do texto ligado ao quadro. Anúncios: posições numeradas cadastradas na Redação, com situação Desligados / Prévia / No ar. Itens a5 e a6 atualizados.'),
     ('22/11/2026', 'Levantados os endereços da LP: só / e /old-home. Redirecionamento do dia 11 reduzido a /old-home (ou nenhum, se a página for apagada no Framer).'),
 ]

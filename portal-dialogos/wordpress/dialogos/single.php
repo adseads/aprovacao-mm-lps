@@ -10,9 +10,10 @@ $post_id = get_the_ID();
 $modelo  = dt_modelo();
 $ed      = dt_ed();
 $ed_cls  = dt_ed_classe( $ed );
-$autor   = (int) get_the_author_meta( 'ID' );
-$nome    = get_the_author();
-$bio     = get_the_author_meta( 'description' ) ?: dt_cargo_autor( $autor );
+$autores = dt_autores_ids();
+$autor   = (int) ( $autores[0] ?? get_the_author_meta( 'ID' ) );
+$nome    = dt_nomes_autores();
+$bio     = get_the_author_meta( 'description', $autor ) ?: dt_cargo_autor( $autor );
 $chapeu  = dt_campo( 'dp_chapeu' );
 $fina    = dt_linha_fina();
 $palavras = str_word_count( wp_strip_all_tags( get_the_content() ) );
@@ -20,6 +21,7 @@ $leitura = max( 1, (int) round( $palavras / 200 ) );
 
 $conteudo = apply_filters( 'the_content', get_the_content() );
 $conteudo = preg_replace( '~<p(?: class="([^"]*)")?>(?=\s*[A-Za-zÀ-ú“"])~u', '<p class="$1 abre">', $conteudo, 1 );
+$conteudo = dt_ligar_quadros( $conteudo );
 
 // Entenda: numera os intertítulos e monta o índice
 $indice = '';
@@ -53,7 +55,6 @@ foreach ( get_the_category() as $c ) {
 }
 if ( $etq ) $etiquetas = '<div class="fim-artigo"><ul class="etiquetas ' . esc_attr( $ed_cls ) . '">' . $etq . '</ul></div>';
 
-$caixa_autor = '<div class="autor-box">' . dt_retrato( $autor, $ed ) . '<div><b>' . esc_html( $nome ) . '</b><p>' . esc_html( $bio ) . '</p><a href="' . esc_url( get_author_posts_url( $autor ) ) . '" data-componente="autor" data-posicao="fim">Ver todos os textos</a></div></div>';
 
 $lateral = '<aside class="lateral" aria-label="Mais conteúdo e publicidade">'
 	. ( $indice ? '<nav class="indice caixa" aria-labelledby="ix-h"><h3 id="ix-h">Nesta página</h3><ol>' . $indice . '</ol></nav>' : '' )
@@ -94,13 +95,19 @@ if ( $modelo === 'opiniao' ) :
 	$lista_outros = '';
 	foreach ( $outros as $i => $o ) {
 		$lista_outros .= sprintf( '<a class="%s" href="%s" data-componente="outros-artigos" data-posicao="%d">%s<span><span class="h4 t">%s</span><small>%s</small></span></a>',
-			esc_attr( dt_ed_classe( dt_ed( $o ) ) ), esc_url( get_permalink( $o ) ), $i + 1, dt_retrato( $o->post_author, dt_ed( $o ) ), esc_html( get_the_title( $o ) ), esc_html( get_the_author_meta( 'display_name', $o->post_author ) ) );
+			esc_attr( dt_ed_classe( dt_ed( $o ) ) ), esc_url( get_permalink( $o ) ), $i + 1, dt_retrato( $o->post_author, dt_ed( $o ) ), esc_html( get_the_title( $o ) ), esc_html( dt_nomes_autores( $o ) ) );
 	}
 	?>
 	<article class="<?php echo esc_attr( $ed_cls ); ?>"><div class="wrap">
 		<div class="op-cab">
+			<?php if ( count( $autores ) > 1 ) : ?>
+			<div class="autor-op varios n<?php echo count( $autores ); ?>"><?php foreach ( $autores as $a ) : $cargo = dt_cargo_autor( $a ); ?>
+				<a class="autor-op-p" href="<?php echo esc_url( get_author_posts_url( $a ) ); ?>" data-componente="autor" data-posicao="topo"><?php echo dt_retrato( $a, $ed ); // phpcs:ignore ?><b><?php echo esc_html( get_the_author_meta( 'display_name', $a ) ); ?></b><?php if ( $cargo ) : ?><small><?php echo esc_html( $cargo ); ?></small><?php endif; ?></a>
+			<?php endforeach; ?></div>
+			<?php else : ?>
 			<div class="autor-op"><?php echo dt_retrato( $autor, $ed ); // phpcs:ignore ?><div><b><?php echo esc_html( $nome ); ?></b><p><?php echo esc_html( $bio ); ?></p></div></div>
-			<div><p style="margin:0 0 18px"><?php echo dt_selo( $ed ); // phpcs:ignore ?></p><span class="chapeu laranja">Opinião</span><h1 class="h1"><?php the_title(); ?></h1><?php if ( $fina ) : ?><p class="fina" style="margin:0"><?php echo esc_html( $fina ); ?></p><?php endif; ?><span class="por">Por <?php echo esc_html( $nome ); ?></span></div>
+			<?php endif; ?>
+			<div><p style="margin:0 0 18px"><?php echo dt_selo( $ed ); // phpcs:ignore ?></p><span class="chapeu laranja">Opinião</span><h1 class="h1"><?php the_title(); ?></h1><?php if ( $fina ) : ?><p class="fina" style="margin:0"><?php echo esc_html( $fina ); ?></p><?php endif; ?><span class="por">Por <?php echo dt_nomes_autores_links( null, 'topo' ); // phpcs:ignore ?></span></div>
 		</div>
 		<div class="art-meta" style="margin-top:0;border-top:0"><?php echo $meta(); // phpcs:ignore ?></div>
 	</div>
@@ -134,7 +141,7 @@ $rotulo = $modelo === 'explicador' ? 'Entenda' : ( $modelo === 'materia_video' ?
 		<?php if ( $rotulo ) : ?><span class="chapeu laranja"><?php echo esc_html( $rotulo ); ?></span><?php endif; ?>
 		<h1 class="h1"><?php the_title(); ?></h1>
 		<?php if ( $fina ) : ?><p class="fina"><?php echo esc_html( $fina ); ?></p><?php endif; ?>
-		<a class="assina" href="<?php echo esc_url( get_author_posts_url( $autor ) ); ?>"><?php echo esc_html( $nome ); ?></a>
+		<span class="assina"><?php echo dt_nomes_autores_links( null, 'topo' ); // phpcs:ignore ?></span>
 	</header>
 	<div class="art-meta"><?php echo $meta(); // phpcs:ignore ?></div>
 </div>
@@ -146,7 +153,7 @@ $rotulo = $modelo === 'explicador' ? 'Entenda' : ( $modelo === 'materia_video' ?
 	}
 	echo $conteudo; // phpcs:ignore
 	?>
-</div><?php echo $etiquetas . $caixa_autor; // phpcs:ignore ?></div>
+</div><?php echo $etiquetas; // phpcs:ignore ?></div>
 <?php echo $lateral; // phpcs:ignore ?>
 </div>
 </article>

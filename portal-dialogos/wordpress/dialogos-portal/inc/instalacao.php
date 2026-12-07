@@ -13,7 +13,7 @@ function dp_editorias_padrao() {
 		'agro'       => 'Agro',
 		'regulacao'  => 'Regulação',
 		'tributos'   => 'Tributos',
-		'no-direito' => 'No Direito',
+		'no-judiciario' => 'No Judiciário',
 	);
 }
 

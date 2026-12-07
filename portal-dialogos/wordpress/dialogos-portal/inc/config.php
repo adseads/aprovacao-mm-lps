@@ -14,6 +14,7 @@ function dp_config_padrao() {
 		'nivel_home'       => 'equilibrada',
 		'trava_densidade'  => '1',
 		'gtm_id'           => '',
+		'gam_rede'         => '',
 		'nome_newsletter'  => 'A Minuta',
 		'disparo_newsletter' => 'rd',
 		'rd_api_key'       => '',
@@ -40,6 +41,10 @@ add_action( 'admin_init', function () {
 			$out = array();
 			foreach ( $p as $k => $padrao ) {
 				$out[ $k ] = isset( $v[ $k ] ) ? sanitize_text_field( wp_unslash( $v[ $k ] ) ) : ( $k === 'trava_densidade' ? '0' : $padrao );
+			}
+			$out['gam_rede'] = preg_replace( '/[^0-9,]/', '', $out['gam_rede'] );
+			if ( ! in_array( $out['anuncios_modo'], array( 'desligado', 'previa', 'ativo' ), true ) ) {
+				$out['anuncios_modo'] = 'previa';
 			}
 			if ( $out['gtm_id'] && ! preg_match( '/^GTM-[A-Z0-9]+$/', $out['gtm_id'] ) ) {
 				add_settings_error( 'dialogos_portal', 'gtm', 'O ID do GTM deve ter o formato GTM-XXXXXXX.' );
@@ -73,8 +78,10 @@ function dp_tela_config() {
 			</table>
 			<h2>Anúncios</h2>
 			<table class="form-table">
-				<tr><th>Modo</th><td><?php $sel( 'anuncios_modo', array( 'desligado' => 'Desligado (nenhum espaço aparece)', 'previa' => 'Prévia (caixas cinza nos espaços)' ) ); ?>
-					<p class="description">A ligação com o Google Ad Manager entra na próxima versão do plugin.</p></td></tr>
+				<tr><th>Situação</th><td><?php $sel( 'anuncios_modo', array( 'desligado' => 'Desligados (portal sem nenhum anúncio)', 'previa' => 'Prévia (espaços numerados para todos)', 'ativo' => 'No ar (só os anúncios cadastrados)' ) ); ?>
+					<p class="description">As peças de cada posição são cadastradas na Redação, em <a href="<?php echo esc_url( home_url( '/redacao/anuncios/' ) ); ?>">Anúncios</a>.</p></td></tr>
+				<tr><th>Código da rede no Google Ad Manager</th><td><input type="text" class="regular-text" name="dialogos_portal[gam_rede]" value="<?php echo esc_attr( $c['gam_rede'] ); ?>" placeholder="21234567890">
+					<p class="description">Ad Manager › Administrador › Configurações globais › Código da rede.</p></td></tr>
 				<tr><th>Nível padrão das matérias</th><td><?php $sel( 'nivel_padrao', $niveis ); ?><p class="description">Usado quando a matéria não escolhe um nível.</p></td></tr>
 				<tr><th>Trava de densidade</th><td><label><input type="checkbox" name="dialogos_portal[trava_densidade]" value="1" <?php checked( $c['trava_densidade'], '1' ); ?>> Retirar anúncios do fim da página quando a densidade passar de 45% no computador ou 28% no celular</label>
 					<p class="description">Protege o site do bloqueio de anúncios do Chrome (Better Ads Standards). Recomendado deixar ligada.</p></td></tr>

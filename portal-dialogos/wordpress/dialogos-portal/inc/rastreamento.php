@@ -38,7 +38,7 @@ function dp_tipo_pagina() {
  * Nível de anúncios da página: leve, equilibrada, intensiva, hard ou nenhum.
  */
 function dp_nivel_anuncios() {
-	if ( dp_config( 'anuncios_modo' ) === 'desligado' ) return 'nenhum';
+	if ( dp_config( 'anuncios_modo' ) === 'desligado' && ! dp_ver_posicoes() ) return 'nenhum';
 	$tipo = dp_tipo_pagina();
 	if ( in_array( $tipo, array( 'parceiro', 'newsletter', 'institucional' ), true ) ) return 'nenhum';
 	if ( in_array( $tipo, array( 'busca', '404' ), true ) ) return 'leve';

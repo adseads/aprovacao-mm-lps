@@ -11,7 +11,7 @@ function dt_bloco_manchete( $manchete, $classe = 'manchete' ) {
 	return sprintf(
 		'<a href="%s" data-componente="manchete" data-posicao="1" data-conteudo-id="%s"><div class="foto">%s%s</div><div class="txt"><h1 class="h-manchete t">%s</h1><p class="fina">%s</p><span class="assina">%s</span></div></a>',
 		esc_url( get_permalink( $manchete ) ), esc_attr( $manchete->post_name ), dt_img( $manchete, 'dt-capa', '', true ), dt_selo( $ed ),
-		esc_html( get_the_title( $manchete ) ), esc_html( dt_linha_fina( $manchete ) ), esc_html( get_the_author_meta( 'display_name', $manchete->post_author ) )
+		esc_html( get_the_title( $manchete ) ), esc_html( dt_linha_fina( $manchete ) ), esc_html( dt_nomes_autores( $manchete ) )
 	);
 }
 
@@ -20,7 +20,7 @@ function dt_opinioes( $quantidade, $formato = 'v1' ) {
 	$h = '';
 	foreach ( $q as $i => $p ) {
 		$ed = dt_ed( $p );
-		$nome = get_the_author_meta( 'display_name', $p->post_author );
+		$nome = dt_nomes_autores( $p );
 		$h .= sprintf( '<a class="%s" href="%s" data-componente="opiniao" data-posicao="%d" data-conteudo-id="%s">%s<span>%s</span></a>',
 			esc_attr( dt_ed_classe( $ed ) ), esc_url( get_permalink( $p ) ), $i + 1, esc_attr( $p->post_name ), dt_retrato( $p->post_author, $ed ),
 			$formato === 'v1'

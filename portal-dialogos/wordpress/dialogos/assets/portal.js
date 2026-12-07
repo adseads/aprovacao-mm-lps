@@ -17,6 +17,9 @@
     if (el && el.dataset.componente !== 'anuncio') {
       ev('clique_conteudo', {componente:el.dataset.componente, posicao:el.dataset.posicao||''});
     }
+    // Clique em anúncio interno (imagem com link cadastrada na Redação)
+    var an = e.target.closest('a[data-anuncio]');
+    if (an) { ev('anuncio_clique', {posicao:an.dataset.anuncio}); }
     var cp = e.target.closest('[data-copiar]');
     if (cp) { e.preventDefault(); try { navigator.clipboard.writeText(cp.href); cp.setAttribute('aria-label','Link copiado'); } catch(x){} }
     var ck = e.target.closest('[data-preferencias-cookies]');
@@ -80,14 +83,26 @@
 
 (function(){
   if (document.body.classList.contains('sem-anuncios')) return;
+  var ADS = (window.DT && window.DT.ads) || {}, cont = 0;
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  // Monta o anúncio extra do Hard: a peça cadastrada para o grupo; sem peça, a caixa numerada (prévia) ou nada (anúncios no ar).
   function bloco(w, h, pos, cls){
+    var g = pos.replace(/-\d+$/, ''), peca = (ADS.pecas || {})[g], rot = (ADS.rotulos || {})[g] || '';
+    if (!peca && !ADS.vagas) return null;
     var d = document.createElement('div');
-    d.className = 'ad nv-hard ' + (cls||''); d.dataset.componente = 'anuncio'; d.dataset.posicao = pos; d.dataset.hard = '1';
-    d.innerHTML = '<span class="ad-label">Publicidade</span>' + (w >= 728
-      ? '<div class="ad-box ad-wide" style="--ar:'+w+'/'+h+';--mw:'+w+'px"><span class="d">'+w+' × '+h+'</span><span class="m">320 × 100</span></div>'
-      : '<div class="ad-box" style="aspect-ratio:'+w+'/'+h+';max-width:'+w+'px">'+w+' × '+h+'</div>');
+    d.className = 'ad nv-hard ' + (cls||'') + (peca ? ' tem-peca' : ''); d.dataset.componente = 'anuncio'; d.dataset.posicao = pos; d.dataset.hard = '1';
+    var n = rot ? '<b class="ad-n">' + esc(rot.split(' · ')[0]) + '</b>' : '', nome = rot ? '<span class="ad-nome">' + esc(rot.split(' · ').slice(1).join(' · ')) + '</span>' : '';
+    if (peca) {
+      d.innerHTML = '<span class="ad-label">Publicidade</span>' + (ADS.numeros ? '<span class="ad-num">' + esc(rot) + '</span>' : '');
+      d.appendChild(document.createRange().createContextualFragment(peca.replace(/__N__/g, String(++cont))));
+    } else {
+      d.innerHTML = '<span class="ad-label">Publicidade</span>' + (w >= 728
+        ? '<div class="ad-box ad-wide" style="--ar:'+w+'/'+h+';--mw:'+w+'px"><span class="d">'+n+nome+'<span class="ad-tam">'+w+' × '+h+'</span></span><span class="m">'+n+'<span class="ad-tam">320 × 100</span></span></div>'
+        : '<div class="ad-box" style="aspect-ratio:'+w+'/'+h+';max-width:'+w+'px">'+n+nome+'<span class="ad-tam">'+w+' × '+h+'</span></div>');
+    }
     return d;
   }
+  function por(ref, el){ if (el) { ref.after(el); if (window.dtGam) window.dtGam(el); } }
   // 1. texto: um anúncio a cada 2 parágrafos no computador e a cada 5 no celular (limite de 30% de densidade), sem encostar em outro anúncio
   document.querySelectorAll('.texto').forEach(function(t){
     var passo = window.innerWidth <= 820 ? 5 : 2, n = 0, k = 0;
@@ -95,20 +110,21 @@
       n++;
       var prox = el.nextElementSibling;
       if (n % passo === 0 && prox && !prox.classList.contains('ad') && !(el.previousElementSibling||{classList:{contains:function(){return false}}}).classList.contains('ad'))
-        el.after(bloco(300, 250, 'hard-inline-' + (++k), 'ad-inline'));
+        por(el, bloco(300, 250, 'hard-inline-' + (++k), 'ad-inline'));
     });
   });
   // 2. lateral: mais um 300x250 depois do primeiro bloco e um 300x600 no fim
   document.querySelectorAll('.com-lateral > aside, .trio > aside').forEach(function(a, i){
     var primeiro = a.firstElementChild;
-    if (primeiro) primeiro.after(bloco(300, 250, 'hard-lateral-' + (i+1)));
-    (a.querySelector('.gruda') || a).appendChild(bloco(300, 600, 'hard-half-' + (i+1)));
+    if (primeiro) por(primeiro, bloco(300, 250, 'hard-lateral-' + (i+1)));
+    var meia = bloco(300, 600, 'hard-half-' + (i+1));
+    if (meia) { (a.querySelector('.gruda') || a).appendChild(meia); if (window.dtGam) window.dtGam(meia); }
   });
   // 3. listas: um anúncio a cada 2 itens
   ['.item', '.linha-ev', '.ep', '.lista-linha', '.capa'].forEach(function(sel){
     var itens = document.querySelectorAll('main ' + sel);
     itens.forEach(function(it, i){
-      if ((i + 1) % 2 === 0 && i < itens.length - 1) { var b = bloco(728, 90, 'hard-lista-' + (i+1), 'ad-hard-lista'); it.after(b); }
+      if ((i + 1) % 2 === 0 && i < itens.length - 1) por(it, bloco(728, 90, 'hard-lista-' + (i+1), 'ad-hard-lista'));
     });
   });
   // 4. home e páginas de vitrine: faixa entre as seções principais
@@ -117,7 +133,8 @@
     secoes.forEach(function(sec, i){
       var prox = sec.nextElementSibling;
       if (i > 0 && i < secoes.length - 1 && prox && !prox.classList.contains('ad-faixa')) {
-        var w = document.createElement('div'); w.className = 'ad-faixa wrap nv-hard'; w.appendChild(bloco(970, 90, 'hard-entre-' + i)); sec.after(w);
+        var b = bloco(970, 90, 'hard-entre-' + i);
+        if (b) { var w = document.createElement('div'); w.className = 'ad-faixa wrap nv-hard'; w.appendChild(b); sec.after(w); if (window.dtGam) window.dtGam(w); }
       }
     });
   }

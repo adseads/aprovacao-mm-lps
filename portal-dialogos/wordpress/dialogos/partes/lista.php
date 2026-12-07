@@ -12,7 +12,7 @@ if ( have_posts() ) {
 		if ( $i === 1 && ! is_paged() && empty( $sem_destaque ) ) {
 			$p = get_post();
 			$lista_html .= sprintf( '<a class="lead-ed" href="%s" data-componente="destaque-lista" data-posicao="1" data-conteudo-id="%s">%s<span><span class="chapeu">%s</span><span class="h2 t" style="display:block">%s</span><p class="resumo">%s</p><span class="assina" style="margin-top:12px">%s</span></span></a>',
-				esc_url( get_permalink() ), esc_attr( $p->post_name ), dt_img( $p, 'dt-capa', '', true ), esc_html( dt_rotulo( $p ) ), esc_html( get_the_title() ), esc_html( dt_linha_fina( $p ) ), esc_html( get_the_author() ) );
+				esc_url( get_permalink() ), esc_attr( $p->post_name ), dt_img( $p, 'dt-capa', '', true ), esc_html( dt_rotulo( $p ) ), esc_html( get_the_title() ), esc_html( dt_linha_fina( $p ) ), esc_html( dt_nomes_autores( $p ) ) );
 			continue;
 		}
 		$lista_html .= dt_item( get_post(), 'lista-' . $i );

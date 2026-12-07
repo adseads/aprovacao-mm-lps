@@ -20,8 +20,9 @@ function dt_ed_mapa() {
 		'agro'       => array( 'Agro', 'agro', 'agro' ),
 		'regulacao'  => array( 'Regulação', 'regulacao', 'regulacao' ),
 		'tributos'   => array( 'Radar Tributário', 'tributos', 'tributos' ),
-		'no-direito' => array( 'No Direito', 'direito', 'direito' ),
-		'direito'    => array( 'No Direito', 'direito', 'direito' ),
+		'no-judiciario' => array( 'No Judiciário', 'direito', 'direito' ),
+		'no-direito' => array( 'No Judiciário', 'direito', 'direito' ),
+		'direito'    => array( 'No Judiciário', 'direito', 'direito' ),
 		'eventos'    => array( 'Eventos', 'eventos', 'eventos' ),
 		'podcast'    => array( 'Podcast', 'podcast', 'podcast' ),
 	);
@@ -148,11 +149,35 @@ function dt_item( $post, $pos, $comp = 'lista' ) {
 		'<a class="item %s" href="%s" data-componente="%s" data-posicao="%s" data-conteudo-id="%s">%s<span><span class="chapeu">%s</span><span class="h3 t">%s</span><span class="resumo" style="display:block">%s</span><span class="meta">%s | %s</span></span></a>',
 		dt_ed_classe( dt_ed( $post ) ), esc_url( get_permalink( $post ) ), esc_attr( $comp ), esc_attr( $pos ), esc_attr( $post->post_name ),
 		dt_img( $post, 'dt-card' ), esc_html( dt_rotulo( $post ) ), esc_html( get_the_title( $post ) ),
-		esc_html( dt_linha_fina( $post ) ), esc_html( get_the_author_meta( 'display_name', $post->post_author ) ), esc_html( dt_data( $post ) )
+		esc_html( dt_linha_fina( $post ) ), esc_html( dt_nomes_autores( $post ) ), esc_html( dt_data( $post ) )
 	);
 }
 
-/* ---------- autores ---------- */
+/* ---------- autores (até três por matéria) ---------- */
+function dt_autores_ids( $post = null ) {
+	if ( function_exists( 'dp_autores_ids' ) ) {
+		return dp_autores_ids( $post );
+	}
+	$post = get_post( $post );
+	return $post ? array( (int) $post->post_author ) : array();
+}
+function dt_juntar_nomes( $nomes ) {
+	$nomes = array_values( array_filter( $nomes ) );
+	if ( count( $nomes ) < 2 ) return (string) ( $nomes[0] ?? '' );
+	$ultimo = array_pop( $nomes );
+	return implode( ', ', $nomes ) . ' e ' . $ultimo;
+}
+/** "Ana, Bia e Caio". */
+function dt_nomes_autores( $post = null ) {
+	return dt_juntar_nomes( array_map( function ( $id ) { return get_the_author_meta( 'display_name', $id ); }, dt_autores_ids( $post ) ) );
+}
+/** Os mesmos nomes, cada um com link para a página do autor. */
+function dt_nomes_autores_links( $post = null, $pos = 'assinatura' ) {
+	return dt_juntar_nomes( array_map( function ( $id ) use ( $pos ) {
+		return '<a href="' . esc_url( get_author_posts_url( $id ) ) . '" data-componente="autor" data-posicao="' . esc_attr( $pos ) . '">' . esc_html( get_the_author_meta( 'display_name', $id ) ) . '</a>';
+	}, dt_autores_ids( $post ) ) );
+}
+
 function dt_foto_autor_id( $user_id ) {
 	$f = function_exists( 'get_field' ) ? get_field( 'dp_foto', 'user_' . $user_id ) : get_user_meta( $user_id, 'dp_foto', true );
 	return is_array( $f ) ? ( $f['ID'] ?? 0 ) : (int) $f;
@@ -358,4 +383,70 @@ class DT_Menu extends Walker_Nav_Menu {
 		$atual = in_array( 'current-menu-item', (array) $item->classes, true ) ? ' aria-current="page"' : '';
 		$output .= sprintf( '<li class="%s"><a href="%s" data-componente="menu" data-posicao="%s"%s>%s</a>', esc_attr( $cls ), esc_url( $item->url ), esc_attr( sanitize_title( $item->title ) ), $atual, esc_html( $item->title ) );
 	}
+}
+
+/* ---------- quadros (box) ---------- */
+
+/**
+ * Numera os quadros do texto (id="quadro-1"…) e liga ao quadro a primeira vez que o termo
+ * explicado por ele aparece no texto. Ex.: quadro "Estoque de infraestrutura, também denominado…"
+ * → "estoque de infraestrutura" no texto vira link para o quadro.
+ * Só reconhece quadros que começam definindo um termo ("X, …", "X é …", "O X é …").
+ */
+function dt_ligar_quadros( $html ) {
+	if ( strpos( $html, 'quadro' ) === false ) {
+		return $html;
+	}
+	$n = 0;
+	$termos = array();
+	$html = preg_replace_callback( '~<p class="quadro([^"]*)"([^>]*)>(.*?)</p>~s', function ( $m ) use ( &$n, &$termos ) {
+		$n++;
+		$id = 'quadro-' . $n;
+		$texto = trim( html_entity_decode( wp_strip_all_tags( preg_replace( '~^\s*<strong>.*?</strong>~s', '', $m[3] ) ), ENT_QUOTES, 'UTF-8' ) );
+		if ( preg_match( '~^(?:(?:O|A|Os|As)\s+)?([^,.;:()—–]{3,60}?)(?:,|\s+(?:é|são|corresponde|consiste|significa|refere-se)\s)~u', $texto, $t ) ) {
+			$termo = trim( $t[1] );
+			if ( count( preg_split( '/\s+/u', $termo ) ) <= 5 && ! preg_match( '~^(um|uma|dois|duas|três|quatro|cinco|este|esta|esse|essa|isso|isto|ele|ela)\b~iu', $termo ) ) {
+				$termos[ $id ] = $termo;
+			}
+		}
+		$attrs = preg_match( '~\bid=~', $m[2] ) ? $m[2] : ' id="' . $id . '"' . $m[2];
+		return '<p class="quadro' . $m[1] . '"' . $attrs . '>' . $m[3] . '</p>';
+	}, $html );
+
+	foreach ( $termos as $id => $termo ) {
+		if ( strpos( $html, 'href="#' . $id . '"' ) !== false ) {
+			continue; // já ligado à mão
+		}
+		// Tenta o termo inteiro; se não aparecer, vai tirando palavras do fim (mínimo: uma palavra de 6 letras).
+		$palavras = preg_split( '/\s+/u', $termo );
+		for ( $k = count( $palavras ); $k >= 1; $k-- ) {
+			$busca = implode( ' ', array_slice( $palavras, 0, $k ) );
+			if ( $k === 1 && mb_strlen( $busca ) < 6 ) {
+				break;
+			}
+			$feito = false;
+			$re = '~(?<![\p{L}\p{N}])(' . str_replace( ' ', '\s+', preg_quote( $busca, '~' ) ) . ')(?![\p{L}\p{N}])~iu';
+			$html = preg_replace_callback( '~<p(?=[\s>])(?![^>]*class="quadro)([^>]*)>(.*?)</p>~s', function ( $p ) use ( &$feito, $re, $id ) {
+				if ( $feito ) {
+					return $p[0];
+				}
+				$pedacos = preg_split( '~(<a\b.*?</a>|<[^>]+>)~s', $p[2], -1, PREG_SPLIT_DELIM_CAPTURE );
+				foreach ( $pedacos as $i => $pc ) {
+					if ( $feito || $pc === '' || $pc[0] === '<' ) {
+						continue;
+					}
+					$novo = preg_replace( $re, '<a class="termo-quadro" href="#' . $id . '" data-componente="termo-quadro" data-posicao="' . substr( $id, 7 ) . '">$1</a>', $pc, 1, $c );
+					if ( $c ) {
+						$pedacos[ $i ] = $novo;
+						$feito = true;
+					}
+				}
+				return '<p' . $p[1] . '>' . implode( '', $pedacos ) . '</p>';
+			}, $html );
+			if ( $feito ) {
+				break;
+			}
+		}
+	}
+	return $html;
 }

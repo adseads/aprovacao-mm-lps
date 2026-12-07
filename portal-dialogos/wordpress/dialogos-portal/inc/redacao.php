@@ -4,6 +4,8 @@
  *   /redacao/              lista de matérias
  *   /redacao/nova/         matéria nova
  *   /redacao/editar/123/   editar a matéria 123
+ *   /redacao/autores/      autores (foto, cargo e mini currículo)
+ *   /redacao/anuncios/     posições de anúncio numeradas
  *   /entrar/               atalho para o login
  * Quem não é administrador entra direto na Redação e não vê o painel do WordPress.
  */
@@ -11,13 +13,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const DP_RED_VERSAO_ROTAS = '2';
+const DP_RED_VERSAO_ROTAS = '3';
 
 /* ---------- Rotas ---------- */
 add_action( 'init', function () {
 	add_rewrite_rule( '^redacao/?$', 'index.php?dp_redacao=lista', 'top' );
 	add_rewrite_rule( '^redacao/nova/?$', 'index.php?dp_redacao=nova', 'top' );
 	add_rewrite_rule( '^redacao/editar/([0-9]+)/?$', 'index.php?dp_redacao=editar&dp_red_id=$matches[1]', 'top' );
+	add_rewrite_rule( '^redacao/autores/?$', 'index.php?dp_redacao=autores', 'top' );
+	add_rewrite_rule( '^redacao/autores/novo/?$', 'index.php?dp_redacao=autor&dp_red_id=0', 'top' );
+	add_rewrite_rule( '^redacao/autores/editar/([0-9]+)/?$', 'index.php?dp_redacao=autor&dp_red_id=$matches[1]', 'top' );
+	add_rewrite_rule( '^redacao/anuncios/?$', 'index.php?dp_redacao=anuncios', 'top' );
+	add_rewrite_rule( '^redacao/anuncios/([a-z0-9-]+)/?$', 'index.php?dp_redacao=anuncio&dp_red_pos=$matches[1]', 'top' );
 	add_rewrite_rule( '^entrar/?$', 'index.php?dp_redacao=entrar', 'top' );
 	if ( get_option( 'dp_red_rotas' ) !== DP_RED_VERSAO_ROTAS ) {
 		flush_rewrite_rules( false );
@@ -27,6 +34,7 @@ add_action( 'init', function () {
 add_filter( 'query_vars', function ( $v ) {
 	$v[] = 'dp_redacao';
 	$v[] = 'dp_red_id';
+	$v[] = 'dp_red_pos';
 	return $v;
 } );
 
@@ -36,6 +44,18 @@ function dp_red_url( $tela = '', $id = 0 ) {
 	}
 	if ( $tela === 'editar' ) {
 		return home_url( '/redacao/editar/' . (int) $id . '/' );
+	}
+	if ( $tela === 'autores' ) {
+		return home_url( '/redacao/autores/' );
+	}
+	if ( $tela === 'autor' ) {
+		return home_url( $id ? '/redacao/autores/editar/' . (int) $id . '/' : '/redacao/autores/novo/' );
+	}
+	if ( $tela === 'anuncios' ) {
+		return home_url( '/redacao/anuncios/' );
+	}
+	if ( $tela === 'anuncio' ) {
+		return home_url( '/redacao/anuncios/' . sanitize_key( $id ) . '/' );
 	}
 	return home_url( '/redacao/' );
 }
@@ -110,12 +130,42 @@ add_action( 'template_redirect', function () {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		wp_die( 'Seu usuário não tem acesso à Redação. Fale com a administração do portal.', 'Sem acesso', array( 'response' => 403 ) );
 	}
+	// Autores e anúncios: só quem edita matérias de outras pessoas (editores e administradores).
+	if ( in_array( $tela, array( 'autores', 'autor', 'anuncios', 'anuncio' ), true ) && ! current_user_can( 'edit_others_posts' ) ) {
+		wp_die( 'Só editores e administradores mexem em autores e anúncios.', 'Sem acesso', array( 'response' => 403 ) );
+	}
 	if ( $_SERVER['REQUEST_METHOD'] === 'POST' ) {
-		dp_red_salvar();
+		if ( $tela === 'autor' ) {
+			dp_red_salvar_autor();
+		} elseif ( $tela === 'anuncio' || $tela === 'anuncios' ) {
+			dp_red_salvar_anuncio( $tela );
+		} else {
+			dp_red_salvar();
+		}
 		exit;
 	}
 	if ( $tela === 'lista' ) {
 		dp_red_pagina( 'Matérias', 'dp_red_tela_lista' );
+	} elseif ( $tela === 'autores' ) {
+		dp_red_pagina( 'Autores', 'dp_red_tela_autores' );
+	} elseif ( $tela === 'autor' ) {
+		$uid = absint( get_query_var( 'dp_red_id' ) );
+		if ( $uid && ! dp_autor_editavel( $uid ) ) {
+			wp_die( 'Este perfil não pode ser editado pela Redação.', 'Sem acesso', array( 'response' => 403 ) );
+		}
+		dp_red_pagina( $uid ? 'Editar autor' : 'Novo autor', function () use ( $uid ) {
+			dp_red_tela_autor( $uid );
+		}, true );
+	} elseif ( $tela === 'anuncios' ) {
+		dp_red_pagina( 'Anúncios', 'dp_red_tela_anuncios' );
+	} elseif ( $tela === 'anuncio' ) {
+		$pos = sanitize_key( get_query_var( 'dp_red_pos' ) );
+		if ( ! isset( dp_posicoes()[ $pos ] ) ) {
+			wp_die( 'Esta posição de anúncio não existe.', 'Não encontrada', array( 'response' => 404 ) );
+		}
+		dp_red_pagina( 'Anúncio', function () use ( $pos ) {
+			dp_red_tela_anuncio( $pos );
+		}, true );
 	} else {
 		$id = $tela === 'editar' ? absint( get_query_var( 'dp_red_id' ) ) : 0;
 		if ( $id && ( get_post_type( $id ) !== 'post' || ! current_user_can( 'edit_post', $id ) ) ) {
@@ -154,6 +204,7 @@ function dp_red_pagina( $titulo, $corpo, $editor = false ) {
 	<nav class="red-nav">
 		<a href="<?php echo esc_url( dp_red_url() ); ?>">Matérias</a>
 		<a class="red-bt-novo" href="<?php echo esc_url( dp_red_url( 'nova' ) ); ?>">Nova matéria</a>
+		<?php if ( current_user_can( 'edit_others_posts' ) ) : ?><a href="<?php echo esc_url( dp_red_url( 'autores' ) ); ?>">Autores</a><a href="<?php echo esc_url( dp_red_url( 'anuncios' ) ); ?>">Anúncios</a><?php endif; ?>
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">Ver o portal</a>
 		<?php if ( current_user_can( 'manage_options' ) ) : ?><a href="<?php echo esc_url( admin_url() ); ?>">Painel do WordPress</a><?php endif; ?>
 		<span class="red-quem"><?php echo esc_html( $u->display_name ); ?> · <a href="<?php echo esc_url( admin_url( 'profile.php' ) ); ?>">Perfil e segurança</a> · <a href="<?php echo esc_url( wp_logout_url( wp_login_url() ) ); ?>">Sair</a></span>
@@ -181,6 +232,9 @@ function dp_red_msg( $k ) {
 		'publish' => 'Matéria publicada.',
 		'future'  => 'Matéria agendada.',
 		'lixeira' => 'Matéria movida para a lixeira.',
+		'autor'   => 'Autor salvo.',
+		'anuncio' => 'Anúncio salvo. Limpe o cache do site para ele aparecer para todos.',
+		'config'  => 'Configuração dos anúncios salva. Limpe o cache do site para valer para todos.',
 	);
 	return $m[ $k ] ?? 'Salvo.';
 }
@@ -232,7 +286,7 @@ function dp_red_tela_lista() {
 				<td class="t"><a href="<?php echo esc_url( dp_red_url( 'editar', $p->ID ) ); ?>"><?php echo esc_html( $p->post_title ?: '(sem título)' ); ?></a></td>
 				<td><span class="red-sit s-<?php echo esc_attr( $p->post_status ); ?>"><?php echo esc_html( dp_red_status( $p->post_status ) ); ?></span></td>
 				<td><?php echo esc_html( implode( ', ', $cats ) ); ?></td>
-				<td><?php echo esc_html( get_the_author_meta( 'display_name', $p->post_author ) ); ?></td>
+				<td><?php echo esc_html( dp_autores_nomes( $p ) ); ?></td>
 				<td><?php echo esc_html( get_the_modified_date( 'd/m/Y H:i', $p ) ); ?></td>
 				<td class="acoes"><a href="<?php echo esc_url( dp_red_url( 'editar', $p->ID ) ); ?>">Editar</a>
 					<a href="<?php echo esc_url( $p->post_status === 'publish' ? get_permalink( $p ) : get_preview_post_link( $p ) ); ?>" target="_blank" rel="noopener"><?php echo $p->post_status === 'publish' ? 'Ver' : 'Pré-visualizar'; ?></a></td>
@@ -265,6 +319,8 @@ function dp_red_tela_editor( $id ) {
 	$modelos = array( 'materia' => 'Matéria', 'materia_video' => 'Matéria com vídeo', 'explicador' => 'Entenda (explicador)', 'opiniao' => 'Opinião (artigo)', 'parceiro' => 'Conteúdo de parceiro' );
 	$editorias = get_categories( array( 'hide_empty' => false, 'exclude' => array( (int) get_option( 'default_category' ) ) ) );
 	$autores = get_users( array( 'capability' => 'edit_posts', 'orderby' => 'display_name', 'fields' => array( 'ID', 'display_name' ) ) );
+	$escolhidos = $p ? dp_autores_ids( $p ) : array( $autor );
+	$pode_autor = current_user_can( 'edit_others_posts' );
 	?>
 	<form class="red-form" method="post" action="" id="red-form">
 		<?php wp_nonce_field( 'dp_red_salvar_' . $id, 'dp_red_nonce' ); ?>
@@ -347,9 +403,18 @@ function dp_red_tela_editor( $id ) {
 						<input type="text" name="temas" value="<?php echo esc_attr( $tags ); ?>" placeholder="Reforma tributária, Concessões"></label>
 				</section>
 				<section class="red-caixa">
-					<h2>Autor</h2>
-					<label class="red-campo"><span>Quem assina</span>
-						<select name="autor"><?php foreach ( $autores as $a ) : ?><option value="<?php echo (int) $a->ID; ?>" <?php selected( $autor, (int) $a->ID ); ?>><?php echo esc_html( $a->display_name ); ?></option><?php endforeach; ?></select></label>
+					<h2>Autores</h2>
+					<?php for ( $n = 0; $n < DP_MAX_AUTORES; $n++ ) :
+						if ( $n === 0 && ! $pode_autor ) : ?>
+					<p class="red-campo"><span>Autor principal</span><?php echo esc_html( get_the_author_meta( 'display_name', $autor ) ); ?><input type="hidden" name="autores[]" value="<?php echo (int) $autor; ?>"></p>
+						<?php continue; endif; ?>
+					<label class="red-campo"><span><?php echo $n === 0 ? 'Autor principal' : 'Autor ' . ( $n + 1 ) . ' <small>(opcional)</small>'; // phpcs:ignore ?></span>
+						<select name="autores[]">
+							<?php if ( $n > 0 ) : ?><option value="0">Ninguém</option><?php endif; ?>
+							<?php foreach ( $autores as $a ) : ?><option value="<?php echo (int) $a->ID; ?>" <?php selected( (int) ( $escolhidos[ $n ] ?? 0 ), (int) $a->ID ); ?>><?php echo esc_html( $a->display_name ); ?></option><?php endforeach; ?>
+						</select></label>
+					<?php endfor; ?>
+					<p class="red-dica">Até três pessoas. As fotos e os mini currículos ficam em <?php echo $pode_autor ? '<a href="' . esc_url( dp_red_url( 'autores' ) ) . '">Autores</a>' : 'Autores'; // phpcs:ignore ?>. Quem não está na lista precisa ser cadastrado lá primeiro.</p>
 				</section>
 				<section class="red-caixa">
 					<h2>Foto de capa</h2>
@@ -429,8 +494,9 @@ function dp_red_salvar() {
 	if ( $id ) {
 		$dados['ID'] = $id;
 	}
-	// Autor: só quem pode editar matérias de outros escolhe outra pessoa.
-	$autor = absint( $_POST['autor'] ?? 0 );
+	// Autores: só quem pode editar matérias de outros escolhe o autor principal; o 2º e o 3º qualquer um escolhe.
+	$lista_autores = array_map( 'absint', (array) ( $_POST['autores'] ?? array() ) );
+	$autor = $lista_autores[0] ?? 0;
 	if ( $autor && current_user_can( 'edit_others_posts' ) && user_can( $autor, 'edit_posts' ) ) {
 		$dados['post_author'] = $autor;
 	} elseif ( ! $id ) {
@@ -450,6 +516,9 @@ function dp_red_salvar() {
 		$volta( 'Não consegui salvar: ' . $novo->get_error_message() );
 	}
 	$id = (int) $novo;
+
+	$coautores = array_filter( array_slice( $lista_autores, 1 ), fn( $u ) => $u && user_can( $u, 'edit_posts' ) );
+	dp_salvar_coautores( $id, $coautores );
 
 	$cats = array_values( array_filter( array_map( 'absint', (array) ( $_POST['editorias'] ?? array() ) ) ) );
 	if ( $cats ) {
@@ -541,7 +610,7 @@ body.red{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.5 "Publ
 .red-campo{display:block;margin:0 0 16px;border:0;padding:0}
 .red-campo>span,.red-campo legend{display:block;font-weight:700;color:var(--marinho);margin-bottom:6px}
 .red-campo small{font-weight:400;color:var(--suave)}
-.red-campo input[type=text],.red-campo input[type=url],.red-campo input[type=datetime-local],.red-campo select,.red-campo textarea{width:100%;padding:9px 10px;border:1px solid #c4c8d4;border-radius:3px;font:inherit;background:#fff}
+.red-campo input[type=text],.red-campo input[type=url],.red-campo input[type=datetime-local],.red-campo input[type=date],.red-campo input[type=search],.red-campo select,.red-campo textarea{width:100%;padding:9px 10px;border:1px solid #c4c8d4;border-radius:3px;font:inherit;background:#fff}
 .red-campo input:focus,.red-campo select:focus,.red-campo textarea:focus{outline:2px solid var(--marinho);outline-offset:0;border-color:var(--marinho)}
 .red-titulo input{font:700 26px/1.25 Georgia,serif;color:var(--marinho);padding:10px 12px}
 .red-dica{margin:0 0 8px;color:var(--suave);font-size:14px}
@@ -556,6 +625,33 @@ body.red{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.5 "Publ
 .red-checks label{font-weight:400;color:var(--tinta)}
 .red-foto{background:var(--fundo);min-height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;color:var(--suave);font-size:14px}
 .red-foto img{width:100%;height:auto;display:block}
+.red-link{color:#1b5ec2;margin-left:auto}
+.red-mini img{width:48px;height:64px;object-fit:cover;display:block}
+.red-sem-foto{display:grid;place-items:center;width:48px;height:64px;background:var(--fundo);color:var(--suave);font-weight:700}
+.red-foto-retrato{aspect-ratio:3/4;min-height:0}
+.red-foto-retrato img{height:100%;object-fit:cover}
+.red-autores td{vertical-align:middle}
+.red-num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--marinho);color:#fff;font-weight:800}
+.red-pos td{vertical-align:middle}
+.red-pos .vazio{color:var(--suave)}
+.red-pos img{max-height:46px;max-width:160px;display:block}
+.red-tipo{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px}
+.red-tipo.t-interno{background:#e5f4e4;color:#1e6b3a}
+.red-tipo.t-gam{background:#e7f1fb;color:#1b5ec2}
+.red-tipo.t-codigo{background:#f9eeda;color:#8a5300}
+.red-tipo.t-vazio{background:var(--fundo);color:var(--suave)}
+.red-tipos{display:grid;gap:8px;margin:0 0 16px}
+.red-tipos label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--linha);border-radius:3px;cursor:pointer;font-weight:400}
+.red-tipos label:has(input:checked){border-color:var(--marinho);background:#f6f7fb}
+.red-tipos b{display:block;color:var(--marinho)}
+.red-situacao{background:#fff;padding:16px 18px;margin:0 0 18px;border-left:4px solid var(--laranja)}
+.red-situacao.desligado{border-left-color:#b3261e}
+.red-situacao.ativo{border-left-color:#209961}
+.red-situacao h2{margin:0 0 6px;font-size:18px;color:var(--marinho)}
+.red-situacao p{margin:0 0 10px}
+.red-inline{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.red-inline .red-campo{margin:0;min-width:200px}
+.red-atalhos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 [hidden]{display:none!important}
 .wp-editor-wrap{border:1px solid #c4c8d4}

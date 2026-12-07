@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DT_VERSAO', '0.1.3' );
+define( 'DT_VERSAO', '0.2.0' );
 define( 'DT_URI', get_template_directory_uri() );
 
 require_once get_template_directory() . '/inc/ajudantes.php';
@@ -34,6 +34,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'post'   => is_singular( array( 'post', 'episodio' ) ) ? get_queried_object_id() : 0,
 		'trava'  => function_exists( 'dp_config' ) && dp_config( 'trava_densidade' ) === '1',
 		'previa' => current_user_can( 'edit_posts' ),
+		'ads'    => function_exists( 'dp_anuncios_js' ) && dt_nivel() !== 'nenhum' ? dp_anuncios_js() : null,
 	) );
 	// Sem jQuery, emojis e blocos de estilo que o tema não usa
 	wp_dequeue_style( 'classic-theme-styles' );

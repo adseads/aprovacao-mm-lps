@@ -31,9 +31,33 @@ echo dt_ad_topo(); // phpcs:ignore
 		</div>
 	</div>
 	<div class="grade-setores">
-		<?php foreach ( $editorias as $slug => $t ) :
-			// Os setores podem repetir as "Últimas", mas não a manchete
-			$posts = get_posts( array( 'numberposts' => 3, 'cat' => $t->term_id, 'post__not_in' => $manchete ? array( $manchete->ID ) : array(), 'ignore_sticky_posts' => true ) );
+		<?php
+		// Cada matéria aparece em um setor só e nunca repete a manchete (os setores podem repetir as "Últimas").
+		// Distribui em rodadas (uma matéria por setor a cada rodada), começando pelos setores com menos matérias,
+		// para nenhum setor ficar vazio. Em cada escolha, prefere a matéria cuja editoria principal é aquele setor.
+		$cand = array();
+		foreach ( $editorias as $slug => $t ) {
+			$cand[ $slug ] = get_posts( array( 'numberposts' => 12, 'cat' => $t->term_id, 'post__not_in' => $manchete ? array( $manchete->ID ) : array(), 'ignore_sticky_posts' => true ) );
+		}
+		$ordem_setores = array_keys( $cand );
+		usort( $ordem_setores, function ( $a, $b ) use ( $cand ) { return count( $cand[ $a ] ) <=> count( $cand[ $b ] ); } );
+		$usados_setor = array();
+		$por_setor = array_fill_keys( array_keys( $editorias ), array() );
+		for ( $rodada = 0; $rodada < 3; $rodada++ ) {
+			foreach ( $ordem_setores as $slug ) {
+				$livres = array_values( array_filter( $cand[ $slug ], function ( $c ) use ( $usados_setor ) { return ! isset( $usados_setor[ $c->ID ] ); } ) );
+				if ( ! $livres ) continue;
+				$escolha = $livres[0];
+				foreach ( $livres as $c ) {
+					if ( dt_ed( $c ) === $slug ) { $escolha = $c; break; }
+				}
+				$por_setor[ $slug ][] = $escolha;
+				$usados_setor[ $escolha->ID ] = true;
+			}
+		}
+		foreach ( $editorias as $slug => $t ) :
+			$posts = $por_setor[ $slug ];
+			usort( $posts, function ( $a, $b ) { return strcmp( $b->post_date, $a->post_date ); } );
 			$info = dt_ed_info( $slug );
 			?>
 			<section class="painel ed-<?php echo esc_attr( $info[2] ); ?>" data-setor="<?php echo esc_attr( $slug ); ?>" aria-labelledby="st-<?php echo esc_attr( $slug ); ?>">

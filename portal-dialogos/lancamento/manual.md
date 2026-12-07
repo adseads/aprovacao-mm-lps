@@ -1,6 +1,6 @@
 ## Dia do lançamento (11 de dezembro de 2026)
 
-Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 30/11/2026. Abaixo, o mesmo roteiro.
+Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 06/12/2026. Abaixo, o mesmo roteiro.
 
 ### Até quarta, 09/12: preparação
 
@@ -12,7 +12,8 @@ Tudo que pode ser feito antes, sem risco para a LP.
 - [ ] **Avisar a equipe.** Comunicar que em 11/12, das 7h às 9h, ninguém publica nem edita no portal. Confirmar quem estará disponível nesse horário (você e quem mais for testar). *Como conferir:* Mensagem enviada e confirmada.
 - [ ] **GA4: marcar minuta_inscricao como evento principal (a partir de 23/11).** Depois de publicar o GTM, fazer uma inscrição de teste no portal aceitando os cookies. GA4 › Administrador › Exibição de dados › Eventos › aba Eventos recentes. Achar minuta_inscricao e clicar na estrela ao lado. NÃO usar o botão "Criar evento". *Como conferir:* O evento aparece na aba Eventos principais com a estrela preenchida. *Se der errado:* Se minuta_inscricao não aparecer em Eventos recentes depois de 24 horas: conferir no GTM se a versão foi publicada e repetir a inscrição de teste com os cookies aceitos.
 - [ ] **GA4: configurações da propriedade.** 11 dimensões personalizadas criadas (escopo Evento): tipo_pagina, editoria, tema, autor, formato, pacote_anuncios, versao_layout, componente, posicao, setor, plataforma. Retenção de dados de eventos em 14 meses. Tráfego interno com o IP do escritório e filtro em Testando (depois Ativo). Search Console vinculado ao fluxo Domínio principal. Medição otimizada sem Interações com formulários e sem Engajamento com vídeo. *Como conferir:* GA4 › Administrador: cada item conferido na tela correspondente.
-- [ ] **Decidir os anúncios do lançamento.** Em Configurações › Portal, definir se os anúncios ficam Desligados ou em Prévia no dia 11. Sem a conta do Ad Manager, o recomendado é Desligado. *Como conferir:* Abrir uma matéria numa janela anônima e ver se aparecem ou não os espaços cinza de "Publicidade".
+- [ ] **Anúncios no lançamento: Desligados.** Redação › Anúncios › Situação: Desligados (portal sem anúncios). Salvar e limpar o cache. Quando houver peça cadastrada (interna ou do Ad Manager), trocar para No ar: só os espaços com peça aparecem. Nunca deixar em Prévia depois do lançamento: a Prévia mostra caixas cinza numeradas para todos os leitores. *Como conferir:* Abrir uma matéria e a capa numa janela anônima: nenhum "Publicidade" na página. *Se der errado:* Ainda aparece "Publicidade": limpar o cache (losango › Limpar tudo) e abrir de novo na janela anônima.
+- [ ] **Autores com foto.** Redação › Autores: conferir se cada articulista da 7ª edição tem foto, cargo e mini currículo. Quem estiver com "?" na coluna da foto: clicar no nome, Escolher foto, Salvar. Matérias com mais de um autor: abrir na Redação e escolher o Autor 2 (e o 3, se houver). *Como conferir:* Abrir cada artigo de opinião numa janela anônima: as fotos aparecem no topo, sem a silhueta cinza.
 
 ### Quinta, 10/12: véspera
 

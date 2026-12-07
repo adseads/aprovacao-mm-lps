@@ -930,3 +930,41 @@ body.pg-parceiro .parc-logo a{display:inline-flex;align-items:center}
 /* quadro (box) dentro do texto: parágrafo com a classe quadro */
 .texto p.quadro{background:var(--nevoa);border-left:4px solid var(--ed,var(--laranja));padding:16px 20px;font:16px/1.55 var(--f-apoio)}
 .texto p.quadro strong{display:block;color:var(--marinho);margin-bottom:4px}
+/* 0.2.0: assinatura com até três autores */
+.assina a,.por a{color:inherit;text-decoration:none}
+.assina a:hover,.por a:hover{text-decoration:underline}
+body.pg-opiniao .autor-op.varios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;align-items:start}
+body.pg-opiniao .autor-op.varios.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
+body.pg-opiniao .autor-op-p{display:block;color:inherit;text-decoration:none}
+body.pg-opiniao .autor-op.varios .retrato{box-shadow:9px 9px 0 var(--laranja);margin:0 9px 18px 0}
+body.pg-opiniao .autor-op.varios b{font-size:16px}
+body.pg-opiniao .autor-op.varios.n3 b{font-size:14px}
+body.pg-opiniao .autor-op-p small{display:block;font-size:13px;line-height:1.4;color:var(--cinza);margin-top:4px}
+body.pg-opiniao .autor-op-p:hover b{text-decoration:underline}
+@media (max-width:980px){body.pg-opiniao .autor-op.varios,body.pg-opiniao .autor-op.varios.n3{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,130px));gap:18px}
+body.pg-opiniao .autor-op.varios .retrato{box-shadow:6px 6px 0 var(--laranja);margin:0 6px 12px 0}}
+/* quadro (box) ligado ao termo do texto */
+.texto a.termo-quadro{color:inherit;text-decoration:underline dotted var(--ed,var(--laranja));text-decoration-thickness:2px;text-underline-offset:3px}
+.texto a.termo-quadro::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.22em;border:2px solid var(--ed,var(--laranja));border-left-width:4px;vertical-align:.08em}
+.texto a.termo-quadro:hover{background:var(--nevoa)}
+.texto p.quadro{scroll-margin-top:110px}
+.texto p.quadro:target{animation:quadro-destaque 2.2s ease-out}
+@keyframes quadro-destaque{0%,35%{box-shadow:0 0 0 4px var(--ed,var(--laranja))}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.texto p.quadro:target{animation:none;box-shadow:0 0 0 3px var(--ed,var(--laranja))}}
+/* anúncios: peças cadastradas e espaços numerados */
+.ad-peca{display:flex;justify-content:center;width:100%}
+.ad-peca img{display:block;width:100%;max-width:var(--w,100%);height:auto}
+.ad-peca a{width:100%;max-width:var(--w,100%)}
+@media (max-width:820px){.ad-peca img,.ad-peca a{max-width:var(--wm,var(--w,100%))}}
+.ad-peca a{display:block;line-height:0}
+.ad.tem-peca{position:relative}
+.ad-box{gap:2px;text-align:center;line-height:1.25;padding:6px;align-content:center}
+.ad-box .ad-n{display:block;font:800 17px/1.1 var(--f-apoio);color:#050b4d}
+.ad-box .ad-nome{display:block;font-weight:600;font-size:12px}
+.ad-box .ad-tam{display:block;font-weight:500;font-size:12px}
+.ad-wide .d{display:flex;gap:10px;align-items:baseline;justify-content:center;flex-wrap:wrap}
+.ad-wide .m{gap:8px;align-items:baseline;justify-content:center}
+.ad-wide .d .ad-n,.ad-wide .m .ad-n{display:inline}
+.ad-ancora .ad-box{padding:2px}
+.ad-num{display:table;margin:0 auto 6px;background:#050b4d;color:#fff;font:700 12px/1 var(--f-apoio);padding:5px 8px}
+@media (max-width:820px){.ad-wide .d{display:none}.ad-wide .m{display:flex}}
