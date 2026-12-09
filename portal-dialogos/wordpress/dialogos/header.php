@@ -9,7 +9,7 @@
 <?php wp_body_open(); ?>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="faixa-topo"><div class="wrap">
-	<span><?php echo esc_html( ucfirst( wp_date( 'l, j \d\e F \d\e Y' ) ) ); ?></span>
+	<span data-data-hoje><?php echo esc_html( ucfirst( wp_date( 'l, j \d\e F \d\e Y' ) ) ); ?></span>
 	<span class="dir">
 		<?php $ed = dt_edicao_atual(); if ( $ed ) : ?>
 			<a href="<?php echo esc_url( get_permalink( $ed ) ); ?>" data-componente="topo" data-posicao="revista">Revista: <?php echo esc_html( dt_campo( 'dp_numero', $ed->ID ) ? dt_campo( 'dp_numero', $ed->ID ) . 'ª edição' : get_the_title( $ed ) ); ?></a>
@@ -21,7 +21,7 @@
 <header class="cab"><div class="wrap">
 	<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" data-componente="logo" data-posicao="cabecalho"><img src="<?php echo esc_url( DT_URI . '/assets/logo.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" width="260" height="59"></a>
 	<div class="acoes">
-		<a class="btn-icone" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-label="Buscar no portal" data-componente="busca" data-posicao="cabecalho"><?php echo dt_icone( 'busca' ); // phpcs:ignore ?></a>
+		<a class="btn-icone" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" data-componente="busca" data-posicao="cabecalho"><?php echo dt_icone( 'busca' ); // phpcs:ignore ?><span class="sr">Buscar no portal</span></a>
 		<a class="btn btn-laranja" href="<?php echo esc_url( dt_url_newsletter() ); ?>" data-componente="minuta-cta" data-posicao="cabecalho">Receber a newsletter</a>
 		<button class="btn-icone menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle><?php echo dt_icone( 'menu' ); // phpcs:ignore ?></button>
 	</div>

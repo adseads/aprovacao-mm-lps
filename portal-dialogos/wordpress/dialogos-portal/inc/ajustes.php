@@ -4,26 +4,47 @@
  * 1. Editoria "No Direito" passa a se chamar "No Judiciário" (endereço /no-judiciario/; o antigo redireciona).
  * 2. Autores importados como Assinante viram Colaborador, para aparecerem na escolha de autores.
  * 3. Usuários importados com dois nomes ("Fulano e Beltrano") viram dois autores na mesma matéria.
+ * Etapa 2 (inc/ajustes-2.php): ajustes da planilha do webdesigner de 07/12/2026.
+ * O relatório do que foi feito fica em Ferramentas › Ajustes do portal.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const DP_AJUSTES_VERSAO = 1;
+const DP_AJUSTES_VERSAO = 2;
 
+/** Etapa 1 (leve): roda na primeira página aberta depois da atualização. */
 add_action( 'init', function () {
-	if ( (int) get_option( 'dp_ajustes', 0 ) >= DP_AJUSTES_VERSAO ) {
+	if ( (int) get_option( 'dp_ajustes', 0 ) >= 1 ) {
 		return;
 	}
-	update_option( 'dp_ajustes', DP_AJUSTES_VERSAO );
+	update_option( 'dp_ajustes', 1 );
 	dp_ajuste_judiciario();
 	dp_ajuste_colaboradores();
 	dp_ajuste_autores_juntos();
+	dp_limpar_cache();
+}, 20 );
+
+/** Etapa 2 (envia fotos): roda na primeira tela do painel aberta por um administrador. */
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'dp_ajustes', 0 ) >= 2 || (int) get_option( 'dp_ajustes', 0 ) < 1 || ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+		return;
+	}
+	update_option( 'dp_ajustes', 2 );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore
+	}
+	require_once DP_DIR . 'inc/ajustes-2.php';
+	dp_ajustes_2();
+	dp_limpar_cache();
+}, 5 );
+
+function dp_limpar_cache() {
 	if ( function_exists( 'litespeed_purge_all' ) ) {
 		litespeed_purge_all();
 	}
 	do_action( 'litespeed_purge_all' );
-}, 20 );
+}
 
 function dp_ajuste_judiciario() {
 	$t = get_term_by( 'slug', 'no-direito', 'category' );
@@ -32,18 +53,6 @@ function dp_ajuste_judiciario() {
 	}
 	wp_update_term( $t->term_id, 'category', array( 'name' => 'No Judiciário', 'slug' => 'no-judiciario' ) );
 }
-
-/** Endereços antigos da editoria continuam funcionando. */
-add_action( 'template_redirect', function () {
-	if ( ! is_404() ) {
-		return;
-	}
-	$path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ); // phpcs:ignore
-	if ( preg_match( '~^/(?:category/)?no-direito(/.*)?$~', $path, $m ) ) {
-		wp_safe_redirect( home_url( '/no-judiciario' . ( $m[1] ?? '/' ) ), 301 );
-		exit;
-	}
-} );
 
 function dp_ajuste_colaboradores() {
 	$assinantes = get_users( array( 'role' => 'subscriber', 'fields' => 'ID' ) );
@@ -92,3 +101,26 @@ function dp_ajuste_autores_juntos() {
 		$u->set_role( 'subscriber' );
 	}
 }
+
+/* ---------- Relatório: Ferramentas › Ajustes do portal ---------- */
+add_action( 'admin_menu', function () {
+	add_management_page( 'Ajustes do portal', 'Ajustes do portal', 'manage_options', 'dp-ajustes', function () {
+		delete_option( 'dp_ajustes_aviso' );
+		$r = (array) get_option( 'dp_ajustes_relatorio', array() );
+		echo '<div class="wrap"><h1>Ajustes do portal</h1><p>O que a atualização do plugin corrigiu sozinha (planilha do webdesigner de 07/12/2026). Os textos alterados guardam a versão anterior nas revisões de cada matéria.</p>';
+		if ( ! $r ) {
+			echo '<p>Nenhum ajuste registrado.</p></div>';
+			return;
+		}
+		echo '<table class="widefat striped" style="max-width:980px"><tbody>';
+		foreach ( $r as $l ) {
+			printf( '<tr><td style="width:28px">%s</td><td>%s</td></tr>', $l[0] === 'ok' ? '✅' : '⚠️', esc_html( $l[1] ) );
+		}
+		echo '</tbody></table><p>⚠️ = precisa de uma ação sua ou da redação.</p></div>';
+	} );
+} );
+add_action( 'admin_notices', function () {
+	if ( get_option( 'dp_ajustes_aviso' ) && current_user_can( 'manage_options' ) ) {
+		echo '<div class="notice notice-success"><p><b>Portal atualizado.</b> Os ajustes da planilha foram aplicados. <a href="' . esc_url( admin_url( 'tools.php?page=dp-ajustes' ) ) . '">Ver o que mudou</a></p></div>';
+	}
+} );

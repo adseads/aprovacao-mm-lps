@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DT_VERSAO', '0.2.0' );
+define( 'DT_VERSAO', '0.3.0' );
 define( 'DT_URI', get_template_directory_uri() );
 
 require_once get_template_directory() . '/inc/ajudantes.php';
@@ -14,6 +14,20 @@ require_once get_template_directory() . '/inc/anuncios.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
+	// Títulos: "Opinião – Diálogos Estruturantes", com o nome da marca (não o domínio).
+	add_filter( 'document_title_parts', function ( $t ) {
+		$t['site'] = 'Diálogos Estruturantes';
+		$f = get_query_var( 'dp_formato' );
+		if ( $f ) {
+			$t['title'] = $f === 'opiniao' ? 'Opinião' : ( $f === 'explicador' ? 'Entenda' : $t['title'] );
+		}
+		if ( is_post_type_archive( 'edicao' ) ) $t['title'] = 'Revista';
+		if ( is_post_type_archive( 'episodio' ) ) $t['title'] = 'Podcast';
+		if ( is_post_type_archive( 'evento' ) ) $t['title'] = 'Agenda';
+		if ( is_front_page() ) { $t['title'] = 'Diálogos Estruturantes'; $t['site'] = ''; $t['tagline'] = 'O ponto de encontro de quem faz o Brasil acontecer'; }
+		return array_filter( $t );
+	} );
+	add_filter( 'document_title_separator', function () { return '–'; } );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'responsive-embeds' );

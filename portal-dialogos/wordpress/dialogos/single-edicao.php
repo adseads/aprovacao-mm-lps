@@ -20,6 +20,24 @@ echo dt_ad_topo(); // phpcs:ignore
 		<?php if ( $pdf ) : ?><a class="btn btn-linha" href="<?php echo esc_url( $pdf ); ?>" data-componente="edicao" data-posicao="pdf">Baixar PDF</a><?php endif; ?>
 	</div></div></section>
 </div>
-<div class="wrap com-lateral bloco"><div class="editorial texto"><?php the_content(); ?></div>
+<?php
+// Sumário com links, na ordem da revista (meta dp_sumario: [{secao, ids}]).
+$sumario = json_decode( (string) get_post_meta( get_the_ID(), 'dp_sumario', true ), true );
+$html_sumario = '';
+if ( is_array( $sumario ) && $sumario ) {
+	$html_sumario = '<nav class="sumario-ed" aria-labelledby="h-sumario"><h2 id="h-sumario">Nesta edição</h2><ol>';
+	$html_sumario .= '<li><span class="sec">Editorial</span><a href="#editorial">' . esc_html( preg_replace( '~^Editorial:\s*~', '', wp_strip_all_tags( (string) ( preg_match( '~<h2[^>]*>(.*?)</h2>~s', get_the_content(), $h ) ? $h[1] : 'Editorial' ) ) ) ) . '</a></li>';
+	foreach ( $sumario as $sec ) {
+		foreach ( (array) $sec['ids'] as $k => $pid ) {
+			$sp = get_post( (int) $pid );
+			if ( ! $sp || $sp->post_status !== 'publish' ) continue;
+			$tit = $sp->post_type === 'episodio' ? 'Podcast: ' . get_the_title( $sp ) : get_the_title( $sp );
+			$html_sumario .= '<li>' . ( $k === 0 ? '<span class="sec">' . esc_html( $sec['secao'] ) . '</span>' : '<span class="sec"></span>' ) . '<a href="' . esc_url( get_permalink( $sp ) ) . '" data-componente="sumario-edicao" data-posicao="' . esc_attr( sanitize_title( $sec['secao'] ) ) . '">' . esc_html( $tit ) . '</a></li>';
+		}
+	}
+	$html_sumario .= '</ol></nav>';
+}
+?>
+<div class="wrap com-lateral bloco"><div class="editorial texto"><?php echo $html_sumario; // phpcs:ignore ?><div id="editorial"><?php the_content(); ?></div></div>
 <aside class="lateral"><?php echo dt_ad_lat(); // phpcs:ignore ?><div class="gruda"><?php echo dt_form_minuta( 'lateral-edicao', true ) . dt_ad_half( 'half-page', 'int' ); // phpcs:ignore ?></div></aside></div>
 <?php get_footer();

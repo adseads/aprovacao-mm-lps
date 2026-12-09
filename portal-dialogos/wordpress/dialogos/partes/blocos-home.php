@@ -9,18 +9,20 @@ function dt_bloco_manchete( $manchete, $classe = 'manchete' ) {
 	}
 	$ed = dt_ed( $manchete );
 	return sprintf(
-		'<a href="%s" data-componente="manchete" data-posicao="1" data-conteudo-id="%s"><div class="foto">%s%s</div><div class="txt"><h1 class="h-manchete t">%s</h1><p class="fina">%s</p><span class="assina">%s</span></div></a>',
+		'<a href="%s" data-componente="manchete" data-posicao="1" data-conteudo-id="%s"><div class="foto">%s%s</div><div class="txt"><h1 class="h-manchete t">%s</h1><p class="fina">%s</p><span class="assina">%s</span>%s</div></a>',
 		esc_url( get_permalink( $manchete ) ), esc_attr( $manchete->post_name ), dt_img( $manchete, 'dt-capa', '', true ), dt_selo( $ed ),
-		esc_html( get_the_title( $manchete ) ), esc_html( dt_linha_fina( $manchete ) ), esc_html( dt_nomes_autores( $manchete ) )
+		esc_html( get_the_title( $manchete ) ), esc_html( dt_linha_fina( $manchete ) ), esc_html( dt_nomes_autores( $manchete ) ), dt_meta_card( $manchete, false )
 	);
 }
 
-function dt_opinioes( $quantidade, $formato = 'v1' ) {
-	$q = get_posts( array( 'numberposts' => $quantidade, 'meta_key' => 'dp_modelo', 'meta_value' => 'opiniao' ) );
+/** $usados: matérias que já estão na home (não repete) e recebe as que entraram aqui. */
+function dt_opinioes( $quantidade, $formato = 'v1', &$usados = null ) {
+	$q = get_posts( array( 'numberposts' => $quantidade, 'meta_key' => 'dp_modelo', 'meta_value' => 'opiniao', 'post__not_in' => (array) $usados ) );
+	if ( is_array( $usados ) ) $usados = array_merge( $usados, wp_list_pluck( $q, 'ID' ) );
 	$h = '';
 	foreach ( $q as $i => $p ) {
 		$ed = dt_ed( $p );
-		$nome = dt_nomes_autores( $p );
+		$nome = dt_assinatura_curta( $p );
 		$h .= sprintf( '<a class="%s" href="%s" data-componente="opiniao" data-posicao="%d" data-conteudo-id="%s">%s<span>%s</span></a>',
 			esc_attr( dt_ed_classe( $ed ) ), esc_url( get_permalink( $p ) ), $i + 1, esc_attr( $p->post_name ), dt_retrato( $p->post_author, $ed ),
 			$formato === 'v1'

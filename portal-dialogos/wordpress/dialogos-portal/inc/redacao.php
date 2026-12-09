@@ -317,7 +317,10 @@ function dp_red_tela_editor( $id ) {
 	$pode_publicar = current_user_can( 'publish_posts' );
 	$status = $p ? $p->post_status : 'draft';
 	$modelos = array( 'materia' => 'Matéria', 'materia_video' => 'Matéria com vídeo', 'explicador' => 'Entenda (explicador)', 'opiniao' => 'Opinião (artigo)', 'parceiro' => 'Conteúdo de parceiro' );
-	$editorias = get_categories( array( 'hide_empty' => false, 'exclude' => array( (int) get_option( 'default_category' ) ) ) );
+	// Todas as editorias, menos "Sem categoria" (a editoria padrão do portal é Infra, que precisa aparecer).
+	$editorias = array_values( array_filter( get_categories( array( 'hide_empty' => false ) ), function ( $c ) {
+		return ! in_array( $c->slug, array( 'uncategorized', 'sem-categoria' ), true );
+	} ) );
 	$autores = get_users( array( 'capability' => 'edit_posts', 'orderby' => 'display_name', 'fields' => array( 'ID', 'display_name' ) ) );
 	$escolhidos = $p ? dp_autores_ids( $p ) : array( $autor );
 	$pode_autor = current_user_can( 'edit_others_posts' );
@@ -352,9 +355,11 @@ function dp_red_tela_editor( $id ) {
 							'toolbar2'        => 'styleselect,pastetext,removeformat,charmap,|,undo,redo,|,wp_help',
 							'style_formats'   => wp_json_encode( array(
 								array( 'title' => 'Quadro (box)', 'block' => 'p', 'classes' => 'quadro' ),
+								array( 'title' => 'Quadro comercial (identificado)', 'block' => 'p', 'classes' => 'quadro comercial' ),
+								array( 'title' => 'Pergunta de entrevista (numerada)', 'block' => 'p', 'classes' => 'pergunta' ),
 								array( 'title' => 'Citação em destaque', 'block' => 'blockquote', 'wrapper' => true ),
 							) ),
-							'content_style'   => 'body{font-family:Georgia,serif;font-size:18px;line-height:1.6;color:#1d2033;max-width:720px;margin:16px auto}h2{font-size:26px;color:#00054c}h3{font-size:21px;color:#00054c}h4{font-size:18px;color:#00054c}blockquote{border-left:4px solid #d95924;margin:1em 0;padding:.2em 1em;font-style:italic}p.quadro{background:#f2f3f7;border-left:4px solid #d95924;padding:12px 16px;font-family:system-ui,sans-serif;font-size:16px}a{color:#1b5ec2}',
+							'content_style'   => 'body{font-family:Georgia,serif;font-size:18px;line-height:1.6;color:#1d2033;max-width:720px;margin:16px auto}h2{font-size:26px;color:#00054c}h3{font-size:21px;color:#00054c}h4{font-size:18px;color:#00054c}blockquote{border-left:4px solid #d95924;margin:1em 0;padding:.2em 1em;font-style:italic}p.quadro{background:#f2f3f7;border-left:4px solid #d95924;padding:12px 16px;font-family:system-ui,sans-serif;font-size:16px}p.quadro strong:first-child{display:block}p.quadro.comercial{border-left-color:#00054c}p.quadro.comercial{background:#fff;border:1px solid #dfe2ea;border-left:4px solid #00054c}p.pergunta{color:#00054c;border-top:1px solid #dfe2ea;padding-top:12px}a{color:#1b5ec2}',
 							'paste_as_text'   => false,
 							'wordpress_adv_hidden' => false,
 						),
@@ -397,8 +402,11 @@ function dp_red_tela_editor( $id ) {
 				</section>
 				<section class="red-caixa">
 					<h2>Editoria e temas</h2>
-					<fieldset class="red-campo"><legend>Editoria <small>(marque uma ou mais)</small></legend>
-						<div class="red-checks"><?php foreach ( $editorias as $c ) : ?><label><input type="checkbox" name="editorias[]" value="<?php echo (int) $c->term_id; ?>" <?php checked( in_array( $c->term_id, $cats, true ) ); ?>> <?php echo esc_html( $c->name ); ?></label><?php endforeach; ?></div></fieldset>
+					<?php $principal = $p && function_exists( 'dp_editoria_principal' ) ? dp_editoria_principal( $p ) : null; $principal = $principal ? (int) $principal->term_id : ( $cats[0] ?? 0 ); ?>
+					<label class="red-campo"><span>Editoria principal <small>(define o endereço, o selo e a cor)</small></span>
+						<select name="editoria_principal" required><option value="">Escolha</option><?php foreach ( $editorias as $c ) : ?><option value="<?php echo (int) $c->term_id; ?>" <?php selected( $principal, (int) $c->term_id ); ?>><?php echo esc_html( $c->name ); ?></option><?php endforeach; ?></select></label>
+					<fieldset class="red-campo"><legend>Também aparece em <small>(opcional)</small></legend>
+						<div class="red-checks"><?php foreach ( $editorias as $c ) : ?><label><input type="checkbox" name="editorias[]" value="<?php echo (int) $c->term_id; ?>" <?php checked( in_array( $c->term_id, $cats, true ) && (int) $c->term_id !== $principal ); ?>> <?php echo esc_html( $c->name ); ?></label><?php endforeach; ?></div></fieldset>
 					<label class="red-campo"><span>Temas <small>(separe por vírgula)</small></span>
 						<input type="text" name="temas" value="<?php echo esc_attr( $tags ); ?>" placeholder="Reforma tributária, Concessões"></label>
 				</section>
@@ -423,6 +431,8 @@ function dp_red_tela_editor( $id ) {
 					<p><button type="button" class="red-bt sec" id="red-foto-bt">Escolher foto</button> <button type="button" class="red-link-perigo" id="red-foto-tirar" <?php echo $thumb ? '' : 'hidden'; ?>>Tirar foto</button></p>
 					<label class="red-campo"><span>Legenda e crédito</span>
 						<input type="text" name="legenda" value="<?php echo esc_attr( $m( 'dp_legenda' ) ); ?>" placeholder="Descrição. Foto: Nome/Agência"></label>
+					<label class="red-campo"><span>Descrição da foto <small>(texto alternativo, para quem usa leitor de tela)</small></span>
+						<input type="text" name="foto_alt" maxlength="200" value="<?php echo esc_attr( $thumb ? (string) get_post_meta( $thumb, '_wp_attachment_image_alt', true ) : '' ); ?>" placeholder="O que aparece na foto"></label>
 				</section>
 			</aside>
 		</div>
@@ -520,9 +530,16 @@ function dp_red_salvar() {
 	$coautores = array_filter( array_slice( $lista_autores, 1 ), fn( $u ) => $u && user_can( $u, 'edit_posts' ) );
 	dp_salvar_coautores( $id, $coautores );
 
+	$principal = absint( $_POST['editoria_principal'] ?? 0 );
 	$cats = array_values( array_filter( array_map( 'absint', (array) ( $_POST['editorias'] ?? array() ) ) ) );
+	if ( $principal ) {
+		$cats = array_values( array_unique( array_merge( array( $principal ), $cats ) ) );
+	}
 	if ( $cats ) {
 		wp_set_post_categories( $id, $cats );
+	}
+	if ( $principal ) {
+		update_post_meta( $id, 'dp_editoria', $principal );
 	}
 	$temas = array_filter( array_map( 'trim', explode( ',', sanitize_text_field( wp_unslash( $_POST['temas'] ?? '' ) ) ) ) );
 	wp_set_post_tags( $id, $temas );
@@ -530,6 +547,9 @@ function dp_red_salvar() {
 	$foto = absint( $_POST['foto'] ?? 0 );
 	if ( $foto && wp_attachment_is_image( $foto ) ) {
 		set_post_thumbnail( $id, $foto );
+		if ( isset( $_POST['foto_alt'] ) ) {
+			update_post_meta( $foto, '_wp_attachment_image_alt', sanitize_text_field( wp_unslash( $_POST['foto_alt'] ) ) );
+		}
 	} else {
 		delete_post_thumbnail( $id );
 	}

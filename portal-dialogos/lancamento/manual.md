@@ -1,6 +1,6 @@
 ## Dia do lançamento (11 de dezembro de 2026)
 
-Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 06/12/2026. Abaixo, o mesmo roteiro.
+Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 08/12/2026. Abaixo, o mesmo roteiro.
 
 ### Até quarta, 09/12: preparação
 
@@ -13,6 +13,7 @@ Tudo que pode ser feito antes, sem risco para a LP.
 - [ ] **GA4: marcar minuta_inscricao como evento principal (a partir de 23/11).** Depois de publicar o GTM, fazer uma inscrição de teste no portal aceitando os cookies. GA4 › Administrador › Exibição de dados › Eventos › aba Eventos recentes. Achar minuta_inscricao e clicar na estrela ao lado. NÃO usar o botão "Criar evento". *Como conferir:* O evento aparece na aba Eventos principais com a estrela preenchida. *Se der errado:* Se minuta_inscricao não aparecer em Eventos recentes depois de 24 horas: conferir no GTM se a versão foi publicada e repetir a inscrição de teste com os cookies aceitos.
 - [ ] **GA4: configurações da propriedade.** 11 dimensões personalizadas criadas (escopo Evento): tipo_pagina, editoria, tema, autor, formato, pacote_anuncios, versao_layout, componente, posicao, setor, plataforma. Retenção de dados de eventos em 14 meses. Tráfego interno com o IP do escritório e filtro em Testando (depois Ativo). Search Console vinculado ao fluxo Domínio principal. Medição otimizada sem Interações com formulários e sem Engajamento com vídeo. *Como conferir:* GA4 › Administrador: cada item conferido na tela correspondente.
 - [ ] **Anúncios no lançamento: Desligados.** Redação › Anúncios › Situação: Desligados (portal sem anúncios). Salvar e limpar o cache. Quando houver peça cadastrada (interna ou do Ad Manager), trocar para No ar: só os espaços com peça aparecem. Nunca deixar em Prévia depois do lançamento: a Prévia mostra caixas cinza numeradas para todos os leitores. *Como conferir:* Abrir uma matéria e a capa numa janela anônima: nenhum "Publicidade" na página. *Se der errado:* Ainda aparece "Publicidade": limpar o cache (losango › Limpar tudo) e abrir de novo na janela anônima.
+- [ ] **Ajustes da planilha do webdesigner.** Instalar o tema 0.3.0 e o plugin 0.4.0 e abrir o painel do WordPress uma vez (é quando os ajustes rodam). Ferramentas › Ajustes do portal: ler o relatório; os itens com ⚠️ dependem da redação. Atualizar o Complianz para 7.5.9 e mandar à arte da revista a troca "No Direito" → "No Judiciário". *Como conferir:* Abrir /radar-tributario/, /no-judiciario/, /na-midia/ e a página da 7ª edição (sumário com links) numa janela anônima. *Se der errado:* Relatório vazio: o painel foi aberto por alguém que não é administrador. Abrir de novo com o seu usuário.
 - [ ] **Autores com foto.** Redação › Autores: conferir se cada articulista da 7ª edição tem foto, cargo e mini currículo. Quem estiver com "?" na coluna da foto: clicar no nome, Escolher foto, Salvar. Matérias com mais de um autor: abrir na Redação e escolher o Autor 2 (e o 3, se houver). *Como conferir:* Abrir cada artigo de opinião numa janela anônima: as fotos aparecem no topo, sem a silhueta cinza.
 
 ### Quinta, 10/12: véspera

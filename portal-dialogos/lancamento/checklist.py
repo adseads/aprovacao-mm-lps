@@ -5,7 +5,7 @@ Edite só este arquivo e rode:  python3 gerar.py
 Isso gera index.html (página no GitHub) e manual.md (texto para o manual).
 """
 
-ATUALIZADO = '06/12/2026'
+ATUALIZADO = '08/12/2026'
 LANCAMENTO = 'sexta-feira, 11 de dezembro de 2026'
 
 # Valores de DNS atuais (para conferir e para voltar atrás, se preciso).
@@ -68,6 +68,12 @@ FASES = [
           'Nunca deixar em Prévia depois do lançamento: a Prévia mostra caixas cinza numeradas para todos os leitores.'],
          'Abrir uma matéria e a capa numa janela anônima: nenhum "Publicidade" na página.',
          'Ainda aparece "Publicidade": limpar o cache (losango › Limpar tudo) e abrir de novo na janela anônima.'),
+        ('a7', 'Ajustes da planilha do webdesigner',
+         ['Instalar o tema 0.3.0 e o plugin 0.4.0 e abrir o painel do WordPress uma vez (é quando os ajustes rodam).',
+          'Ferramentas › Ajustes do portal: ler o relatório; os itens com ⚠️ dependem da redação.',
+          'Atualizar o Complianz para 7.5.9 e mandar à arte da revista a troca "No Direito" → "No Judiciário".'],
+         'Abrir /radar-tributario/, /no-judiciario/, /na-midia/ e a página da 7ª edição (sumário com links) numa janela anônima.',
+         'Relatório vazio: o painel foi aberto por alguém que não é administrador. Abrir de novo com o seu usuário.'),
         ('a6', 'Autores com foto',
          ['Redação › Autores: conferir se cada articulista da 7ª edição tem foto, cargo e mini currículo.',
           'Quem estiver com "?" na coluna da foto: clicar no nome, Escolher foto, Salvar.',
@@ -200,6 +206,7 @@ MUDANCAS = [
     ('22/11/2026', 'Incluídos os itens do GA4: evento principal minuta_inscricao (marcar a partir de 23/11) e configurações da propriedade.'),
     ('22/11/2026', 'Retirado o popup do II Prêmio: não haverá popup do evento.'),
     ('30/11/2026', 'Redação no portal: login em /entrar, matérias em /redacao. Equipe editorial usa a Redação; só administradores veem o painel do WordPress.'),
+    ('08/12/2026', 'Planilha do webdesigner (07/12): tema 0.3.0 e plugin 0.4.0. Radar Tributário em /radar-tributario/, editoria Na Mídia, editoria principal por matéria, home sem repetição, data e autor nos cartões, textos do Pacto, CNTA e STF corrigidos, fotos e minicurrículos da 7ª edição, sumário da 7ª edição, player do Spotify, títulos com a marca. Item a7 novo.'),
     ('06/12/2026', 'Ajustes do documento da editora (tema 0.2.0 e plugin 0.3.0): até 3 autores com foto, caixa de autor do pé retirada, No Direito virou No Judiciário, capa sem matérias repetidas, termo do texto ligado ao quadro. Anúncios: posições numeradas cadastradas na Redação, com situação Desligados / Prévia / No ar. Itens a5 e a6 atualizados.'),
     ('22/11/2026', 'Levantados os endereços da LP: só / e /old-home. Redirecionamento do dia 11 reduzido a /old-home (ou nenhum, se a página for apagada no Framer).'),
 ]

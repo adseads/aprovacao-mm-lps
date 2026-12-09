@@ -45,7 +45,7 @@ foreach ( $editorias as $slug => $termo ) :
 		<?php endif; ?>
 		<section class="bloco" aria-labelledby="h-op"><div class="wrap com-lateral">
 			<div><div class="cab-bloco"><h2 id="h-op" class="titulo-secao">Opinião</h2><a class="ver-tudo" href="<?php echo esc_url( $url_opiniao ); ?>" data-componente="ver-tudo" data-posicao="opiniao">Todos os artigos</a></div>
-			<div class="opinioes"><?php echo dt_opinioes( 6, 'v1' ); // phpcs:ignore ?></div></div>
+			<div class="opinioes"><?php echo dt_opinioes( 6, 'v1', $usados ); // phpcs:ignore ?></div></div>
 			<aside class="lateral" aria-label="Destaques e publicidade"><?php echo dt_ad_lat( 'lateral-1' ) . dt_mais_lidas( function_exists( 'dp_mais_lidas' ) ? dp_mais_lidas( 3 ) : null ); // phpcs:ignore ?></aside>
 		</div></section>
 		<?php

@@ -20,6 +20,9 @@ function dt_ed_mapa() {
 		'agro'       => array( 'Agro', 'agro', 'agro' ),
 		'regulacao'  => array( 'Regulação', 'regulacao', 'regulacao' ),
 		'tributos'   => array( 'Radar Tributário', 'tributos', 'tributos' ),
+		'radar-tributario' => array( 'Radar Tributário', 'tributos', 'tributos' ),
+		'na-midia'   => array( 'Na Mídia', 'midia', 'regulacao' ),
+		'revista'    => array( 'Revista', 'midia', 'eventos' ),
 		'no-judiciario' => array( 'No Judiciário', 'direito', 'direito' ),
 		'no-direito' => array( 'No Judiciário', 'direito', 'direito' ),
 		'direito'    => array( 'No Judiciário', 'direito', 'direito' ),
@@ -28,9 +31,16 @@ function dt_ed_mapa() {
 	);
 }
 
-/** Slug da editoria do post (a primeira editoria conhecida). */
+/** Slug da editoria do post: a editoria principal escolhida; sem ela, a primeira editoria conhecida. */
 function dt_ed( $post = null ) {
-	$cats = get_the_category( $post ? ( is_object( $post ) ? $post->ID : $post ) : null );
+	$obj = get_post( $post );
+	if ( $obj && $obj->post_type === 'edicao' ) return 'revista';
+	if ( $obj && $obj->post_type === 'evento' ) return 'eventos';
+	if ( $obj && function_exists( 'dp_editoria_principal' ) ) {
+		$pr = dp_editoria_principal( $obj );
+		if ( $pr && ! is_wp_error( $pr ) ) return $pr->slug;
+	}
+	$cats = get_the_category( $obj ? $obj->ID : null );
 	$mapa = dt_ed_mapa();
 	foreach ( (array) $cats as $c ) {
 		if ( isset( $mapa[ $c->slug ] ) ) return $c->slug;
@@ -52,6 +62,7 @@ function dt_icone( $nome ) {
 		'portos'    => '<path d="M2 14h20l-3 6H5zM6 13V8h5V4h2v4h5v5z"/>',
 		'infra'     => '<path d="M2 17h20v2.5H2zM4 16a8 8 0 0 1 16 0zM10.5 5h3v5h-3z"/>',
 		'agro'      => '<path d="M11 21v-7.2C6.5 13.6 4 10.6 4 6c4.6 0 7 2.4 7.4 6.2C12 7.3 15 4 20 4c0 5.2-3 8.4-7 8.9V21z"/>',
+		'midia'     => '<path d="M3 4h14v14.5A1.5 1.5 0 0 0 18.5 20H5a2 2 0 0 1-2-2zm16 4h2v10.5a1.5 1.5 0 0 1-3 0V8zM6 7v4h8V7zm0 6v1.6h8V13zm0 3.4V18h8v-1.6z"/>',
 		'regulacao' => '<path d="M12 2l10 5.5H2zM4.5 9.5h2.5v8H4.5zm6.25 0h2.5v8h-2.5zm6.25 0h2.5v8H17zM2 19.5h20V22H2z"/>',
 		'tributos'  => '<path d="M7 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm10 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM5 19.5 17.6 3.6l1.9 1.5L6.9 21z"/>',
 		'direito'   => '<path d="M11 3h2v15h5v3H6v-3h5zM3 7h18v2H3zM5.5 9 2 15.5h7zm13 0L15 15.5h7z"/>',
@@ -86,12 +97,13 @@ function dt_selo( $slug, $grande = false, $link = false ) {
 function dt_img( $post, $tamanho = 'dt-card', $cls = '', $prioridade = false ) {
 	$id = is_object( $post ) ? $post->ID : $post;
 	if ( has_post_thumbnail( $id ) ) {
-		return get_the_post_thumbnail( $id, $tamanho, array(
+		$h = get_the_post_thumbnail( $id, $tamanho, array(
 			'class'         => $cls,
 			'loading'       => $prioridade ? 'eager' : 'lazy',
 			'fetchpriority' => $prioridade ? 'high' : 'auto',
 			'alt'           => trim( wp_strip_all_tags( get_post_meta( get_post_thumbnail_id( $id ), '_wp_attachment_image_alt', true ) ) ),
 		) );
+		if ( $h ) return $h; // foto apagada da biblioteca: cai no espaço vazio abaixo
 	}
 	return '<span class="' . esc_attr( $cls ) . ' sem-foto" style="display:block;aspect-ratio:3/2;background:var(--nevoa)"></span>';
 }
@@ -112,6 +124,8 @@ function dt_modelo( $post = null ) {
 function dt_rotulo( $post = null ) {
 	$post = get_post( $post );
 	$m = dt_modelo( $post );
+	$tipos = array( 'edicao' => 'Revista', 'evento' => 'Agenda', 'page' => 'Portal' );
+	if ( isset( $tipos[ $post->post_type ] ) ) return $tipos[ $post->post_type ];
 	$r = array( 'episodio' => 'Podcast', 'opiniao' => 'Opinião', 'explicador' => 'Entenda', 'parceiro' => 'Conteúdo de parceiro', 'materia_video' => 'Vídeo' );
 	if ( isset( $r[ $m ] ) ) return $r[ $m ];
 	$ch = dt_campo( 'dp_chapeu', $post->ID );
@@ -122,6 +136,24 @@ function dt_data( $post = null ) {
 	return get_the_date( 'd M Y', $post );
 }
 
+/** "Ana Souza, Presidente da X" quando há um autor só e ele tem cargo; senão, os nomes. */
+function dt_assinatura_curta( $post ) {
+	$ids = dt_autores_ids( $post );
+	$nomes = dt_nomes_autores( $post );
+	if ( count( $ids ) === 1 && dt_modelo( $post ) === 'opiniao' ) {
+		$c = dt_cargo_autor( $ids[0] );
+		if ( $c ) return $nomes . ', ' . $c;
+	}
+	return $nomes;
+}
+
+/** Linha "Autor | 12 nov 2026" dos cartões. */
+function dt_meta_card( $post, $autor = true ) {
+	$post = get_post( $post );
+	$a = $autor && $post->post_type === 'post' ? esc_html( dt_nomes_autores( $post ) ) . ' | ' : '';
+	return '<span class="meta-card">' . $a . '<time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( dt_data( $post ) ) . '</time></span>';
+}
+
 function dt_card( $post, $pos, $tam = 'h3', $resumo = false, $imagem = true ) {
 	$post = get_post( $post );
 	$ed = dt_ed( $post );
@@ -130,7 +162,7 @@ function dt_card( $post, $pos, $tam = 'h3', $resumo = false, $imagem = true ) {
 		dt_ed_classe( $ed ), esc_url( get_permalink( $post ) ), esc_attr( $pos ), esc_attr( $post->post_name ),
 		$imagem ? dt_img( $post, 'dt-card', 'img' ) : '',
 		esc_html( dt_rotulo( $post ) ), esc_attr( $tam ), esc_html( get_the_title( $post ) ),
-		$resumo ? '<p class="resumo">' . esc_html( dt_linha_fina( $post ) ) . '</p>' : ''
+		( $resumo ? '<p class="resumo">' . esc_html( dt_linha_fina( $post ) ) . '</p>' : '' ) . dt_meta_card( $post )
 	);
 }
 
@@ -149,7 +181,7 @@ function dt_item( $post, $pos, $comp = 'lista' ) {
 		'<a class="item %s" href="%s" data-componente="%s" data-posicao="%s" data-conteudo-id="%s">%s<span><span class="chapeu">%s</span><span class="h3 t">%s</span><span class="resumo" style="display:block">%s</span><span class="meta">%s | %s</span></span></a>',
 		dt_ed_classe( dt_ed( $post ) ), esc_url( get_permalink( $post ) ), esc_attr( $comp ), esc_attr( $pos ), esc_attr( $post->post_name ),
 		dt_img( $post, 'dt-card' ), esc_html( dt_rotulo( $post ) ), esc_html( get_the_title( $post ) ),
-		esc_html( dt_linha_fina( $post ) ), esc_html( dt_nomes_autores( $post ) ), esc_html( dt_data( $post ) )
+		esc_html( dt_linha_fina( $post ) ), esc_html( $post->post_type === 'post' ? dt_assinatura_curta( $post ) : dt_rotulo( $post ) ), esc_html( dt_data( $post ) )
 	);
 }
 
@@ -401,7 +433,7 @@ function dt_ligar_quadros( $html ) {
 	$termos = array();
 	$html = preg_replace_callback( '~<p class="quadro([^"]*)"([^>]*)>(.*?)</p>~s', function ( $m ) use ( &$n, &$termos ) {
 		$n++;
-		$id = 'quadro-' . $n;
+		$id = preg_match( '~\bid="([^"]+)"~', $m[2], $idm ) ? $idm[1] : 'quadro-' . $n;
 		$texto = trim( html_entity_decode( wp_strip_all_tags( preg_replace( '~^\s*<strong>.*?</strong>~s', '', $m[3] ) ), ENT_QUOTES, 'UTF-8' ) );
 		if ( preg_match( '~^(?:(?:O|A|Os|As)\s+)?([^,.;:()—–]{3,60}?)(?:,|\s+(?:é|são|corresponde|consiste|significa|refere-se)\s)~u', $texto, $t ) ) {
 			$termo = trim( $t[1] );
@@ -409,7 +441,8 @@ function dt_ligar_quadros( $html ) {
 				$termos[ $id ] = $termo;
 			}
 		}
-		$attrs = preg_match( '~\bid=~', $m[2] ) ? $m[2] : ' id="' . $id . '"' . $m[2];
+		$attrs = isset( $idm[1] ) ? $m[2] : ' id="' . $id . '"' . $m[2];
+		unset( $idm );
 		return '<p class="quadro' . $m[1] . '"' . $attrs . '>' . $m[3] . '</p>';
 	}, $html );
 

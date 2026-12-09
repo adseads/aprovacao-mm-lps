@@ -12,8 +12,9 @@ function dp_editorias_padrao() {
 		'infra'      => 'Infra',
 		'agro'       => 'Agro',
 		'regulacao'  => 'Regulação',
-		'tributos'   => 'Tributos',
+		'radar-tributario' => 'Radar Tributário',
 		'no-judiciario' => 'No Judiciário',
+		'na-midia'   => 'Na Mídia',
 	);
 }
 

@@ -29,6 +29,11 @@
       var cm = document.querySelector('#cmplz-manage-consent button.cmplz-manage-consent') || document.querySelector('button.cmplz-manage-consent');
       if (cm) { cm.click(); }
       else if (typeof window.cmplz_set_banner_status === 'function') { window.cmplz_set_banner_status('show'); }
+      else {
+        // Sem o botão do Complianz na página: mostra o banner direto
+        var bn = document.querySelector('.cmplz-cookiebanner');
+        if (bn) { bn.classList.remove('cmplz-hidden', 'cmplz-dismissed'); bn.classList.add('cmplz-show'); bn.style.display = ''; }
+      }
     }
   });
 
@@ -239,9 +244,20 @@
       while (n && !n.classList.contains('mes')) { if (n.classList.contains('linha-ev') && !n.hidden) tem = true; n = n.nextElementSibling; }
       h.hidden = !tem;
     });
-    document.querySelector('.vazio').style.display = vis ? 'none' : 'block';
+    vis += document.querySelectorAll('.ev-inst').length; // o evento institucional aparece sempre
+    document.querySelector('.vazio').hidden = vis > 0;
     window.dtEvento('filtro_agenda', {setor:s, mes:m});
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); aplicar(); }); });
   sel.addEventListener('change', aplicar);
+})();
+
+// Data do cabeçalho calculada no navegador (a página pode vir do cache de outro dia)
+(function(){
+  var el = document.querySelector('[data-data-hoje]');
+  if (!el || !window.Intl) return;
+  try {
+    var t = new Intl.DateTimeFormat('pt-BR', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'America/Sao_Paulo'}).format(new Date());
+    el.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+  } catch (x) {}
 })();

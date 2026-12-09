@@ -50,7 +50,7 @@ echo dt_ad_topo(); // phpcs:ignore
 		}
 		if ( ! $ev ) echo '<p class="meta" style="padding:24px 0">Nenhum evento agendado no momento.</p>';
 		?>
-		<p class="vazio">Nenhum evento para esse filtro. Escolha outro setor ou mês.</p>
+		<p class="vazio" hidden>Nenhum evento para esse filtro. Escolha outro setor ou mês.</p>
 		<div class="nv-int" style="padding:22px 0"><?php echo dt_ad( 728, 90, 'entre-lista' ); // phpcs:ignore ?></div>
 	</div>
 	<aside class="lateral"><?php echo dt_ad_lat(); // phpcs:ignore ?>

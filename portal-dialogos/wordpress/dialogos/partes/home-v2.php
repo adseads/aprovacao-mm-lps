@@ -5,6 +5,8 @@
 require_once __DIR__ . '/blocos-home.php';
 
 $ultimas = $buscar( array( 'numberposts' => 4 ) );
+// Fora de "Mais lidas", cada matéria aparece uma vez na home: manchete, Últimas e Opinião saem primeiro; os setores usam o que sobra.
+$html_opinioes = dt_opinioes( 4, 'v2', $usados );
 echo dt_ad_topo(); // phpcs:ignore
 ?>
 <div class="wrap">
@@ -14,8 +16,8 @@ echo dt_ad_topo(); // phpcs:ignore
 		<?php foreach ( $ultimas as $i => $p ) :
 			$ed = dt_ed( $p );
 			$quando = get_the_date( 'Ymd', $p ) === wp_date( 'Ymd' ) ? get_the_time( 'H\hi', $p ) : ( get_the_date( 'Ymd', $p ) === wp_date( 'Ymd', strtotime( '-1 day' ) ) ? 'ontem' : get_the_date( 'd/m', $p ) );
-			printf( '<a href="%s" data-componente="ultimas" data-posicao="%d" data-conteudo-id="%s"><span class="chapeu %s">%s</span><span class="h4 t"><span class="hora">%s</span>%s</span></a>',
-				esc_url( get_permalink( $p ) ), $i + 1, esc_attr( $p->post_name ), esc_attr( dt_ed_classe( $ed ) ), esc_html( dt_ed_info( $ed )[0] ), esc_html( $quando ), esc_html( get_the_title( $p ) ) );
+			printf( '<a href="%s" data-componente="ultimas" data-posicao="%d" data-conteudo-id="%s"><span class="chapeu %s">%s</span><span class="h4 t"><span class="hora">%s</span>%s</span><span class="meta-card">%s</span></a>',
+				esc_url( get_permalink( $p ) ), $i + 1, esc_attr( $p->post_name ), esc_attr( dt_ed_classe( $ed ) ), esc_html( dt_ed_info( $ed )[0] ), esc_html( $quando ), esc_html( get_the_title( $p ) ), esc_html( dt_nomes_autores( $p ) ) );
 		endforeach; ?>
 	</div>
 </section>
@@ -32,12 +34,12 @@ echo dt_ad_topo(); // phpcs:ignore
 	</div>
 	<div class="grade-setores">
 		<?php
-		// Cada matéria aparece em um setor só e nunca repete a manchete (os setores podem repetir as "Últimas").
+		// Cada matéria aparece em um setor só e nunca repete o que já está na home (manchete, Últimas, Opinião).
 		// Distribui em rodadas (uma matéria por setor a cada rodada), começando pelos setores com menos matérias,
 		// para nenhum setor ficar vazio. Em cada escolha, prefere a matéria cuja editoria principal é aquele setor.
 		$cand = array();
 		foreach ( $editorias as $slug => $t ) {
-			$cand[ $slug ] = get_posts( array( 'numberposts' => 12, 'cat' => $t->term_id, 'post__not_in' => $manchete ? array( $manchete->ID ) : array(), 'ignore_sticky_posts' => true ) );
+			$cand[ $slug ] = get_posts( array( 'numberposts' => 12, 'cat' => $t->term_id, 'post__not_in' => $usados, 'ignore_sticky_posts' => true ) );
 		}
 		$ordem_setores = array_keys( $cand );
 		usort( $ordem_setores, function ( $a, $b ) use ( $cand ) { return count( $cand[ $a ] ) <=> count( $cand[ $b ] ); } );
@@ -64,11 +66,11 @@ echo dt_ad_topo(); // phpcs:ignore
 				<div class="topo-p"><h3 class="nome" id="st-<?php echo esc_attr( $slug ); ?>"><?php echo dt_icone( $info[1] ) . esc_html( $info[0] ); // phpcs:ignore ?></h3><span class="seu">Seu setor</span><a class="mais" href="<?php echo esc_url( get_category_link( $t ) ); ?>" data-componente="setor-ver-tudo" data-posicao="<?php echo esc_attr( $slug ); ?>">Ver tudo</a></div>
 				<?php if ( $posts ) :
 					$p = $posts[0];
-					printf( '<a class="lead" href="%s" data-componente="setor-destaque" data-posicao="%s-1" data-conteudo-id="%s">%s<span><span class="chapeu">%s</span><span class="h4 t">%s</span></span></a>',
-						esc_url( get_permalink( $p ) ), esc_attr( $slug ), esc_attr( $p->post_name ), dt_img( $p, 'dt-quadrada' ), esc_html( dt_rotulo( $p ) ), esc_html( get_the_title( $p ) ) ); // phpcs:ignore
+					printf( '<a class="lead" href="%s" data-componente="setor-destaque" data-posicao="%s-1" data-conteudo-id="%s">%s<span><span class="chapeu">%s</span><span class="h4 t">%s</span>%s</span></a>',
+						esc_url( get_permalink( $p ) ), esc_attr( $slug ), esc_attr( $p->post_name ), dt_img( $p, 'dt-quadrada' ), esc_html( dt_rotulo( $p ) ), esc_html( get_the_title( $p ) ), dt_meta_card( $p ) ); // phpcs:ignore
 					echo '<ul>';
 					foreach ( array_slice( $posts, 1 ) as $k => $o ) {
-						printf( '<li><a class="t" href="%s" data-componente="setor-lista" data-posicao="%s-%d" data-conteudo-id="%s">%s</a></li>', esc_url( get_permalink( $o ) ), esc_attr( $slug ), $k + 2, esc_attr( $o->post_name ), esc_html( get_the_title( $o ) ) );
+						printf( '<li><a class="t" href="%s" data-componente="setor-lista" data-posicao="%s-%d" data-conteudo-id="%s">%s</a>%s</li>', esc_url( get_permalink( $o ) ), esc_attr( $slug ), $k + 2, esc_attr( $o->post_name ), esc_html( get_the_title( $o ) ), dt_meta_card( $o ) ); // phpcs:ignore
 					}
 					echo '</ul>';
 				else : ?>
@@ -91,7 +93,7 @@ echo dt_ad_topo(); // phpcs:ignore
 			<a class="btn btn-laranja" href="<?php echo esc_url( $url_podcast ); ?>" data-componente="podcast-cta" data-posicao="home">Todos os episódios</a></div>
 	</article>
 	<?php else : ?><div></div><?php endif; ?>
-	<div class="op-lista"><h2>Opinião</h2><?php echo dt_opinioes( 4, 'v2' ); // phpcs:ignore ?><p style="margin:14px 0 0"><a class="ver-tudo" href="<?php echo esc_url( $url_opiniao ); ?>" data-componente="ver-tudo" data-posicao="opiniao">Todos os artigos</a></p></div>
+	<div class="op-lista"><h2>Opinião</h2><?php echo $html_opinioes; // phpcs:ignore ?><p style="margin:14px 0 0"><a class="ver-tudo" href="<?php echo esc_url( $url_opiniao ); ?>" data-componente="ver-tudo" data-posicao="opiniao">Todos os artigos</a></p></div>
 	<aside class="lateral"><?php echo dt_ad_lat( 'lateral-1' ) . dt_mais_lidas( function_exists( 'dp_mais_lidas' ) ? dp_mais_lidas( 3 ) : null ); // phpcs:ignore ?></aside>
 </div>
 

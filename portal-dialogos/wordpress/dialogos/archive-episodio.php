@@ -26,6 +26,7 @@ $ultimo = get_posts( array( 'post_type' => 'episodio', 'numberposts' => 1 ) );
 			<div><span class="seta-rotulo"><span class="s">→</span><span class="r"><?php echo esc_html( dt_ep_numero( $ep ) ); ?></span></span>
 				<h2 class="h2" style="margin-top:12px"><a class="t" href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 				<p class="resumo" style="font-size:16px"><?php echo esc_html( dt_linha_fina( $ep ) ); ?></p>
+				<p class="meta"><?php echo esc_html( dt_data( $ep ) . ( dt_campo( 'dp_duracao', $ep->ID ) ? ' | ' . dt_campo( 'dp_duracao', $ep->ID ) : '' ) ); ?></p>
 				<div class="pessoas"><?php echo dt_convidado( $ep ); // phpcs:ignore ?></div></div>
 		</article>
 		<?php

@@ -22,7 +22,7 @@ if ( ! $manchete ) {
 $manchete = $manchete ? $manchete[0] : null;
 
 $editorias = array();
-foreach ( array( 'portos', 'infra', 'agro', 'regulacao', 'tributos', 'no-judiciario', 'no-direito' ) as $slug ) {
+foreach ( array( 'portos', 'infra', 'agro', 'regulacao', 'radar-tributario', 'tributos', 'no-judiciario', 'no-direito' ) as $slug ) {
 	$t = get_term_by( 'slug', $slug, 'category' );
 	if ( $t ) $editorias[ $slug ] = $t;
 }

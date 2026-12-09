@@ -25,6 +25,9 @@ echo dt_ad_topo(); // phpcs:ignore
 		</div><?php endif; ?>
 	</div>
 </div>
+<?php if ( $spotify && preg_match( '~open\.spotify\.com/(?:intl-[a-z-]+/)?(episode|show)/([A-Za-z0-9]+)~', $spotify, $sp ) ) : ?>
+<div class="spotify-player"><iframe title="Ouvir no Spotify: <?php echo esc_attr( get_the_title() ); ?>" src="<?php echo esc_url( 'https://open.spotify.com/embed/' . $sp[1] . '/' . $sp[2] ); ?>" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+<?php endif; ?>
 <header class="art-cab" style="text-align:left;padding-top:24px"><p style="margin:0 0 14px"><?php echo dt_selo( $ed !== 'uncategorized' && $ed !== 'sem-categoria' ? $ed : 'podcast', false, true ); // phpcs:ignore ?></p><span class="seta-rotulo"><span class="s">→</span><span class="r"><?php echo esc_html( dt_ep_numero( $ep ) ); ?></span></span>
 	<h1 class="h1" style="margin:14px 0"><?php the_title(); ?></h1><?php $f = dt_linha_fina( $ep ); if ( $f ) : ?><p class="fina" style="margin-inline:0"><?php echo esc_html( $f ); ?></p><?php endif; ?></header>
 <div class="art-meta"><span class="meta">Publicado em <b><?php echo esc_html( get_the_date( 'd M Y' ) ); ?></b><?php echo dt_campo( 'dp_duracao' ) ? ' | ' . esc_html( dt_campo( 'dp_duracao' ) ) : ''; ?></span><?php echo dt_compartilhar(); // phpcs:ignore ?></div></div>
