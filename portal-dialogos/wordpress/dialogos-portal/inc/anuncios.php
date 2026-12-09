@@ -246,7 +246,7 @@ function dp_red_tela_anuncios() {
 	$modo  = dp_anuncios_modo();
 	$admin = current_user_can( 'manage_options' );
 	$c     = dp_config();
-	$niveis = array( 'leve' => 'Leve', 'equilibrada' => 'Equilibrada', 'intensiva' => 'Intensiva', 'hard' => 'Hard' );
+	$niveis = array( 'nenhum' => 'Sem anúncios', 'leve' => 'Leve', 'equilibrada' => 'Equilibrada', 'intensiva' => 'Intensiva', 'hard' => 'Hard' );
 	$txt = array(
 		'desligado' => array( 'Anúncios desligados', 'O portal está sem nenhum anúncio em todas as páginas. Você pode cadastrar as peças agora: elas só aparecem quando os anúncios forem colocados no ar.' ),
 		'previa'    => array( 'Prévia', 'Todos os leitores veem os espaços de anúncio numerados (caixas cinza). Os espaços com peça cadastrada já mostram a peça. Use só antes do lançamento.' ),

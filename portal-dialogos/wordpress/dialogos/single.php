@@ -112,7 +112,7 @@ if ( $modelo === 'opiniao' ) :
 		<div class="art-meta" style="margin-top:0;border-top:0"><?php echo $meta(); // phpcs:ignore ?></div>
 	</div>
 	<div class="wrap com-lateral"><div><div class="texto"><?php echo $conteudo; // phpcs:ignore ?></div>
-		<p class="aviso-op">Os artigos assinados são de responsabilidade dos autores e não refletem necessariamente a opinião da Diálogos Estruturantes.</p><?php echo $etiquetas; // phpcs:ignore ?></div>
+		<p class="aviso-op">Os artigos assinados são de responsabilidade dos autores e não refletem necessariamente a opinião da Diálogos Estruturantes.</p><?php echo $etiquetas; // phpcs:ignore ?><div class="idedis-artigo"><?php echo dt_idedis( 'cor', 'artigo' ); // phpcs:ignore ?></div></div>
 		<aside class="lateral"><?php echo dt_ad_lat(); // phpcs:ignore ?><?php if ( $lista_outros ) : ?><section class="outros-op"><h3>Outros artigos</h3><?php echo $lista_outros; // phpcs:ignore ?></section><?php endif; ?><div class="gruda"><?php echo dt_ad_half(); // phpcs:ignore ?></div></aside>
 	</div>
 	</article>
@@ -153,7 +153,7 @@ $rotulo = $modelo === 'explicador' ? 'Entenda' : ( $modelo === 'materia_video' ?
 	}
 	echo $conteudo; // phpcs:ignore
 	?>
-</div><?php echo $etiquetas; // phpcs:ignore ?></div>
+</div><?php echo $etiquetas; // phpcs:ignore ?><div class="idedis-artigo"><?php echo dt_idedis( 'cor', 'artigo' ); // phpcs:ignore ?></div></div>
 <?php echo $lateral; // phpcs:ignore ?>
 </div>
 </article>

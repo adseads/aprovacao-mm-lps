@@ -9,7 +9,8 @@ $ultimo = get_posts( array( 'post_type' => 'episodio', 'numberposts' => 1 ) );
 ?>
 <section class="pod-hero"><div class="wrap">
 	<div><span class="selo ed-podcast"><?php echo dt_icone( 'podcast' ); // phpcs:ignore ?>Podcast</span><h1>Diálogos Estruturantes</h1>
-	<p>Conversas com quem decide e executa a infraestrutura do país: empresários, gestores públicos e especialistas.</p></div>
+	<p>Conversas com quem decide e executa a infraestrutura do país: empresários, gestores públicos e especialistas.</p>
+	<?php echo dt_idedis( 'branco', 'podcast' ); // phpcs:ignore ?></div>
 	<?php if ( $ultimo ) echo str_replace( array( '<div class="video"', '</div>' ), array( '<a href="' . esc_url( get_permalink( $ultimo[0] ) ) . '" data-componente="episodio-destaque" data-posicao="hero" class="video"', '</a>' ), dt_video( '', $ultimo[0] ) ); // phpcs:ignore ?>
 </div></section>
 <div class="wrap com-lateral bloco">

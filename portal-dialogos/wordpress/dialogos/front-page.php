@@ -15,7 +15,15 @@ $buscar = function ( $args ) use ( &$usados ) {
 };
 
 $fixos = get_option( 'sticky_posts' );
-$manchete = $fixos ? $buscar( array( 'numberposts' => 1, 'post__in' => $fixos ) ) : array();
+// Manchete: a primeira matéria fixada (Redação › "Manchete da capa") que já está publicada.
+$manchete = array();
+foreach ( (array) $fixos as $f ) {
+	if ( get_post_status( $f ) === 'publish' && get_post_type( $f ) === 'post' ) {
+		$manchete = array( get_post( $f ) );
+		$usados[] = (int) $f;
+		break;
+	}
+}
 if ( ! $manchete ) {
 	$manchete = $buscar( array( 'numberposts' => 1 ) );
 }

@@ -26,7 +26,7 @@ function dp_niveis( $com_padrao = true ) {
 	if ( $com_padrao ) {
 		$n['padrao'] = 'Padrão do portal';
 	}
-	return $n + array( 'leve' => 'Leve', 'equilibrada' => 'Equilibrada', 'intensiva' => 'Intensiva', 'hard' => 'Hard' );
+	return $n + array( 'nenhum' => 'Sem anúncios', 'leve' => 'Leve', 'equilibrada' => 'Equilibrada', 'intensiva' => 'Intensiva', 'hard' => 'Hard' );
 }
 
 add_action( 'acf/init', function () {
@@ -114,6 +114,22 @@ add_action( 'acf/init', function () {
 			dp_f( 'dp_pdf', 'PDF da edição', 'file', array( 'return_format' => 'url', 'wrapper' => array( 'width' => 34 ) ) ),
 			dp_f( 'dp_folhear', 'Link para folhear (opcional)', 'url' ),
 			dp_f( 'dp_linha_fina', 'Chamada da capa', 'textarea', array( 'rows' => 2 ) ),
+		),
+	) );
+
+	// Publicações
+	acf_add_local_field_group( array(
+		'key'      => 'group_dp_publicacao',
+		'title'    => 'Dados da publicação',
+		'position' => 'acf_after_title',
+		'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'publicacao' ) ) ),
+		'fields'   => array(
+			dp_f( 'dp_pub_tipo', 'Tipo', 'select', array( 'choices' => array( 'Livro' => 'Livro', 'E-book' => 'E-book', 'Estudo' => 'Estudo', 'Relatório' => 'Relatório', 'Guia' => 'Guia' ), 'wrapper' => array( 'width' => 25 ) ) ),
+			dp_f( 'dp_pub_autores', 'Autores ou organizadores', 'text', array( 'wrapper' => array( 'width' => 50 ) ) ),
+			dp_f( 'dp_pub_ano', 'Ano', 'number', array( 'wrapper' => array( 'width' => 25 ) ) ),
+			dp_f( 'dp_pub_link', 'Link para comprar ou baixar', 'url', array( 'wrapper' => array( 'width' => 60 ) ) ),
+			dp_f( 'dp_pub_botao', 'Texto do botão', 'text', array( 'placeholder' => 'Baixar grátis / Comprar', 'wrapper' => array( 'width' => 40 ) ) ),
+			dp_f( 'dp_linha_fina', 'Resumo curto (aparece na lista)', 'textarea', array( 'rows' => 2 ) ),
 		),
 	) );
 

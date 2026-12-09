@@ -31,16 +31,19 @@ function dp_ajuste_foto( $nome, $titulo, $alt ) {
 	if ( $ja ) {
 		return (int) $ja[0];
 	}
-	$arq = DP_DIR . 'ajustes/fotos/' . $nome . '.jpg';
+	// "fotos/nome" é o padrão; "edicao-06/nome" ou "edicao-06/arquivo.pdf" pegam de outra pasta.
+	$rel = strpos( $nome, '/' ) !== false ? $nome : 'fotos/' . $nome;
+	$arq = DP_DIR . 'ajustes/' . $rel . ( preg_match( '/\.[a-z]{3,4}$/', $rel ) ? '' : '.jpg' );
 	if ( ! file_exists( $arq ) ) {
 		return 0;
 	}
+	$base = basename( $arq );
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$tmp = wp_tempnam( $nome . '.jpg' );
+	$tmp = wp_tempnam( $base );
 	copy( $arq, $tmp );
-	$id = media_handle_sideload( array( 'name' => $nome . '.jpg', 'tmp_name' => $tmp ), 0, $titulo );
+	$id = media_handle_sideload( array( 'name' => $base, 'tmp_name' => $tmp ), 0, $titulo );
 	if ( is_wp_error( $id ) ) {
 		@unlink( $tmp ); // phpcs:ignore
 		dp_rel( 'Não consegui enviar a foto ' . $nome . ': ' . $id->get_error_message(), false );

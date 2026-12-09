@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DT_VERSAO', '0.3.0' );
+define( 'DT_VERSAO', '0.4.0' );
 define( 'DT_URI', get_template_directory_uri() );
 
 require_once get_template_directory() . '/inc/ajudantes.php';
@@ -24,6 +24,7 @@ add_action( 'after_setup_theme', function () {
 		if ( is_post_type_archive( 'edicao' ) ) $t['title'] = 'Revista';
 		if ( is_post_type_archive( 'episodio' ) ) $t['title'] = 'Podcast';
 		if ( is_post_type_archive( 'evento' ) ) $t['title'] = 'Agenda';
+		if ( is_post_type_archive( 'publicacao' ) ) $t['title'] = 'Publicações';
 		if ( is_front_page() ) { $t['title'] = 'Diálogos Estruturantes'; $t['site'] = ''; $t['tagline'] = 'O ponto de encontro de quem faz o Brasil acontecer'; }
 		return array_filter( $t );
 	} );

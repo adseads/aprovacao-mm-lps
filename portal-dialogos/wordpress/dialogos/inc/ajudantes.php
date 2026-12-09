@@ -483,3 +483,53 @@ function dt_ligar_quadros( $html ) {
 	}
 	return $html;
 }
+
+/* ---------- Instituto IDEDIS: "Uma iniciativa" ---------- */
+function dt_url_instituto() {
+	$p = get_page_by_path( 'instituto-idedis' );
+	return $p && $p->post_status === 'publish' ? get_permalink( $p ) : '';
+}
+/**
+ * Selo "Uma iniciativa Instituto IDEDIS".
+ * $cor: 'cor' (fundo claro) ou 'branco' (fundo marinho); $curto: sem a frase "Desenvolvimento e integração setorial".
+ */
+function dt_idedis( $cor = 'cor', $pos = '', $curto = true ) {
+	$arq = 'idedis-' . ( $cor === 'branco' ? 'branco' : 'cor' ) . ( $curto ? '-curto' : '' ) . '.png';
+	$dim = $curto ? array( 900, 146 ) : array( 1200, 271 );
+	$miolo = '<span class="idedis-rot">Uma iniciativa</span><img src="' . esc_url( DT_URI . '/assets/' . $arq ) . '" alt="Instituto IDEDIS (Instituto Diálogos Estruturantes)" width="' . $dim[0] . '" height="' . $dim[1] . '" loading="lazy" decoding="async">';
+	$url = dt_url_instituto();
+	$cls = 'idedis idedis-' . esc_attr( $cor ) . ( $pos ? ' idedis-' . esc_attr( $pos ) : '' );
+	return $url
+		? '<a class="' . $cls . '" href="' . esc_url( $url ) . '" data-componente="idedis" data-posicao="' . esc_attr( $pos ) . '">' . $miolo . '</a>'
+		: '<span class="' . $cls . '">' . $miolo . '</span>';
+}
+
+/* ---------- Gaveta do menu (botão sanduíche) ---------- */
+function dt_gaveta() {
+	$li = function ( $url, $txt, $pos, $cls = '' ) {
+		return '<li' . ( $cls ? ' class="' . esc_attr( $cls ) . '"' : '' ) . '><a href="' . esc_url( $url ) . '" data-componente="menu-gaveta" data-posicao="' . esc_attr( $pos ) . '">' . esc_html( $txt ) . '</a></li>';
+	};
+	$ed = '';
+	foreach ( get_categories( array( 'hide_empty' => false ) ) as $c ) {
+		if ( in_array( $c->slug, array( 'uncategorized', 'sem-categoria' ), true ) ) continue;
+		$ed .= $li( get_category_link( $c ), $c->name, $c->slug, dt_ed_classe( $c->slug ) );
+	}
+	$fmt = $li( home_url( '/opiniao/' ), 'Opinião', 'opiniao' )
+		. $li( home_url( '/entenda/' ), 'Entenda', 'entenda' )
+		. $li( get_post_type_archive_link( 'episodio' ) ?: home_url( '/podcast/' ), 'Podcast', 'podcast' )
+		. $li( get_post_type_archive_link( 'edicao' ) ?: home_url( '/revista/' ), 'Revista', 'revista' )
+		. $li( get_post_type_archive_link( 'publicacao' ) ?: home_url( '/publicacoes/' ), 'Publicações', 'publicacoes', 'destaque' )
+		. $li( get_post_type_archive_link( 'evento' ) ?: home_url( '/agenda/' ), 'Agenda', 'agenda' )
+		. $li( dt_url_newsletter(), 'Newsletter', 'newsletter' );
+	$port = $li( home_url( '/quem-somos/' ), 'Quem somos', 'quem-somos' )
+		. ( dt_url_instituto() ? $li( dt_url_instituto(), 'Instituto IDEDIS', 'instituto' ) : '' )
+		. $li( home_url( '/quem-somos/#anuncie' ), 'Anuncie', 'anuncie' )
+		. $li( home_url( '/quem-somos/#contato' ), 'Contato', 'contato' );
+	return '<div class="gaveta" id="gaveta" hidden><div class="gaveta-fundo" data-menu-fechar></div>'
+		. '<div class="gaveta-painel" role="dialog" aria-modal="true" aria-label="Menu do portal">'
+		. '<div class="gaveta-cab"><span>Menu</span><button type="button" class="btn-icone" data-menu-fechar aria-label="Fechar menu">×</button></div>'
+		. '<form class="gaveta-busca" role="search" action="' . esc_url( home_url( '/' ) ) . '"><label class="sr" for="gaveta-s">Buscar no portal</label><input id="gaveta-s" type="search" name="s" placeholder="Buscar no portal"><button class="btn btn-marinho" type="submit">Buscar</button></form>'
+		. '<div class="gaveta-grupos"><div><h2>Editorias</h2><ul>' . $ed . '</ul></div><div><h2>Formatos</h2><ul>' . $fmt . '</ul></div><div><h2>O portal</h2><ul>' . $port . '</ul></div></div>'
+		. '<div class="gaveta-idedis">' . dt_idedis( 'cor', 'menu', false ) . '</div>'
+		. '</div></div>';
+}

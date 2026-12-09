@@ -1,0 +1,230 @@
+{
+ "itens": [
+  {
+   "slug": "fertilizantes-a-proxima-revolucao-precisa-vir-da-ciencia",
+   "tipo": "post",
+   "titulo": "Fertilizantes: a próxima revolução precisa vir da ciência",
+   "modelo": "opiniao",
+   "editoria": "agro",
+   "outras": [],
+   "temas": [
+    "fertilizantes",
+    "CNA",
+    "Plano Nacional de Fertilizantes"
+   ],
+   "linha_fina": "Dependência de 90% de adubos importados deixou de ser problema de mercado e virou questão de soberania nacional; a resposta passa pela pesquisa",
+   "autores": [
+    "Bruno Lucchi"
+   ],
+   "data": "2026-09-15 10:10:00",
+   "foto": ""
+  },
+  {
+   "slug": "conflitos-internacionais-pesam-no-bolso-do-consumidor",
+   "tipo": "episodio",
+   "numero": 1,
+   "titulo": "Conflitos internacionais pesam no bolso do consumidor",
+   "editoria": "agro",
+   "temas": [
+    "fertilizantes",
+    "CNA"
+   ],
+   "linha_fina": "Técnico da CNA alerta que a dependência de 90% de fertilizantes importados encarece o alimento e defende plano de Estado para produzir adubos no país",
+   "convidado": "Guilherme Rios",
+   "convidado_cargo": "Técnico do Departamento de Economia da CNA",
+   "autores": [
+    "Luiz Roberto Marinho"
+   ],
+   "data": "2026-09-15 10:08:00",
+   "foto": "podcast-guilherme-rios",
+   "legenda": "Guilherme Rios, da CNA, no estúdio do podcast Diálogos Estruturantes"
+  },
+  {
+   "slug": "crise-mundial-problema-nacional",
+   "tipo": "post",
+   "titulo": "Crise mundial, problema nacional",
+   "modelo": "materia",
+   "chapeu": "Matéria de capa",
+   "editoria": "infra",
+   "outras": [
+    "agro",
+    "portos"
+   ],
+   "temas": [
+    "guerras",
+    "fertilizantes",
+    "CAP",
+    "Estreito de Ormuz",
+    "PNL 2050"
+   ],
+   "linha_fina": "Do petróleo ao agronegócio, conflitos internacionais impactam o desenvolvimento econômico do Brasil a curto, médio e longo prazos",
+   "autores": [
+    "Luiz Roberto Marinho"
+   ],
+   "data": "2026-09-15 10:06:00",
+   "foto": "obra-rodovia-capa",
+   "legenda": "Obra rodoviária: insumos asfálticos chegam a 70% do valor dos contratos de manutenção"
+  },
+  {
+   "slug": "aneor-obtem-do-dnit-reajuste-pela-alta-do-cap",
+   "tipo": "episodio",
+   "numero": 2,
+   "titulo": "Aneor obtém do DNIT reajuste pela alta do CAP",
+   "editoria": "infra",
+   "temas": [
+    "Aneor",
+    "DNIT",
+    "CAP"
+   ],
+   "linha_fina": "Presidente da Aneor conta como a entidade conseguiu o reequilíbrio dos contratos de obras rodoviárias e diz que a negociação segue para diesel, cimento e aço",
+   "convidado": "Danniel Zveiter e Hideraldo Caron",
+   "convidado_cargo": "Presidente e diretor de Relações Institucionais da Aneor",
+   "autores": [
+    "Luiz Roberto Marinho"
+   ],
+   "data": "2026-09-15 10:04:00",
+   "foto": "podcast-aneor",
+   "legenda": "Danniel Zveiter e Hideraldo Caron, da Aneor, no estúdio do podcast Diálogos Estruturantes"
+  },
+  {
+   "slug": "quando-o-setor-fala-o-pais-precisa-ouvir",
+   "tipo": "post",
+   "titulo": "Quando o setor fala, o país precisa ouvir",
+   "modelo": "opiniao",
+   "editoria": "na-midia",
+   "outras": [],
+   "temas": [
+    "comunicação",
+    "imprensa"
+   ],
+   "linha_fina": "Conhecimento técnico e acesso institucional não garantem espaço no debate público: é preciso fazer o assunto atravessar a bolha",
+   "autores": [
+    "Bernardo Bittar"
+   ],
+   "data": "2026-09-15 10:03:00",
+   "foto": ""
+  },
+  {
+   "slug": "na-midia-fenop-na-folha-de-s-paulo-e-aneor-em-o-globo",
+   "tipo": "post",
+   "titulo": "Na mídia: Fenop na Folha de S.Paulo e Aneor em O Globo",
+   "modelo": "materia",
+   "chapeu": "Na mídia",
+   "editoria": "na-midia",
+   "outras": [
+    "portos",
+    "infra"
+   ],
+   "temas": [
+    "Fenop",
+    "Aneor",
+    "reforma tributária"
+   ],
+   "linha_fina": "Entidades do setor ganharam espaço nas colunas Painel e de Lauro Jardim com alertas sobre a reforma tributária e o novo marco dos portos",
+   "autores": [
+    "Luiz Roberto Marinho"
+   ],
+   "data": "2026-09-15 10:02:00",
+   "foto": "na-midia-folha",
+   "legenda": "Nota da coluna Painel, da Folha de S.Paulo"
+  },
+  {
+   "slug": "ormuz-e-a-resiliencia-das-cadeias-logisticas-internacionais",
+   "tipo": "post",
+   "titulo": "Ormuz e a resiliência das cadeias logísticas internacionais",
+   "modelo": "opiniao",
+   "editoria": "infra",
+   "outras": [
+    "portos"
+   ],
+   "temas": [
+    "Estreito de Ormuz",
+    "logística portuária",
+    "direito internacional"
+   ],
+   "linha_fina": "A ameaça a uma rota estratégica mostra que a estabilidade do comércio depende tanto dos portos quanto da infraestrutura jurídica da globalização",
+   "autores": [
+    "Tarciso Dal Maso"
+   ],
+   "data": "2026-09-15 10:01:00",
+   "foto": "porto-ormuz",
+   "legenda": "Terminal portuário ao entardecer"
+  },
+  {
+   "slug": "dirigentes-do-setor-preveem-votacao-do-pl-733-em-novembro",
+   "tipo": "episodio",
+   "numero": 3,
+   "titulo": "Dirigentes do setor preveem votação do PL 733 em novembro",
+   "editoria": "portos",
+   "temas": [
+    "PL 733",
+    "marco legal dos portos",
+    "OGMO"
+   ],
+   "linha_fina": "Presidente da ABTP e assessor jurídico da Fenop contam que substitutivo negociado com trabalhadores abriu caminho para votar o novo marco legal dos portos depois das eleições",
+   "convidado": "Jesualdo Silva e Ataíde Mendes Filho",
+   "convidado_cargo": "Presidente da ABTP e assessor jurídico da Fenop",
+   "autores": [
+    "Luiz Roberto Marinho"
+   ],
+   "data": "2026-09-15 10:00:00",
+   "foto": "podcast-pl733",
+   "legenda": "Jesualdo Silva e Ataíde Mendes Filho no estúdio do podcast Diálogos Estruturantes"
+  }
+ ],
+ "autores": {
+  "Bruno Lucchi": {
+   "cargo": "Diretor técnico da CNA",
+   "bio": "Diretor técnico da Confederação da Agricultura e Pecuária do Brasil (CNA). Zootecnista formado pela Universidade Federal de Viçosa (MG), com especialização em produção de ruminantes pela ESALQ/USP e mestrado em Agronegócio pela UnB.",
+   "foto": "bruno-lucchi"
+  },
+  "Tarciso Dal Maso": {
+   "cargo": "Advogado e consultor legislativo do Senado",
+   "bio": "Advogado e consultor legislativo do Senado. Bacharel em Direito pela Universidade Federal de Santa Maria (RS), mestre em Relações Internacionais pela UnB, ex-assessor-chefe da presidência do STF (2014/2016).",
+   "foto": "tarciso-dal-maso"
+  },
+  "Bernardo Bittar": {
+   "cargo": "Jornalista e consultor de comunicação",
+   "bio": "Jornalista e consultor de comunicação.",
+   "foto": ""
+  }
+ },
+ "sumario": [
+  [
+   "Agro",
+   [
+    "fertilizantes-a-proxima-revolucao-precisa-vir-da-ciencia",
+    "episodio:conflitos-internacionais-pesam-no-bolso-do-consumidor"
+   ]
+  ],
+  [
+   "Matéria de capa",
+   [
+    "crise-mundial-problema-nacional"
+   ]
+  ],
+  [
+   "Infra",
+   [
+    "episodio:aneor-obtem-do-dnit-reajuste-pela-alta-do-cap",
+    "ormuz-e-a-resiliencia-das-cadeias-logisticas-internacionais"
+   ]
+  ],
+  [
+   "Na Mídia",
+   [
+    "quando-o-setor-fala-o-pais-precisa-ouvir",
+    "na-midia-fenop-na-folha-de-s-paulo-e-aneor-em-o-globo"
+   ]
+  ],
+  [
+   "Portos",
+   [
+    "episodio:dirigentes-do-setor-preveem-votacao-do-pl-733-em-novembro"
+   ]
+  ]
+ ],
+ "folhear": "https://heyzine.com/flip-book/46032873d6.html",
+ "data_edicao": "2026-09-15 09:00:00",
+ "mes": "Setembro 2026"
+}

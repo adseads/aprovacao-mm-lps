@@ -15,6 +15,7 @@ function dp_config_padrao() {
 		'trava_densidade'  => '1',
 		'gtm_id'           => '',
 		'gam_rede'         => '',
+		'avisar_emails'    => '',
 		'nome_newsletter'  => 'A Minuta',
 		'disparo_newsletter' => 'rd',
 		'rd_api_key'       => '',
@@ -43,6 +44,7 @@ add_action( 'admin_init', function () {
 				$out[ $k ] = isset( $v[ $k ] ) ? sanitize_text_field( wp_unslash( $v[ $k ] ) ) : ( $k === 'trava_densidade' ? '0' : $padrao );
 			}
 			$out['gam_rede'] = preg_replace( '/[^0-9,]/', '', $out['gam_rede'] );
+			$out['avisar_emails'] = implode( ', ', array_filter( array_map( 'sanitize_email', preg_split( '/[\s,;]+/', (string) ( $v['avisar_emails'] ?? '' ) ) ), 'is_email' ) );
 			if ( ! in_array( $out['anuncios_modo'], array( 'desligado', 'previa', 'ativo' ), true ) ) {
 				$out['anuncios_modo'] = 'previa';
 			}
@@ -64,7 +66,7 @@ function dp_tela_config() {
 		}
 		echo '</select>';
 	};
-	$niveis = array( 'leve' => 'Leve', 'equilibrada' => 'Equilibrada', 'intensiva' => 'Intensiva', 'hard' => 'Hard' );
+	$niveis = array( 'nenhum' => 'Sem anúncios', 'leve' => 'Leve', 'equilibrada' => 'Equilibrada', 'intensiva' => 'Intensiva', 'hard' => 'Hard' );
 	?>
 	<div class="wrap">
 		<h1>Portal Diálogos Estruturantes</h1>
@@ -85,6 +87,11 @@ function dp_tela_config() {
 				<tr><th>Nível padrão das matérias</th><td><?php $sel( 'nivel_padrao', $niveis ); ?><p class="description">Usado quando a matéria não escolhe um nível.</p></td></tr>
 				<tr><th>Trava de densidade</th><td><label><input type="checkbox" name="dialogos_portal[trava_densidade]" value="1" <?php checked( $c['trava_densidade'], '1' ); ?>> Retirar anúncios do fim da página quando a densidade passar de 45% no computador ou 28% no celular</label>
 					<p class="description">Protege o site do bloqueio de anúncios do Chrome (Better Ads Standards). Recomendado deixar ligada.</p></td></tr>
+			</table>
+			<h2>Aviso de publicação</h2>
+			<table class="form-table">
+				<tr><th>Avisar por e-mail quando entrar no ar</th><td><textarea name="dialogos_portal[avisar_emails]" rows="3" class="large-text" placeholder="voce@menndel.com, marcio@…"><?php echo esc_textarea( $c['avisar_emails'] ); ?></textarea>
+					<p class="description">Separe os e-mails por vírgula. Cada matéria, episódio ou publicação que entrar no ar (na hora ou agendada) gera um e-mail com o título e o link. Vazio = ninguém recebe.</p></td></tr>
 			</table>
 			<h2>Rastreamento</h2>
 			<table class="form-table">

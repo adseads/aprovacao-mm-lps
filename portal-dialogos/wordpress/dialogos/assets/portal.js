@@ -69,8 +69,18 @@
   if (CFG.post) { setTimeout(function(){ var d = new FormData(); d.append('action','dp_leitura'); d.append('id', CFG.post); try { navigator.sendBeacon(CFG.ajax, d); } catch(x){} }, 5000); }
 
   // Menu no celular
-  var t = document.querySelector('[data-menu-toggle]');
-  if (t) t.addEventListener('click', function(){ var open = document.body.classList.toggle('menu-open'); t.setAttribute('aria-expanded', open); });
+  // Gaveta do menu (botão sanduíche), no computador e no celular
+  var t = document.querySelector('[data-menu-toggle]'), g = document.getElementById('gaveta');
+  function gaveta(abrir){
+    if (!g) return;
+    g.hidden = !abrir; document.body.classList.toggle('gaveta-aberta', abrir);
+    if (t) t.setAttribute('aria-expanded', abrir);
+    if (abrir) { var c = g.querySelector('input[type=search]'); if (c && window.innerWidth > 820) c.focus(); else g.querySelector('[data-menu-fechar].btn-icone').focus(); ev('abrir_menu'); }
+    else if (t) t.focus();
+  }
+  if (t) t.addEventListener('click', function(){ gaveta(g && g.hidden); });
+  document.querySelectorAll('[data-menu-fechar]').forEach(function(x){ x.addEventListener('click', function(){ gaveta(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && g && !g.hidden) gaveta(false); });
 
   // Prévia dos níveis de anúncio (só aparece para quem edita o portal)
   var niveis = ['leve','equilibrada','intensiva','hard'];

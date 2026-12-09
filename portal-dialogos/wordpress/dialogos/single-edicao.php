@@ -39,5 +39,5 @@ if ( is_array( $sumario ) && $sumario ) {
 }
 ?>
 <div class="wrap com-lateral bloco"><div class="editorial texto"><?php echo $html_sumario; // phpcs:ignore ?><div id="editorial"><?php the_content(); ?></div></div>
-<aside class="lateral"><?php echo dt_ad_lat(); // phpcs:ignore ?><div class="gruda"><?php echo dt_form_minuta( 'lateral-edicao', true ) . dt_ad_half( 'half-page', 'int' ); // phpcs:ignore ?></div></aside></div>
+<aside class="lateral"><?php echo dt_ad_lat(); // phpcs:ignore ?><div class="caixa caixa-idedis"><?php echo dt_idedis( 'cor', 'edicao', false ); // phpcs:ignore ?></div><div class="gruda"><?php echo dt_form_minuta( 'lateral-edicao', true ) . dt_ad_half( 'half-page', 'int' ); // phpcs:ignore ?></div></aside></div>
 <?php get_footer();

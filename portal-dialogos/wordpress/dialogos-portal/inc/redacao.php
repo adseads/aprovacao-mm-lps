@@ -103,7 +103,12 @@ add_action( 'login_head', function () {
 	.login #nav a,.login #backtoblog a{color:#00054c}
 	input:focus{border-color:#00054c!important;box-shadow:0 0 0 1px #00054c!important}
 	.language-switcher{display:none}
+	.dp-idedis{text-align:center;margin:26px 0 0;font:600 12px/1.4 system-ui,sans-serif;color:#5b6072}
+	.dp-idedis img{display:block;margin:8px auto 0;width:170px;height:auto}
 	</style>';
+} );
+add_action( 'login_footer', function () {
+	echo '<p class="dp-idedis">Uma iniciativa<img src="' . esc_url( get_theme_file_uri( 'assets/idedis-cor-curto.png' ) ) . '" alt="Instituto IDEDIS"></p>';
 } );
 add_filter( 'login_headerurl', function () {
 	return home_url( '/' );
@@ -283,7 +288,7 @@ function dp_red_tela_lista() {
 		<?php foreach ( $q->posts as $p ) :
 			$cats = wp_list_pluck( get_the_category( $p->ID ), 'name' ); ?>
 			<tr>
-				<td class="t"><a href="<?php echo esc_url( dp_red_url( 'editar', $p->ID ) ); ?>"><?php echo esc_html( $p->post_title ?: '(sem título)' ); ?></a></td>
+				<td class="t"><a href="<?php echo esc_url( dp_red_url( 'editar', $p->ID ) ); ?>"><?php echo esc_html( $p->post_title ?: '(sem título)' ); ?></a><?php if ( is_sticky( $p->ID ) ) : ?> <span class="red-tipo t-gam">Manchete</span><?php endif; ?></td>
 				<td><span class="red-sit s-<?php echo esc_attr( $p->post_status ); ?>"><?php echo esc_html( dp_red_status( $p->post_status ) ); ?></span></td>
 				<td><?php echo esc_html( implode( ', ', $cats ) ); ?></td>
 				<td><?php echo esc_html( dp_autores_nomes( $p ) ); ?></td>
@@ -375,6 +380,9 @@ function dp_red_tela_editor( $id ) {
 					<?php if ( $pode_publicar ) : ?>
 						<label class="red-campo"><span>Data e hora <small>(deixe em branco para publicar agora; uma data futura agenda)</small></span>
 							<input type="datetime-local" name="data" value="<?php echo $p && in_array( $status, array( 'future', 'publish' ), true ) ? esc_attr( get_the_date( 'Y-m-d\TH:i', $p ) ) : ''; ?>"></label>
+					<?php endif; ?>
+					<?php if ( current_user_can( 'edit_others_posts' ) ) : ?>
+						<label class="red-check-manchete"><input type="checkbox" name="manchete" value="1" <?php checked( $p && is_sticky( $p->ID ) ); ?>> <span><b>Manchete da capa</b><small>Vira o destaque principal da home assim que estiver publicada. Se for agendada, a manchete atual fica até a hora marcada.</small></span></label>
 					<?php endif; ?>
 					<div class="red-botoes">
 						<button type="submit" name="acao" value="draft" class="red-bt sec">Salvar rascunho</button>
@@ -527,6 +535,18 @@ function dp_red_salvar() {
 	}
 	$id = (int) $novo;
 
+	// Manchete da capa (post fixo do WordPress). A anterior fica como reserva enquanto a nova não está publicada.
+	if ( current_user_can( 'edit_others_posts' ) ) {
+		$fixos = array_map( 'intval', (array) get_option( 'sticky_posts', array() ) );
+		if ( ! empty( $_POST['manchete'] ) ) {
+			$reserva = array_values( array_filter( $fixos, fn( $f ) => $f !== $id && get_post_status( $f ) === 'publish' ) );
+			// Publicada agora: só ela. Agendada: a manchete atual fica de reserva até a hora marcada.
+			update_option( 'sticky_posts', get_post_status( $id ) === 'publish' ? array( $id ) : array_merge( array( $id ), array_slice( $reserva, 0, 1 ) ) );
+		} elseif ( in_array( $id, $fixos, true ) ) {
+			unstick_post( $id );
+		}
+	}
+
 	$coautores = array_filter( array_slice( $lista_autores, 1 ), fn( $u ) => $u && user_can( $u, 'edit_posts' ) );
 	dp_salvar_coautores( $id, $coautores );
 
@@ -646,6 +666,9 @@ body.red{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.5 "Publ
 .red-foto{background:var(--fundo);min-height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;color:var(--suave);font-size:14px}
 .red-foto img{width:100%;height:auto;display:block}
 .red-link{color:#1b5ec2;margin-left:auto}
+.red-check-manchete{display:flex;gap:10px;align-items:flex-start;background:#fff6f1;border:1px solid #f1cdb9;padding:10px 12px;margin:0 0 14px;cursor:pointer}
+.red-check-manchete input{margin-top:3px;width:18px;height:18px;accent-color:#d95924}
+.red-check-manchete small{display:block;color:var(--suave);font-size:12.5px;line-height:1.4;margin-top:2px}
 .red-mini img{width:48px;height:64px;object-fit:cover;display:block}
 .red-sem-foto{display:grid;place-items:center;width:48px;height:64px;background:var(--fundo);color:var(--suave);font-weight:700}
 .red-foto-retrato{aspect-ratio:3/4;min-height:0}

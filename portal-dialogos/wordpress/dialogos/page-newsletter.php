@@ -14,7 +14,8 @@ foreach ( get_categories( array( 'hide_empty' => false ) ) as $c ) {
 <section class="min-hero"><div class="wrap">
 	<div><span class="chapeu laranja">Newsletter diária e gratuita</span><h1><?php echo esc_html( $nome ); ?></h1>
 	<p class="fina">As decisões que movem infraestrutura, portos, agro e tributos, resumidas para ler em cinco minutos.</p>
-	<ul class="lista-check"><li>De segunda a sexta, às 7h</li><li>Prazos, consultas públicas e votações que pedem atenção</li><li>Links para as matérias completas e para os documentos oficiais</li></ul></div>
+	<ul class="lista-check"><li>De segunda a sexta, às 7h</li><li>Prazos, consultas públicas e votações que pedem atenção</li><li>Links para as matérias completas e para os documentos oficiais</li></ul>
+	<?php echo dt_idedis( 'cor', 'newsletter' ); // phpcs:ignore ?></div>
 	<form class="minuta form-grande" data-posicao="pagina-newsletter">
 		<label class="campo" for="nm">Nome</label><input id="nm" name="nome" type="text" autocomplete="name">
 		<label class="campo" for="em">E-mail profissional</label><input id="em" name="email" type="email" required autocomplete="email" placeholder="seu@empresa.com.br">

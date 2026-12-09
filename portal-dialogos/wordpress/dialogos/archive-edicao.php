@@ -28,7 +28,7 @@ $atual = $edicoes ? array_shift( $edicoes ) : null;
 	</div>
 	<?php if ( ! $edicoes ) echo '<p class="meta">As edições anteriores aparecem aqui.</p>'; echo dt_paginacao(); // phpcs:ignore ?>
 	</div>
-	<aside class="lateral"><?php echo dt_ad_lat(); // phpcs:ignore ?><div class="caixa"><h3>Receba a revista</h3><p style="font-size:14px;margin:0 0 12px">A edição impressa é distribuída a gestores e entidades do setor. Para entrar na lista, fale com a redação.</p><a class="btn btn-marinho" href="<?php echo esc_url( home_url( '/quem-somos/#contato' ) ); ?>">Falar com a redação</a></div><div class="gruda"><?php echo dt_ad_half( 'half-page', 'int' ); // phpcs:ignore ?></div></aside>
+	<aside class="lateral"><?php echo dt_ad_lat(); // phpcs:ignore ?><div class="caixa caixa-idedis"><?php echo dt_idedis( 'cor', 'revista', false ); // phpcs:ignore ?></div><div class="caixa"><h3>Receba a revista</h3><p style="font-size:14px;margin:0 0 12px">A edição impressa é distribuída a gestores e entidades do setor. Para entrar na lista, fale com a redação.</p><a class="btn btn-marinho" href="<?php echo esc_url( home_url( '/quem-somos/#contato' ) ); ?>">Falar com a redação</a></div><div class="gruda"><?php echo dt_ad_half( 'half-page', 'int' ); // phpcs:ignore ?></div></aside>
 </div>
 <?php
 echo dt_ad_faixa( 'rodape', 'int' ); // phpcs:ignore

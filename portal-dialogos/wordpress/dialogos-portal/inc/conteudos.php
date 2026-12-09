@@ -38,6 +38,15 @@ function dp_registrar_conteudos() {
 		'supports'    => array( 'title', 'editor', 'thumbnail' ),
 	) ) );
 
+	// Publicações: livros, e-books, estudos e relatórios (menu da gaveta › Publicações)
+	register_post_type( 'publicacao', array_merge( $base, array(
+		'labels'      => dp_rotulos( 'Publicação', 'Publicações', 'Publicações' ),
+		'menu_icon'   => 'dashicons-book',
+		'has_archive' => 'publicacoes',
+		'rewrite'     => array( 'slug' => 'publicacoes', 'with_front' => false ),
+		'supports'    => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions' ),
+	) ) );
+
 	register_post_type( 'popup', array(
 		'labels'       => dp_rotulos( 'Popup', 'Popups', 'Popups' ),
 		'public'       => false,

@@ -9,7 +9,8 @@
 <?php wp_body_open(); ?>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="faixa-topo"><div class="wrap">
-	<span data-data-hoje><?php echo esc_html( ucfirst( wp_date( 'l, j \d\e F \d\e Y' ) ) ); ?></span>
+	<span class="data-topo" data-data-hoje><?php echo esc_html( ucfirst( wp_date( 'l, j \d\e F \d\e Y' ) ) ); ?></span>
+	<?php echo dt_idedis( 'branco', 'topo' ); // phpcs:ignore ?>
 	<span class="dir">
 		<?php $ed = dt_edicao_atual(); if ( $ed ) : ?>
 			<a href="<?php echo esc_url( get_permalink( $ed ) ); ?>" data-componente="topo" data-posicao="revista">Revista: <?php echo esc_html( dt_campo( 'dp_numero', $ed->ID ) ? dt_campo( 'dp_numero', $ed->ID ) . 'ª edição' : get_the_title( $ed ) ); ?></a>
@@ -23,7 +24,7 @@
 	<div class="acoes">
 		<a class="btn-icone" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" data-componente="busca" data-posicao="cabecalho"><?php echo dt_icone( 'busca' ); // phpcs:ignore ?><span class="sr">Buscar no portal</span></a>
 		<a class="btn btn-laranja" href="<?php echo esc_url( dt_url_newsletter() ); ?>" data-componente="minuta-cta" data-posicao="cabecalho">Receber a newsletter</a>
-		<button class="btn-icone menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle><?php echo dt_icone( 'menu' ); // phpcs:ignore ?></button>
+		<button class="btn-icone menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta" data-menu-toggle><?php echo dt_icone( 'menu' ); // phpcs:ignore ?></button>
 	</div>
 </div></header>
 <nav class="nav" aria-label="Editorias"><div class="wrap">
@@ -40,4 +41,5 @@
 	}
 	?>
 </div></nav>
+<?php echo dt_gaveta(); // phpcs:ignore ?>
 <main id="conteudo">
