@@ -1,6 +1,6 @@
 ## Dia do lançamento (11 de dezembro de 2026)
 
-Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 08/12/2026. Abaixo, o mesmo roteiro.
+Checklist completo, com marcação de cada item, na página de lançamento. Atualizado em 09/12/2026. Abaixo, o mesmo roteiro.
 
 ### Até quarta, 09/12: preparação
 

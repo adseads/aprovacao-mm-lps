@@ -220,23 +220,38 @@
 })();
 
 (function(){
-  var grade = document.querySelector('.grade-setores'); if (!grade) return;
-  var chips = document.querySelectorAll('.chip[data-setor]');
-  function escolher(s, salvar){
-    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.setor === s); });
-    grade.querySelectorAll('.painel').forEach(function(p){ p.classList.toggle('meu', p.dataset.setor === s); });
-    grade.classList.toggle('filtrado', !!s);
+  // Notícias por setor: botão de 3 linhas abre a lista; a pessoa marca um ou mais setores,
+  // que passam para o começo da grade. A escolha fica salva no navegador.
+  var grade = document.querySelector('.grade-setores'), caixa = document.querySelector('[data-seletor-setores]');
+  if (!grade || !caixa) return;
+  var btn = caixa.querySelector('.seletor-btn'), lista = caixa.querySelector('.seletor-lista');
+  var caixas = caixa.querySelectorAll('input[type=checkbox]');
+  var rotulo = caixa.querySelector('[data-setores-rotulo]'), conta = caixa.querySelector('[data-setores-conta]');
+  function marcados(){ return Array.prototype.filter.call(caixas, function(c){ return c.checked; }).map(function(c){ return c.value; }); }
+  function aplicar(lista_s, salvar){
+    caixas.forEach(function(c){ c.checked = lista_s.indexOf(c.value) > -1; });
+    grade.querySelectorAll('.painel').forEach(function(p){ p.classList.toggle('meu', lista_s.indexOf(p.dataset.setor) > -1); });
+    grade.classList.toggle('filtrado', lista_s.length > 0);
+    var nomes = Array.prototype.filter.call(caixas, function(c){ return c.checked; }).map(function(c){ return c.dataset.setor; });
+    rotulo.textContent = !nomes.length ? 'Escolher setores' : (nomes.length === 1 ? nomes[0] : 'Seus setores');
+    conta.hidden = nomes.length < 2; conta.textContent = nomes.length;
     if (salvar){
-      try { localStorage.setItem('setor_preferido', s); } catch(e){}
-      window.dtEvento('setor_preferido', {setor:s});
+      try { localStorage.setItem('setor_preferido', lista_s.join(',')); } catch(e){}
+      window.dtEvento('setor_preferido', {setor: lista_s.join(',') || 'nenhum'});
     }
   }
-  chips.forEach(function(c){ c.addEventListener('click', function(){
-    var s = c.getAttribute('aria-pressed') === 'true' ? '' : c.dataset.setor;
-    escolher(s, true);
-  }); });
+  function abrir(sim){
+    lista.hidden = !sim; btn.setAttribute('aria-expanded', sim ? 'true' : 'false');
+    if (sim && caixas[0]) caixas[0].focus();
+  }
+  btn.addEventListener('click', function(){ abrir(lista.hidden); });
+  caixas.forEach(function(c){ c.addEventListener('change', function(){ aplicar(marcados(), true); }); });
+  caixa.querySelector('[data-setores-limpar]').addEventListener('click', function(){ aplicar([], true); });
+  caixa.querySelector('[data-setores-fechar]').addEventListener('click', function(){ abrir(false); btn.focus(); });
+  document.addEventListener('click', function(e){ if (!lista.hidden && !caixa.contains(e.target)) abrir(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !lista.hidden){ abrir(false); btn.focus(); } });
   var salvo = ''; try { salvo = localStorage.getItem('setor_preferido') || ''; } catch(e){}
-  if (salvo) escolher(salvo, false);
+  if (salvo) aplicar(salvo.split(',').filter(Boolean), false);
 })();
 
 (function(){

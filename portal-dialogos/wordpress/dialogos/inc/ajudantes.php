@@ -74,6 +74,9 @@ function dt_icone( $nome ) {
 		'play'      => '<path d="M7 4v16l13-8z"/>',
 		'wpp'       => '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/>',
 		'in'        => '<path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8.5h3V21H3zm5.5 0h2.9v1.7c.4-.8 1.5-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6.3c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21h-3z"/>',
+		'instagram' => '<path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.3-4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
+		'youtube'   => '<path fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8A27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>',
+		'spotify'   => '<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm4.9 14.4a.8.8 0 0 0-.3-1.1c-2.5-1.5-5.6-1.8-9.2-1a.8.8 0 1 0 .3 1.6c3.2-.7 5.9-.4 8 .8.4.3.9.1 1.2-.3zm1.3-3a1 1 0 0 0-.3-1.4c-2.9-1.8-7.1-2.3-10.6-1.2a1 1 0 0 0 .6 1.9c3-.9 6.7-.5 9 1 .5.3 1 .2 1.3-.3zm.1-3.1c.4-.5.2-1.2-.4-1.6C14.7 6.8 9.4 6.6 6.4 7.5a1.2 1.2 0 0 0 .7 2.3c2.6-.8 7.2-.6 9.6.9.6.3 1.3.1 1.6-.4z"/>',
 		'x'         => '<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/>',
 		'link'      => '<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19.5a4.5 4.5 0 0 1-3.2-7.7l2.1-2.1 1.4 1.4-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l2.1-2.1 1.4 1.4-2.1 2.1a4.5 4.5 0 0 1-3.1 1.4zm8.1-5.2-1.4-1.4 2.1-2.1a2.5 2.5 0 0 0-3.5-3.5l-2.1 2.1-1.4-1.4 2.1-2.1a4.5 4.5 0 0 1 6.4 6.4z"/>',
 	);
@@ -532,4 +535,23 @@ function dt_gaveta() {
 		. '<div class="gaveta-grupos"><div><h2>Editorias</h2><ul>' . $ed . '</ul></div><div><h2>Formatos</h2><ul>' . $fmt . '</ul></div><div><h2>O portal</h2><ul>' . $port . '</ul></div></div>'
 		. '<div class="gaveta-idedis">' . dt_idedis( 'cor', 'menu', false ) . '</div>'
 		. '</div></div>';
+}
+
+/** Ícones das redes sociais (Configurações › Portal › Redes sociais). Só aparecem as redes preenchidas. */
+function dt_redes( $pos = 'rodape' ) {
+	$cfg = function_exists( 'dp_config' ) ? dp_config() : array();
+	$redes = array(
+		'instagram' => array( 'Instagram', $cfg['rede_instagram'] ?? 'https://www.instagram.com/dialogos.estruturantes/' ),
+		'in'        => array( 'LinkedIn', $cfg['rede_linkedin'] ?? '' ),
+		'youtube'   => array( 'YouTube', $cfg['rede_youtube'] ?? 'https://www.youtube.com/@DialogosEstruturantes' ),
+		'spotify'   => array( 'Spotify', $cfg['rede_spotify'] ?? '' ),
+	);
+	$h = '';
+	foreach ( $redes as $ic => $r ) {
+		if ( ! $r[1] ) {
+			continue;
+		}
+		$h .= sprintf( '<a href="%s" target="_blank" rel="noopener" aria-label="%s" data-componente="redes" data-posicao="%s-%s">%s</a>', esc_url( $r[1] ), esc_attr( 'Diálogos Estruturantes no ' . $r[0] ), esc_attr( $pos ), esc_attr( $ic === 'in' ? 'linkedin' : $ic ), dt_icone( $ic ) );
+	}
+	return $h ? '<div class="redes">' . $h . '</div>' : '';
 }

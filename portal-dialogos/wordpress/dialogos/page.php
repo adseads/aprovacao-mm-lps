@@ -19,12 +19,17 @@ if ( ! $indice && preg_match_all( '~<section id="([^"]+)"><h2>(.*?)</h2>~s', $co
 }
 ?>
 <section class="faixa-ed ed-regulacao" style="padding:40px 0"><div class="wrap"><h1 class="h1" style="margin:0"><?php the_title(); ?></h1>
-	<p class="meta" style="margin:8px 0 0">Atualizado em <?php echo esc_html( get_the_modified_date( 'j \d\e F \d\e Y' ) ); ?></p>
-	<?php if ( get_post_field( 'post_name' ) === 'quem-somos' ) echo dt_idedis( 'cor', 'quem-somos', false ); // phpcs:ignore ?></div></section>
+	<p class="meta" style="margin:8px 0 0">Atualizado em <?php echo esc_html( get_the_modified_date( 'j \d\e F \d\e Y' ) ); ?></p></div></section>
 <div class="wrap doc legal">
-	<nav aria-label="Nesta página"><ul><?php echo $indice; // phpcs:ignore ?>
+	<nav aria-label="Nesta página">
+	<?php if ( get_post_field( 'post_name' ) === 'quem-somos' ) : ?>
+		<div class="caixa-idedis lateral-idedis"><?php echo dt_idedis( 'cor', 'quem-somos', false ); // phpcs:ignore ?>
+			<?php if ( dt_url_instituto() ) : ?><a class="ver-tudo" href="<?php echo esc_url( dt_url_instituto() ); ?>" data-componente="idedis" data-posicao="quem-somos-link">Conheça o Instituto</a><?php endif; ?></div>
+	<?php endif; ?>
+	<ul><?php echo $indice; // phpcs:ignore ?>
 		<?php if ( (int) get_option( 'wp_page_for_privacy_policy' ) === get_the_ID() ) : ?><li style="margin-top:16px"><button class="btn btn-marinho" type="button" data-preferencias-cookies>Preferências de cookies</button></li><?php endif; ?>
-	</ul></nav>
+	</ul>
+</nav>
 	<div class="texto"><?php echo $conteudo; // phpcs:ignore ?></div>
 </div>
 <?php get_footer();

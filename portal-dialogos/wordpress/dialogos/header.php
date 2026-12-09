@@ -12,9 +12,6 @@
 	<span class="data-topo" data-data-hoje><?php echo esc_html( ucfirst( wp_date( 'l, j \d\e F \d\e Y' ) ) ); ?></span>
 	<?php echo dt_idedis( 'branco', 'topo' ); // phpcs:ignore ?>
 	<span class="dir">
-		<?php $ed = dt_edicao_atual(); if ( $ed ) : ?>
-			<a href="<?php echo esc_url( get_permalink( $ed ) ); ?>" data-componente="topo" data-posicao="revista">Revista: <?php echo esc_html( dt_campo( 'dp_numero', $ed->ID ) ? dt_campo( 'dp_numero', $ed->ID ) . 'ª edição' : get_the_title( $ed ) ); ?></a>
-		<?php endif; ?>
 		<a href="<?php echo esc_url( home_url( '/quem-somos/#anuncie' ) ); ?>" data-componente="topo" data-posicao="anuncie">Anuncie</a>
 		<a href="https://www.instagram.com/dialogos.estruturantes/" target="_blank" rel="noopener" data-componente="topo" data-posicao="instagram">@dialogos.estruturantes</a>
 	</span>

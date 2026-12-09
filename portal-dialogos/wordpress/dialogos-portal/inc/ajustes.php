@@ -11,7 +11,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const DP_AJUSTES_VERSAO = 3;
+const DP_AJUSTES_VERSAO = 4;
+
+/** Etapa 4 (Instituto garantido, Quem somos novo, 6ª edição completada): logo depois da etapa 3. */
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'dp_ajustes', 0 ) !== 3 || ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+		return;
+	}
+	update_option( 'dp_ajustes', 4 );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore
+	}
+	require_once DP_DIR . 'inc/ajustes-4.php';
+	dp_ajustes_4();
+	dp_limpar_cache();
+}, 7 );
 
 /** Etapa 3 (6ª edição, assinatura do Marinho, página do Instituto): logo depois da etapa 2. */
 add_action( 'admin_init', function () {
@@ -121,7 +135,7 @@ add_action( 'admin_menu', function () {
 	add_management_page( 'Ajustes do portal', 'Ajustes do portal', 'manage_options', 'dp-ajustes', function () {
 		delete_option( 'dp_ajustes_aviso' );
 		$r = (array) get_option( 'dp_ajustes_relatorio', array() );
-		echo '<div class="wrap"><h1>Ajustes do portal</h1><p>O que as atualizações do plugin fizeram sozinhas (planilha do webdesigner de 07/12 e pedidos de 08/12/2026). Os textos alterados guardam a versão anterior nas revisões de cada matéria.</p>';
+		echo '<div class="wrap"><h1>Ajustes do portal</h1><p>O que as atualizações do plugin fizeram sozinhas (planilha do webdesigner de 07/12 e pedidos de 08/12 e 09/12/2026). Os textos alterados guardam a versão anterior nas revisões de cada matéria.</p>';
 		if ( ! $r ) {
 			echo '<p>Nenhum ajuste registrado.</p></div>';
 			return;

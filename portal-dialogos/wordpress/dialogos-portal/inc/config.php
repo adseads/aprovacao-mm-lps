@@ -16,6 +16,10 @@ function dp_config_padrao() {
 		'gtm_id'           => '',
 		'gam_rede'         => '',
 		'avisar_emails'    => '',
+		'rede_instagram'   => 'https://www.instagram.com/dialogos.estruturantes/',
+		'rede_linkedin'    => '',
+		'rede_youtube'     => 'https://www.youtube.com/@DialogosEstruturantes',
+		'rede_spotify'     => '',
 		'nome_newsletter'  => 'A Minuta',
 		'disparo_newsletter' => 'rd',
 		'rd_api_key'       => '',
@@ -42,6 +46,9 @@ add_action( 'admin_init', function () {
 			$out = array();
 			foreach ( $p as $k => $padrao ) {
 				$out[ $k ] = isset( $v[ $k ] ) ? sanitize_text_field( wp_unslash( $v[ $k ] ) ) : ( $k === 'trava_densidade' ? '0' : $padrao );
+			}
+			foreach ( array( 'rede_instagram', 'rede_linkedin', 'rede_youtube', 'rede_spotify' ) as $r ) {
+				$out[ $r ] = esc_url_raw( trim( (string) wp_unslash( $v[ $r ] ?? '' ) ) );
 			}
 			$out['gam_rede'] = preg_replace( '/[^0-9,]/', '', $out['gam_rede'] );
 			$out['avisar_emails'] = implode( ', ', array_filter( array_map( 'sanitize_email', preg_split( '/[\s,;]+/', (string) ( $v['avisar_emails'] ?? '' ) ) ), 'is_email' ) );
@@ -92,6 +99,13 @@ function dp_tela_config() {
 			<table class="form-table">
 				<tr><th>Avisar por e-mail quando entrar no ar</th><td><textarea name="dialogos_portal[avisar_emails]" rows="3" class="large-text" placeholder="voce@menndel.com, marcio@…"><?php echo esc_textarea( $c['avisar_emails'] ); ?></textarea>
 					<p class="description">Separe os e-mails por vírgula. Cada matéria, episódio ou publicação que entrar no ar (na hora ou agendada) gera um e-mail com o título e o link. Vazio = ninguém recebe.</p></td></tr>
+			</table>
+			<h2>Redes sociais</h2>
+			<p>Os ícones aparecem no rodapé do portal. Deixe em branco a rede que não deve aparecer.</p>
+			<table class="form-table">
+				<?php foreach ( array( 'rede_instagram' => 'Instagram', 'rede_linkedin' => 'LinkedIn', 'rede_youtube' => 'YouTube', 'rede_spotify' => 'Spotify (página do podcast)' ) as $k => $r ) : ?>
+				<tr><th><?php echo esc_html( $r ); ?></th><td><input type="url" class="regular-text" name="dialogos_portal[<?php echo esc_attr( $k ); ?>]" value="<?php echo esc_attr( (string) $c[ $k ] ); ?>" placeholder="https://"></td></tr>
+				<?php endforeach; ?>
 			</table>
 			<h2>Rastreamento</h2>
 			<table class="form-table">

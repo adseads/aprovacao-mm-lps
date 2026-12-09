@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Diálogos Estruturantes – Portal
  * Description: Tipos de conteúdo (episódios, edições, eventos, popups), campos do painel, níveis de anúncio, dataLayer, newsletter e popups do portal.
- * Version: 0.5.0
+ * Version: 0.6.0
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: Diálogos Estruturantes
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DP_VERSAO', '0.5.0' );
+define( 'DP_VERSAO', '0.6.0' );
 define( 'DP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DP_URL', plugin_dir_url( __FILE__ ) );
 

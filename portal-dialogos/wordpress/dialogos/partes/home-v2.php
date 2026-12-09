@@ -24,12 +24,17 @@ echo dt_ad_topo(); // phpcs:ignore
 </div>
 
 <section class="setores" aria-labelledby="h-set"><div class="wrap">
-	<div class="setores-cab"><div><h2 id="h-set">Notícias por setor</h2><p>Escolha o seu setor para ele aparecer primeiro.</p></div>
-		<div class="chips" role="group" aria-label="Escolher setor">
-			<?php foreach ( $editorias as $slug => $t ) {
-				$info = dt_ed_info( $slug );
-				printf( '<button type="button" class="chip ed-%s" data-setor="%s" aria-pressed="false">%s%s</button>', esc_attr( $info[2] ), esc_attr( $slug ), dt_icone( $info[1] ), esc_html( $info[0] ) ); // phpcs:ignore
-			} ?>
+	<div class="setores-cab"><div><h2 id="h-set">Notícias por setor</h2><p>Escolha os seus setores para eles aparecerem primeiro.</p></div>
+		<div class="seletor-setores" data-seletor-setores>
+			<button type="button" class="seletor-btn" aria-expanded="false" aria-controls="lista-setores" data-componente="setores-menu" data-posicao="home"><?php echo dt_icone( 'menu' ); // phpcs:ignore ?><span data-setores-rotulo>Escolher setores</span><span class="conta" data-setores-conta hidden></span></button>
+			<div class="seletor-lista" id="lista-setores" hidden>
+				<p class="seletor-tit">Mostrar primeiro</p>
+				<?php foreach ( $editorias as $slug => $t ) {
+					$info = dt_ed_info( $slug );
+					printf( '<label class="op-setor ed-%s"><input type="checkbox" value="%s" data-setor="%s"><span class="ic">%s</span><span class="nm">%s</span></label>', esc_attr( $info[2] ), esc_attr( $slug ), esc_attr( $info[0] ), dt_icone( $info[1] ), esc_html( $info[0] ) ); // phpcs:ignore
+				} ?>
+				<div class="seletor-acoes"><button type="button" class="limpar" data-setores-limpar>Limpar</button><button type="button" class="btn btn-marinho" data-setores-fechar>Pronto</button></div>
+			</div>
 		</div>
 	</div>
 	<div class="grade-setores">

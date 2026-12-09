@@ -5,7 +5,7 @@
 		<div>
 			<img src="<?php echo esc_url( DT_URI . '/assets/logo-branco.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" width="230" height="52" loading="lazy">
 			<p class="lema">O ponto de encontro de quem faz o Brasil acontecer.</p>
-			<?php echo dt_idedis( 'branco', 'rodape', false ); // phpcs:ignore ?>
+			<?php echo dt_idedis( 'branco', 'rodape', false ) . dt_redes( 'rodape' ); // phpcs:ignore ?>
 		</div>
 		<div><h4>Editorias</h4><ul>
 			<?php foreach ( get_categories( array( 'hide_empty' => false ) ) as $c ) : if ( in_array( $c->slug, array( 'uncategorized', 'sem-categoria' ), true ) ) continue; ?>
@@ -31,7 +31,7 @@
 			<li><button type="button" class="link-rodape" data-preferencias-cookies>Preferências de cookies</button></li>
 		</ul></div>
 	</div>
-	<div class="base"><span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <b>Diálogos Estruturantes</b>. Uma iniciativa do Instituto IDEDIS, com publicação da Editora M&amp;M Lexis.</span>
+	<div class="base"><span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <b>Diálogos Estruturantes</b>. Uma iniciativa do Instituto IDEDIS.</span>
 	<span>www.dialogosestruturantes.com.br | @dialogos.estruturantes</span></div>
 </div></footer>
 <?php echo dt_ad_ancora() . dt_barra_niveis(); // phpcs:ignore ?>

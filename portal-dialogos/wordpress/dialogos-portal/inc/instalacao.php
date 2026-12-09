@@ -108,15 +108,5 @@ function dp_instalar_estrutura() {
 }
 
 function dp_texto_quem_somos() {
-	return "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\" id=\"quem-somos\">O ponto de encontro de quem faz o Brasil acontecer</h2>\n<!-- /wp:heading -->\n\n"
-		. "<!-- wp:paragraph -->\n<p>A Diálogos Estruturantes cobre as decisões que definem a infraestrutura do país: portos, transportes, energia, agro, regulação e tributos. Começou como revista e chega ao portal com cobertura diária, podcast e newsletter.</p>\n<!-- /wp:paragraph -->\n\n"
-		. "<!-- wp:paragraph -->\n<p>É uma publicação da M&amp;M Lexis Editora, com sede em Brasília.</p>\n<!-- /wp:paragraph -->\n\n"
-		. "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\" id=\"principios\">Princípios editoriais</h2>\n<!-- /wp:heading -->\n\n"
-		. "<!-- wp:paragraph -->\n<p>Separamos com clareza notícia, opinião e conteúdo de parceiro. Artigos assinados são de responsabilidade dos autores. Conteúdo pago sempre traz a marcação “Conteúdo de parceiro” e o nome de quem pagou. Erros são corrigidos no próprio texto, com nota de correção ao final.</p>\n<!-- /wp:paragraph -->\n\n"
-		. "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\" id=\"expediente\">Expediente</h2>\n<!-- /wp:heading -->\n\n"
-		. "<!-- wp:paragraph -->\n<p>Editora: M&amp;M Lexis Editora. Reportagem: Luiz Roberto Marinho. Demais nomes a definir.</p>\n<!-- /wp:paragraph -->\n\n"
-		. "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\" id=\"anuncie\">Anuncie</h2>\n<!-- /wp:heading -->\n\n"
-		. "<!-- wp:paragraph -->\n<p>Leve sua marca a gestores, empresários e especialistas da infraestrutura: display no portal, conteúdo de parceiro, revista, podcast e newsletter. Peça o mídia kit pelo e-mail abaixo.</p>\n<!-- /wp:paragraph -->\n\n"
-		. "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\" id=\"contato\">Contato</h2>\n<!-- /wp:heading -->\n\n"
-		. "<!-- wp:paragraph -->\n<p>Redação, comercial e assinaturas: <a href=\"mailto:contato@dialogosestruturantes.com.br\">contato@dialogosestruturantes.com.br</a></p>\n<!-- /wp:paragraph -->";
+	return (string) file_get_contents( DP_DIR . 'ajustes/quem-somos.html' );
 }

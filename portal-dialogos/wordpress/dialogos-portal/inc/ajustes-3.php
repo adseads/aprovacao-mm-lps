@@ -12,9 +12,9 @@ require_once DP_DIR . 'inc/ajustes-2.php';
 
 function dp_ajustes_3() {
 	$GLOBALS['dp_sem_aviso'] = true; // a importação não dispara e-mail de "publicado"
-	dp_ajuste3_edicao_6();
+	dp_ajuste3_instituto(); // primeiro: é rápida e não pode ficar para trás se a importação demorar
 	dp_ajuste3_marinho();
-	dp_ajuste3_instituto();
+	dp_ajuste3_edicao_6();
 	flush_rewrite_rules( false );
 	update_option( 'dp_ajustes_aviso', 1 );
 	unset( $GLOBALS['dp_sem_aviso'] );
