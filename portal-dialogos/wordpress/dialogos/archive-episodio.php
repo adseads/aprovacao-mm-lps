@@ -5,7 +5,7 @@
 get_header();
 require_once get_template_directory() . '/partes/blocos-home.php';
 echo dt_ad_topo(); // phpcs:ignore
-$ultimo = get_posts( array( 'post_type' => 'episodio', 'numberposts' => 1 ) );
+$ultimo = get_posts( dt_ordem_episodios( array( 'post_type' => 'episodio', 'numberposts' => 1 ) ) );
 ?>
 <section class="pod-hero"><div class="wrap">
 	<div><span class="selo ed-podcast"><?php echo dt_icone( 'podcast' ); // phpcs:ignore ?>Podcast</span><h1>Diálogos Estruturantes</h1>

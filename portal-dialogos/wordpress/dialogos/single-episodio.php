@@ -35,7 +35,7 @@ echo dt_ad_topo(); // phpcs:ignore
 <aside class="lateral"><?php echo dt_ad_lat() . dt_mais_lidas(); // phpcs:ignore ?><div class="gruda"><?php echo dt_form_minuta( 'lateral-episodio', true ) . dt_ad_half(); // phpcs:ignore ?></div></aside></div>
 </article>
 <?php
-$outros = get_posts( array( 'post_type' => 'episodio', 'numberposts' => 3, 'post__not_in' => array( $ep->ID ) ) );
+$outros = get_posts( dt_ordem_episodios( array( 'post_type' => 'episodio', 'numberposts' => 3, 'post__not_in' => array( $ep->ID ) ) ) );
 if ( $outros ) {
 	echo '<div class="wrap"><section class="relacionadas"><h2 class="h2" style="margin-bottom:20px">Outros episódios</h2><div class="grade-3">';
 	foreach ( $outros as $i => $o ) echo dt_card( $o, 'outro-episodio-' . ( $i + 1 ), 'h4' ); // phpcs:ignore

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DT_VERSAO', '0.5.0' );
+define( 'DT_VERSAO', '0.6.0' );
 define( 'DT_URI', get_template_directory_uri() );
 
 require_once get_template_directory() . '/inc/ajudantes.php';
@@ -121,6 +121,25 @@ function dt_grupo_pagina() {
 
 add_filter( 'excerpt_length', fn() => 28 );
 add_filter( 'excerpt_more', fn() => '…' );
+
+// Podcast: episódios do mais novo para o mais antigo pelo número do episódio (sem número: pela data, no fim).
+function dt_ordem_episodios( $args = array() ) {
+	return array_merge( $args, array(
+		'meta_query' => array(
+			'relation' => 'OR',
+			'num'      => array( 'key' => 'dp_numero', 'type' => 'NUMERIC', 'compare' => 'EXISTS' ),
+			'sem'      => array( 'key' => 'dp_numero', 'compare' => 'NOT EXISTS' ),
+		),
+		'orderby'  => array( 'num' => 'DESC', 'date' => 'DESC' ),
+	) );
+}
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( ! is_admin() && $q->is_main_query() && $q->is_post_type_archive( 'episodio' ) ) {
+		foreach ( dt_ordem_episodios() as $k => $v ) {
+			$q->set( $k, $v );
+		}
+	}
+} );
 
 // Busca e listagens: 12 itens por página
 add_action( 'pre_get_posts', function ( $q ) {

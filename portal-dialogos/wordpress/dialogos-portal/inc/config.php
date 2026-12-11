@@ -20,7 +20,7 @@ function dp_config_padrao() {
 		'rede_linkedin'    => '',
 		'rede_youtube'     => 'https://www.youtube.com/@DialogosEstruturantes',
 		'rede_spotify'     => '',
-		'nome_newsletter'  => 'A Minuta',
+		'nome_newsletter'  => 'Radar Diálogos Estruturantes',
 		'disparo_newsletter' => 'rd',
 		'rd_api_key'       => '',
 		'rd_identificador' => 'newsletter-portal',

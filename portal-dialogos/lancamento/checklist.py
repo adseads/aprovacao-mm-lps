@@ -5,7 +5,7 @@ Edite só este arquivo e rode:  python3 gerar.py
 Isso gera index.html (página no GitHub) e manual.md (texto para o manual).
 """
 
-ATUALIZADO = '09/12/2026'
+ATUALIZADO = '11/12/2026'
 LANCAMENTO = 'sexta-feira, 11 de dezembro de 2026'
 
 # Valores de DNS atuais (para conferir e para voltar atrás, se preciso).
@@ -62,12 +62,13 @@ FASES = [
           'Medição otimizada sem Interações com formulários e sem Engajamento com vídeo.'],
          'GA4 › Administrador: cada item conferido na tela correspondente.',
          ''),
-        ('a5', 'Anúncios no lançamento: Desligados',
-         ['Redação › Anúncios › Situação: Desligados (portal sem anúncios). Salvar e limpar o cache.',
-          'Quando houver peça cadastrada (interna ou do Ad Manager), trocar para No ar: só os espaços com peça aparecem.',
+        ('a5', 'Anúncios no lançamento: campanhas em rodízio, No ar',
+         ['Instalar o tema 0.6.0 e o plugin 0.7.0 e abrir o painel do WordPress uma vez: as 5 campanhas entram em Redação › Anúncios › Campanhas em rodízio e os anúncios ficam No ar.',
+          'Colar os links que faltam em cada campanha (Premiação hoje, Agro Ribeiro, M&M Lexis) e salvar.',
+          'Premiação pós-evento: fica pausada até a arte final (sem a caixa "FOTO OFICIAL DO ENCONTRO"). Trocar as peças e desmarcar Pausada.',
           'Nunca deixar em Prévia depois do lançamento: a Prévia mostra caixas cinza numeradas para todos os leitores.'],
-         'Abrir uma matéria e a capa numa janela anônima: nenhum "Publicidade" na página.',
-         'Ainda aparece "Publicidade": limpar o cache (losango › Limpar tudo) e abrir de novo na janela anônima.'),
+         'Abrir a capa e uma matéria numa janela anônima: aparecem as peças das campanhas, e recarregar a página troca as campanhas de lugar.',
+         'Para tirar todos os anúncios de uma vez: Redação › Anúncios › Situação › Desligados, salvar e limpar o cache.'),
         ('a7', 'Ajustes da planilha do webdesigner',
          ['Instalar o tema 0.3.0 e o plugin 0.4.0 e abrir o painel do WordPress uma vez (é quando os ajustes rodam).',
           'Ferramentas › Ajustes do portal: ler o relatório; os itens com ⚠️ dependem da redação.',
@@ -217,6 +218,7 @@ MUDANCAS = [
     ('22/11/2026', 'Incluídos os itens do GA4: evento principal minuta_inscricao (marcar a partir de 23/11) e configurações da propriedade.'),
     ('22/11/2026', 'Retirado o popup do II Prêmio: não haverá popup do evento.'),
     ('30/11/2026', 'Redação no portal: login em /entrar, matérias em /redacao. Equipe editorial usa a Redação; só administradores veem o painel do WordPress.'),
+    ('11/12/2026', 'Tema 0.6.0 e plugin 0.7.0: campanhas em rodízio (5 campanhas do lançamento) e anúncios No ar; newsletter renomeada para Radar Diálogos Estruturantes; selo IDEDIS branco na página da newsletter; Expediente sem "Demais nomes a definir"; podcast em ordem de episódio; etiqueta "Foto pequena" nos autores com foto de baixa resolução. Item a5 atualizado.'),
     ('09/12/2026', 'Tema 0.5.0 e plugin 0.6.0: Notícias por setor com botão de 3 linhas e escolha de vários setores, Quem somos reescrito a partir da ficha de produto (selo do Instituto na lateral), página do Instituto garantida, rodapé sem a M&M Lexis e com ícones das redes (Configurações › Portal › Redes sociais), link da revista retirado do topo.'),
     ('08/12/2026', 'Tema 0.4.0 e plugin 0.5.0: 6ª edição publicada (data de setembro), assinatura de Luiz Roberto Marinho, página e selo do Instituto IDEDIS, menu com Publicações, manchete escolhida na Redação, aviso por e-mail quando uma matéria entra no ar, nível "Sem anúncios". Itens p5 (atualizar o WordPress) e p6 (agendamento) novos.'),
     ('08/12/2026', 'Planilha do webdesigner (07/12): tema 0.3.0 e plugin 0.4.0. Radar Tributário em /radar-tributario/, editoria Na Mídia, editoria principal por matéria, home sem repetição, data e autor nos cartões, textos do Pacto, CNTA e STF corrigidos, fotos e minicurrículos da 7ª edição, sumário da 7ª edição, player do Spotify, títulos com a marca. Item a7 novo.'),

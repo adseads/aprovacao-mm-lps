@@ -206,7 +206,8 @@ function dp_red_tela_autores() {
 			$pode = dp_autor_editavel( $u->ID );
 			$qtd  = (int) count_user_posts( $u->ID, 'post', true ) + count( dp_coautorias( $u->ID ) ); ?>
 			<tr>
-				<td class="red-mini"><?php echo $foto ? wp_get_attachment_image( $foto, array( 48, 64 ), false, array( 'alt' => '' ) ) : '<span class="red-sem-foto" title="Sem foto">?</span>'; // phpcs:ignore ?></td>
+				<td class="red-mini"><?php echo $foto ? wp_get_attachment_image( $foto, array( 48, 64 ), false, array( 'alt' => '' ) ) : '<span class="red-sem-foto" title="Sem foto">?</span>'; // phpcs:ignore ?>
+					<?php if ( $foto && dp_foto_pequena( $foto ) ) : ?><br><span class="red-foto-pequena" title="A foto tem menos de 450 px e fica borrada no topo dos artigos. Troque por uma maior.">Foto pequena</span><?php endif; ?></td>
 				<td class="t"><?php if ( $pode ) : ?><a href="<?php echo esc_url( dp_red_url( 'autor', $u->ID ) ); ?>"><?php echo esc_html( $u->display_name ); ?></a><?php else : echo esc_html( $u->display_name ); endif; ?></td>
 				<td><?php echo esc_html( (string) get_user_meta( $u->ID, 'dp_cargo', true ) ); ?></td>
 				<td><?php echo (int) $qtd; ?></td>
@@ -312,4 +313,12 @@ function dp_red_salvar_autor() {
 	}
 	wp_safe_redirect( add_query_arg( 'salvo', 'autor', dp_red_url( 'autor', $uid ) ) );
 	exit;
+}
+
+/** Foto com menos de 450 px no lado menor: fica borrada no topo dos artigos de opinião (que pedem 450 × 600). */
+function dp_foto_pequena( $id ) {
+	$m = wp_get_attachment_metadata( (int) $id );
+	$w = (int) ( $m['width'] ?? 0 );
+	$h = (int) ( $m['height'] ?? 0 );
+	return $w && $h && min( $w, $h ) < 450;
 }

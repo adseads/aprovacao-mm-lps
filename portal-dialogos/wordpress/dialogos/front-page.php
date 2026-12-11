@@ -34,7 +34,7 @@ foreach ( array( 'portos', 'infra', 'agro', 'regulacao', 'radar-tributario', 'tr
 	$t = get_term_by( 'slug', $slug, 'category' );
 	if ( $t ) $editorias[ $slug ] = $t;
 }
-$episodio = get_posts( array( 'post_type' => 'episodio', 'numberposts' => 1 ) );
+$episodio = get_posts( dt_ordem_episodios( array( 'post_type' => 'episodio', 'numberposts' => 1 ) ) );
 $episodio = $episodio ? $episodio[0] : null;
 $edicao = dt_edicao_atual();
 $url_opiniao = home_url( '/opiniao/' );

@@ -159,6 +159,9 @@ function dp_anuncio_peca( $pos, $instancia = null ) {
 		$larg_m = $info['m'] ? (int) explode( 'x', $info['m'] )[0] : $larg;
 		return '<div class="ad-peca ad-interno" style="--w:' . $larg . 'px;--wm:' . $larg_m . 'px">' . $img . '</div>';
 	}
+	if ( $a['tipo'] === 'rodizio' ) {
+		return function_exists( 'dp_campanhas_peca' ) ? dp_campanhas_peca( $chave, $info ) : '';
+	}
 	if ( $a['tipo'] === 'gam' && $a['gam'] && dp_gam_rede() ) {
 		$GLOBALS['dp_usa_gam'] = true;
 		$n    = $instancia ?? ++$cont;
@@ -238,7 +241,7 @@ window.googletag=window.googletag||{cmd:[]};
 /* ======================= Telas da Redação ======================= */
 
 function dp_red_tipo_txt( $a ) {
-	$t = array( 'vazio' => 'Vazio', 'interno' => 'Anúncio interno', 'gam' => 'Programática (Ad Manager)', 'codigo' => 'Código de outra rede' );
+	$t = array( 'vazio' => 'Vazio', 'interno' => 'Anúncio interno', 'rodizio' => 'Campanhas em rodízio', 'gam' => 'Programática (Ad Manager)', 'codigo' => 'Código de outra rede' );
 	return $t[ $a['tipo'] ] ?? 'Vazio';
 }
 
@@ -276,6 +279,7 @@ function dp_red_tela_anuncios() {
 		<p class="red-dica">Só a administração liga ou desliga os anúncios. Você pode cadastrar as peças de cada posição abaixo.</p>
 		<?php endif; ?>
 	</section>
+	<?php dp_red_quadro_campanhas(); ?>
 	<div class="red-atalhos">
 		<a class="red-bt sec" href="<?php echo esc_url( add_query_arg( array( 'posicoes' => 1, 'anuncios' => 'hard' ), home_url( '/' ) ) ); ?>" target="_blank" rel="noopener">Ver as posições na capa</a>
 		<?php if ( $materia ) : ?><a class="red-bt sec" href="<?php echo esc_url( add_query_arg( array( 'posicoes' => 1, 'anuncios' => 'hard' ), get_permalink( $materia[0] ) ) ); ?>" target="_blank" rel="noopener">Ver as posições numa matéria</a><?php endif; ?>
@@ -296,6 +300,7 @@ function dp_red_tela_anuncios() {
 				<td><span class="red-tipo t-<?php echo esc_attr( $a['tipo'] ); ?>"><?php echo esc_html( dp_red_tipo_txt( $a ) ); ?></span>
 					<?php if ( $a['tipo'] === 'interno' && $a['img'] ) echo wp_get_attachment_image( (int) $a['img'], 'medium', false, array( 'alt' => '' ) ); // phpcs:ignore ?>
 					<?php if ( $a['tipo'] === 'gam' ) : ?><br><small><?php echo esc_html( $a['gam'] ); ?></small><?php endif; ?>
+					<?php if ( $a['tipo'] === 'rodizio' ) : $n_ar = count( array_filter( dp_campanhas(), function ( $c ) { return dp_campanha_estado( wp_parse_args( $c, array( 'pausada' => '', 'inicio' => '', 'fim' => '' ) ) ) === 'no-ar'; } ) ); ?><br><small><?php echo (int) $n_ar; ?> campanha(s) no ar</small><?php endif; ?>
 					<?php if ( $fora ) : ?><br><small>Fora do período (<?php echo esc_html( trim( ( $a['inicio'] ? date_i18n( 'd/m/Y', strtotime( $a['inicio'] ) ) : '' ) . ' a ' . ( $a['fim'] ? date_i18n( 'd/m/Y', strtotime( $a['fim'] ) ) : '' ) ) ); ?>)</small><?php endif; ?></td>
 				<td class="acoes"><a href="<?php echo esc_url( dp_red_url( 'anuncio', $k ) ); ?>"><?php echo $a['tipo'] === 'vazio' ? 'Colocar anúncio' : 'Trocar'; ?></a></td>
 			</tr>
@@ -332,6 +337,7 @@ function dp_red_tela_anuncio( $k ) {
 					<div class="red-tipos">
 						<label><input type="radio" name="tipo" value="vazio" <?php checked( $a['tipo'], 'vazio' ); ?>><span><b>Vazio</b>Nenhum anúncio. Com os anúncios no ar, o espaço some do site.</span></label>
 						<label><input type="radio" name="tipo" value="interno" <?php checked( $a['tipo'], 'interno' ); ?>><span><b>Anúncio interno</b>Uma imagem com link: evento, revista, patrocinador direto, campanha própria.</span></label>
+						<label><input type="radio" name="tipo" value="rodizio" <?php checked( $a['tipo'], 'rodizio' ); ?>><span><b>Campanhas em rodízio</b>A cada visita, uma das campanhas no ar (cadastradas em Anúncios › Campanhas em rodízio) que tenha a peça deste tamanho.</span></label>
 						<label><input type="radio" name="tipo" value="gam" <?php checked( $a['tipo'], 'gam' ); ?>><span><b>Programática (Google Ad Manager)</b>O Google escolhe e entrega o anúncio. Precisa do bloco criado no Ad Manager.</span></label>
 						<?php if ( $codigo || $a['tipo'] === 'codigo' ) : ?>
 						<label><input type="radio" name="tipo" value="codigo" <?php checked( $a['tipo'], 'codigo' ); ?> <?php disabled( ! $codigo ); ?>><span><b>Código de outra rede</b>Código pronto do AdSense ou de outra rede de anúncios.</span></label>
@@ -431,6 +437,9 @@ function dp_red_salvar_anuncio( $tela ) {
 	}
 
 	$k = sanitize_key( get_query_var( 'dp_red_pos' ) );
+	if ( strpos( $k, 'campanha-' ) === 0 ) {
+		dp_red_salvar_campanha( substr( $k, 9 ) );
+	}
 	$volta = function ( $erro ) use ( $k ) {
 		wp_safe_redirect( add_query_arg( 'erro', rawurlencode( $erro ), dp_red_url( 'anuncio', $k ) ) );
 		exit;
@@ -442,7 +451,7 @@ function dp_red_salvar_anuncio( $tela ) {
 	$pode_codigo = current_user_can( 'unfiltered_html' );
 	// Quem não pode mexer em código não envia o tipo "código" (o botão fica desativado): mantém o que está.
 	$tipo = isset( $_POST['tipo'] ) ? sanitize_key( $_POST['tipo'] ) : ( $antes['tipo'] === 'codigo' && ! $pode_codigo ? 'codigo' : 'vazio' );
-	if ( ! in_array( $tipo, array( 'vazio', 'interno', 'gam', 'codigo' ), true ) ) {
+	if ( ! in_array( $tipo, array( 'vazio', 'interno', 'rodizio', 'gam', 'codigo' ), true ) ) {
 		$tipo = 'vazio';
 	}
 	if ( $tipo === 'codigo' && ! $pode_codigo && $antes['tipo'] !== 'codigo' ) {

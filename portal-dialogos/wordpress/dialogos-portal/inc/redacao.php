@@ -165,6 +165,16 @@ add_action( 'template_redirect', function () {
 		dp_red_pagina( 'Anúncios', 'dp_red_tela_anuncios' );
 	} elseif ( $tela === 'anuncio' ) {
 		$pos = sanitize_key( get_query_var( 'dp_red_pos' ) );
+		if ( strpos( $pos, 'campanha-' ) === 0 ) {
+			$cid = substr( $pos, 9 );
+			if ( $cid !== 'nova' && ! dp_campanha( $cid ) ) {
+				wp_die( 'Esta campanha não existe.', 'Não encontrada', array( 'response' => 404 ) );
+			}
+			dp_red_pagina( 'Campanha', function () use ( $cid ) {
+				dp_red_tela_campanha( $cid );
+			}, true );
+			exit;
+		}
 		if ( ! isset( dp_posicoes()[ $pos ] ) ) {
 			wp_die( 'Esta posição de anúncio não existe.', 'Não encontrada', array( 'response' => 404 ) );
 		}
@@ -239,6 +249,7 @@ function dp_red_msg( $k ) {
 		'lixeira' => 'Matéria movida para a lixeira.',
 		'autor'   => 'Autor salvo.',
 		'anuncio' => 'Anúncio salvo. Limpe o cache do site para ele aparecer para todos.',
+		'campanha'=> 'Campanha salva. O cache do site foi limpo.',
 		'config'  => 'Configuração dos anúncios salva. Limpe o cache do site para valer para todos.',
 	);
 	return $m[ $k ] ?? 'Salvo.';
@@ -683,6 +694,21 @@ body.red{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.5 "Publ
 .red-tipo.t-gam{background:#e7f1fb;color:#1b5ec2}
 .red-tipo.t-codigo{background:#f9eeda;color:#8a5300}
 .red-tipo.t-vazio{background:var(--fundo);color:var(--suave)}
+.red-tipo.t-rodizio{background:#efedff;color:#4b3aa8}
+.red-campanhas{margin:0 0 24px}
+.red-cab-sec{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.red-cab-sec h2{margin:0}
+.red-mini-camp img{width:72px;height:auto;display:block}
+.red-estado{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--fundo);color:var(--suave)}
+.red-estado.e-no-ar{background:#e5f4e4;color:#1e6b3a}
+.red-estado.e-agendada{background:#e7f1fb;color:#1b5ec2}
+.red-estado.e-pausada{background:#f9eeda;color:#8a5300}
+.red-falta{color:#b3261e;font-weight:700}
+.red-sub{font-size:18px;margin:28px 0 6px}
+.red-pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.red-peca .red-foto{min-height:70px}
+.red-peca .red-foto img{max-width:100%;height:auto}
+.red-sem-foto.pequena,.red-foto-pequena{display:inline-block;font-size:11px;font-weight:700;color:#8a5300;background:#f9eeda;padding:2px 6px;border-radius:12px;margin-top:4px}
 .red-tipos{display:grid;gap:8px;margin:0 0 16px}
 .red-tipos label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--linha);border-radius:3px;cursor:pointer;font-weight:400}
 .red-tipos label:has(input:checked){border-color:var(--marinho);background:#f6f7fb}
