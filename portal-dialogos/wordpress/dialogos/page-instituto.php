@@ -24,7 +24,7 @@ the_post();
 				<li><a href="<?php echo esc_url( get_post_type_archive_link( 'evento' ) ?: home_url( '/agenda/' ) ); ?>">Agenda</a></li>
 			</ul>
 		</section>
-		<section class="caixa"><h2 class="h4">Fale com o Instituto</h2><p style="font-size:14px;margin:0 0 12px">Parcerias, associação e projetos.</p><a class="btn btn-marinho" href="mailto:contato@dialogosestruturantes.com.br">contato@dialogosestruturantes.com.br</a></section>
+		<section class="caixa"><h2 class="h4">Fale com o Instituto</h2><p style="font-size:14px;margin:0 0 12px">Parcerias, associação e projetos.</p><a class="btn btn-marinho" href="mailto:contato@dialogosestruturantes.com.br" data-componente="instituto-contato" data-posicao="lateral">Escrever para o Instituto</a><p class="email-caixa">contato@dialogosestruturantes.com.br</p></section>
 	</aside>
 </div>
 <?php get_footer();
