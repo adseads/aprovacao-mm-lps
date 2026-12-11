@@ -26,7 +26,9 @@ add_action( 'init', function () {
 	add_rewrite_rule( '^redacao/anuncios/?$', 'index.php?dp_redacao=anuncios', 'top' );
 	add_rewrite_rule( '^redacao/anuncios/([a-z0-9-]+)/?$', 'index.php?dp_redacao=anuncio&dp_red_pos=$matches[1]', 'top' );
 	add_rewrite_rule( '^entrar/?$', 'index.php?dp_redacao=entrar', 'top' );
-	if ( get_option( 'dp_red_rotas' ) !== DP_RED_VERSAO_ROTAS ) {
+	// Se algo regravou os endereços sem as rotas da Redação (troca de domínio, ativação de plugin), refaz sozinho.
+	$regras = get_option( 'rewrite_rules' );
+	if ( get_option( 'dp_red_rotas' ) !== DP_RED_VERSAO_ROTAS || ( is_array( $regras ) && ! isset( $regras['^entrar/?$'] ) ) ) {
 		flush_rewrite_rules( false );
 		update_option( 'dp_red_rotas', DP_RED_VERSAO_ROTAS );
 	}
