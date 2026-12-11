@@ -50,10 +50,10 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
 <header><div class="wrap">
   <p class="meta">Portal Diálogos Estruturantes</p>
   <h1>Checklist de lançamento</h1>
-  <p class="meta">Lançamento: <b>sexta-feira, 11 de dezembro de 2026</b> · Atualizado em <b>11/12/2026</b></p>
+  <p class="meta">Lançamento: <b>sexta-feira, 11 de dezembro de 2026</b> · Atualizado em <b>11/12/2026, 1h</b></p>
 </div></header>
 <nav class="barra"><div class="wrap"><a href="#antes">Até quarta, 09/12</a><a href="#vespera">Quinta, 10/12</a><a href="#dia">Sexta, 11/12</a><a href="#depois">De 12/12 a 18/12</a><a href="#dns">DNS</a><a href="#voltar">Voltar atrás</a>
-<span class="prog"><b id="feitos">0</b> de 32 concluídos <button type="button" id="zerar">Desmarcar tudo</button></span></div></nav>
+<span class="prog"><b id="feitos">0</b> de 33 concluídos <button type="button" id="zerar">Desmarcar tudo</button></span></div></nav>
 <main class="wrap">
 <section class="fase" id="antes"><h2>Até quarta, 09/12: preparação</h2><p class="sub">Tudo que pode ser feito antes, sem risco para a LP.</p>
 <article class="item" id="a1">
@@ -159,9 +159,17 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
     <div class="bloco conferir"><b>Como conferir</b><p>O teste chega, o logo aparece e o rodapé tem o endereço real e o &quot;cancele sua inscrição&quot;.</p></div>
     <div class="bloco errado"><b>Se der errado</b><p>Não agendar o disparo antes de o portal estar no ar: os links apontam para dialogosestruturantes.com.br.</p></div>
   </div>
-</article></section><section class="fase" id="dia"><h2>Sexta, 11/12: dia do lançamento</h2><p class="sub">Começar às 7h, nesta ordem. Não pular etapas.</p>
+</article></section><section class="fase" id="dia"><h2>Sexta, 11/12: troca de domínio (feita na madrugada)</h2><p class="sub">Decidido em 11/12: a troca é feita de madrugada, a partir de 1h, nesta ordem, sem pular etapas. De manhã, só conferir e corrigir.</p>
+<article class="item" id="d0">
+  <label class="topo"><input type="checkbox" data-id="d0"><span class="t">Tema 0.6.0 e plugin 0.7.0</span></label>
+  <div class="corpo">
+    <ol><li>Instalar o tema e o plugin (Substituir o atual), ainda no endereço novo., e abrir o Painel uma vez.</li><li>Ferramentas › Ajustes do portal: ler o relatório.</li></ol>
+    <div class="bloco conferir"><b>Como conferir</b><p>Redação › Anúncios mostra as 5 campanhas em rodízio.</p></div>
+    
+  </div>
+</article>
 <article class="item" id="d1">
-  <label class="topo"><input type="checkbox" data-id="d1"><span class="t">7h00 · Backup e print de segurança</span></label>
+  <label class="topo"><input type="checkbox" data-id="d1"><span class="t">Backup e print de segurança</span></label>
   <div class="corpo">
     <ol><li>Gerar um backup novo no hPanel.</li><li>Conferir que o print do DNS da véspera está à mão.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Backup com a data de 11/12 na lista.</p></div>
@@ -169,7 +177,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d2">
-  <label class="topo"><input type="checkbox" data-id="d2"><span class="t">7h10 · Mudar a LP para lancamento.dialogosestruturantes.com.br</span></label>
+  <label class="topo"><input type="checkbox" data-id="d2"><span class="t">Mudar a LP para lancamento.dialogosestruturantes.com.br</span></label>
   <div class="corpo">
     <ol><li>No hPanel, DNS do domínio: adicionar CNAME com nome lancamento e valor sites.framer.app.</li><li>No Framer: Site Settings › Domains › trocar o domínio do site para lancamento.dialogosestruturantes.com.br.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Abrir lancamento.dialogosestruturantes.com.br: a LP aparece, com o cadeado.</p></div>
@@ -177,7 +185,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d3">
-  <label class="topo"><input type="checkbox" data-id="d3"><span class="t">7h30 · Apontar o domínio principal para o portal</span></label>
+  <label class="topo"><input type="checkbox" data-id="d3"><span class="t">Apontar o domínio principal para o portal</span></label>
   <div class="corpo">
     <ol><li>hPanel › Sites › ⋮ no site novo.dialogosestruturantes.com.br › Alterar domínio.</li><li>Digitar dialogosestruturantes.com.br e concluir.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>No DNS: os registros A de @ não apontam mais para 31.43.160.6 / 31.43.161.6, e sim para o IP da Hostinger. O CNAME de www não aponta mais para sites.framer.app.</p></div>
@@ -185,7 +193,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d4">
-  <label class="topo"><input type="checkbox" data-id="d4"><span class="t">7h40 · Conferir o e-mail (o mais importante)</span></label>
+  <label class="topo"><input type="checkbox" data-id="d4"><span class="t">Conferir o e-mail (o mais importante)</span></label>
   <div class="corpo">
     <ol><li>Comparar o DNS de agora com o print da véspera.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>MX, SPF, DMARC, google-site-verification e os registros do RD (emailmkt, relacionamentos, clickcontato, s1/s2._domainkey) estão IGUAIS ao print. Mandar um e-mail de fora para o seu endereço @dialogosestruturantes.com.br e ver se chega.</p></div>
@@ -193,7 +201,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d5">
-  <label class="topo"><input type="checkbox" data-id="d5"><span class="t">7h50 · Cadeado e endereço do WordPress</span></label>
+  <label class="topo"><input type="checkbox" data-id="d5"><span class="t">Cadeado e endereço do WordPress</span></label>
   <div class="corpo">
     <ol><li>Abrir https://dialogosestruturantes.com.br e https://www.dialogosestruturantes.com.br.</li><li>No WordPress: Configurações › Geral, os dois endereços devem ser https://dialogosestruturantes.com.br.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Os dois endereços abrem o portal com cadeado; o www leva ao endereço sem www.</p></div>
@@ -201,7 +209,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d6">
-  <label class="topo"><input type="checkbox" data-id="d6"><span class="t">8h00 · Trocar endereços antigos dentro do conteúdo</span></label>
+  <label class="topo"><input type="checkbox" data-id="d6"><span class="t">Trocar endereços antigos dentro do conteúdo</span></label>
   <div class="corpo">
     <ol><li>Instalar o plugin Better Search Replace (Plugins › Adicionar novo).</li><li>Ferramentas › Better Search Replace: procurar novo.dialogosestruturantes.com.br e trocar por dialogosestruturantes.com.br, em todas as tabelas.</li><li>Rodar primeiro com &quot;Teste&quot; marcado; depois sem.</li><li>Limpar o cache (ícone de losango › Limpar tudo) e desativar e excluir o plugin.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Abrir uma matéria, clicar com o botão direito › Exibir código-fonte e buscar (Ctrl+F) por &quot;novo.&quot;: não deve aparecer.</p></div>
@@ -209,7 +217,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d7">
-  <label class="topo"><input type="checkbox" data-id="d7"><span class="t">8h10 · Redirecionamento da LP antiga</span></label>
+  <label class="topo"><input type="checkbox" data-id="d7"><span class="t">Redirecionamento da LP antiga</span></label>
   <div class="corpo">
     <ol><li>Se /old-home não foi apagada no Framer: instalar o plugin Redirection (Plugins › Adicionar novo).</li><li>Ferramentas › Redirection: origem /old-home, destino https://lancamento.dialogosestruturantes.com.br/old-home, tipo 301.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Abrir dialogosestruturantes.com.br/old-home: leva à página na lancamento, sem 404.</p></div>
@@ -217,7 +225,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d8">
-  <label class="topo"><input type="checkbox" data-id="d8"><span class="t">8h20 · Liberar o Google</span></label>
+  <label class="topo"><input type="checkbox" data-id="d8"><span class="t">Liberar o Google</span></label>
   <div class="corpo">
     <ol><li>WordPress › Configurações › Leitura: DESMARCAR &quot;Evitar que mecanismos de busca indexem este site&quot; e salvar.</li><li>Search Console › Sitemaps: enviar wp-sitemap.xml.</li><li>Search Console › Inspeção de URL: testar a home e pedir indexação.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>O sitemap aparece como &quot;Processado&quot; (pode levar algumas horas). O painel do WordPress não mostra mais o aviso &quot;Motores de busca desencorajados&quot;.</p></div>
@@ -225,7 +233,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d9">
-  <label class="topo"><input type="checkbox" data-id="d9"><span class="t">8h30 · Domínio .com</span></label>
+  <label class="topo"><input type="checkbox" data-id="d9"><span class="t">Domínio .com</span></label>
   <div class="corpo">
     <ol><li>hPanel › Domínios › dialogosestruturantes.com › Redirecionar para https://dialogosestruturantes.com.br (permanente, 301).</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Abrir dialogosestruturantes.com: vai para o .com.br.</p></div>
@@ -233,7 +241,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d10">
-  <label class="topo"><input type="checkbox" data-id="d10"><span class="t">8h40 · Cookies no domínio definitivo</span></label>
+  <label class="topo"><input type="checkbox" data-id="d10"><span class="t">Cookies no domínio definitivo</span></label>
   <div class="corpo">
     <ol><li>Complianz › Assistente › Varredura do site: Iniciar (autenticar de novo, agora no domínio definitivo) e Examinar.</li><li>Cookiedatabase.org: Sincronizar.</li><li>Limpar o cache.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Janela anônima: o banner aparece; &quot;Preferências de cookies&quot; no rodapé reabre o banner.</p></div>
@@ -241,7 +249,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d11">
-  <label class="topo"><input type="checkbox" data-id="d11"><span class="t">8h50 · Medição</span></label>
+  <label class="topo"><input type="checkbox" data-id="d11"><span class="t">Medição</span></label>
   <div class="corpo">
     <ol><li>GTM › Visualizar com https://dialogosestruturantes.com.br.</li><li>GA4 › Relatórios › Tempo real.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Antes de aceitar: consentimento denied. Depois de aceitar: granted, e a visita aparece no Tempo real do GA4.</p></div>
@@ -249,7 +257,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d12">
-  <label class="topo"><input type="checkbox" data-id="d12"><span class="t">9h00 · Newsletter e RD</span></label>
+  <label class="topo"><input type="checkbox" data-id="d12"><span class="t">Newsletter e RD</span></label>
   <div class="corpo">
     <ol><li>Inscrever um e-mail de teste no portal (rodapé ou página Newsletter).</li><li>No RD, conferir o contato com a conversão newsletter-portal.</li><li>Agendar ou disparar a newsletter da estreia para o segmento Newsletter do portal.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Contato de teste no RD; newsletter enviada; links abrem o portal.</p></div>
@@ -257,7 +265,7 @@ button{font:600 14px "Public Sans",Arial,sans-serif;background:none;border:1px s
   </div>
 </article>
 <article class="item" id="d13">
-  <label class="topo"><input type="checkbox" data-id="d13"><span class="t">9h10 · Volta da equipe e divulgação</span></label>
+  <label class="topo"><input type="checkbox" data-id="d13"><span class="t">Volta da equipe e divulgação</span></label>
   <div class="corpo">
     <ol><li>Avisar a equipe que a Redação está liberada, agora em dialogosestruturantes.com.br/entrar.</li><li>Trocar o link da bio do Instagram e do LinkedIn para o portal.</li></ol>
     <div class="bloco conferir"><b>Como conferir</b><p>Equipe consegue entrar com verificação em duas etapas.</p></div>
