@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instituto Diálogos Estruturantes | IDEDIS</title>
+<meta name="description" content="Centro privado de pesquisa aplicada, formação e articulação institucional dedicado aos setores estruturantes do Brasil: infraestrutura, agro, portos, aeroportos, ferrovias, rodovias e telecomunicações.">
+<meta name="robots" content="noindex, nofollow">
+<!-- Versão para aprovação (layout A). Ao publicar: incluir o contêiner do GTM e tirar o noindex. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#021e41; --roxo:#5f1360; --verde:#377f16; --laranja:#fc7307; --laranja-txt:#c25500;
+  --papel:#f4f6f9; --branco:#fff; --linha:#d7dde7; --suave:#4b5a72;
+  --f-tit:'Lexend',system-ui,sans-serif; --f-txt:'Source Serif 4',Georgia,serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 19px/1.65 var(--f-txt);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+h1,h2,h3{font-family:var(--f-tit);line-height:1.12;margin:0;letter-spacing:-.015em}
+p{margin:0 0 1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font:600 16px/1.2 var(--f-tit);text-decoration:none;text-align:center;transition:background .15s,color .15s,border-color .15s}
+.btn-tinta{background:var(--tinta);color:#fff}
+.btn-tinta:hover{background:#0a3470}
+.btn-linha{border:2px solid var(--tinta);color:var(--tinta)}
+.btn-linha:hover{background:var(--tinta);color:#fff}
+.btn-claro{background:#fff;color:var(--tinta)}
+.btn-claro:hover{background:var(--laranja);color:#fff}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+.pular{position:absolute;left:-999px}.pular:focus{left:16px;top:16px;background:#fff;padding:10px 14px;z-index:9}
+
+/* Topo */
+.topo{padding:22px 0}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topo img{width:220px}
+.topo nav{display:flex;gap:26px;font:500 15px var(--f-tit)}
+.topo nav a{text-decoration:none}
+.topo nav a:hover{color:var(--laranja-txt)}
+@media (max-width:900px){.topo nav{display:none}.topo img{width:180px}}
+
+/* Hero */
+.hero{padding:40px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:600}
+.hero .sub{font-size:21px;color:var(--suave);max-width:44ch;margin:26px 0 34px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:14px}
+.lancado{margin-top:34px;font:500 14px/1.5 var(--f-tit);color:var(--suave);display:flex;gap:12px;align-items:center}
+.lancado::before{content:"";width:28px;height:6px;border-radius:3px;background:var(--laranja);flex:none}
+/* Composição de blocos: as peças do logo como metáfora de integração */
+.blocos{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:74px;gap:10px}
+.bl{border-radius:var(--r);display:flex;align-items:flex-end;padding:14px 18px;font:600 18px/1.1 var(--f-tit);color:#fff}
+.bl.a{grid-column:1/4;grid-row:1/3;background:var(--tinta)}
+.bl.b{grid-column:4/7;grid-row:1/2;background:var(--roxo)}
+.bl.c{grid-column:4/6;grid-row:2/4;background:var(--laranja)}
+.bl.d{grid-column:6/7;grid-row:2/4;background:var(--tinta)}
+.bl.e{grid-column:1/3;grid-row:3/5;background:var(--verde)}
+.bl.f{grid-column:3/4;grid-row:3/4;background:var(--roxo)}
+.bl.g{grid-column:3/7;grid-row:4/5;background:var(--tinta)}
+.bl.f,.bl.d{padding:0}
+@media (prefers-reduced-motion:no-preference){
+  .bl{animation:encaixa .7s cubic-bezier(.2,.8,.2,1) both}
+  .bl.a{animation-delay:.05s;--dx:-40px}.bl.b{animation-delay:.15s;--dy:-40px}.bl.c{animation-delay:.25s;--dx:40px}
+  .bl.d{animation-delay:.32s;--dy:40px}.bl.e{animation-delay:.4s;--dx:-40px}.bl.f{animation-delay:.47s;--dy:-30px}.bl.g{animation-delay:.55s;--dy:40px}
+  @keyframes encaixa{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0))}to{opacity:1;transform:none}}
+}
+@media (max-width:900px){
+  .hero{padding:16px 0 64px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .blocos{grid-auto-rows:54px;gap:8px}.bl{font-size:15px;padding:10px 12px}
+}
+
+/* Seções */
+section.s{padding:96px 0}
+.s-branca{background:var(--branco)}
+.titulo-sec{font-size:clamp(30px,3.6vw,46px);font-weight:600;max-width:24ch}
+.lede{font-size:21px;max-width:62ch;color:var(--suave);margin-top:22px}
+@media (max-width:700px){section.s{padding:64px 0}body{font-size:18px}.lede{font-size:19px}}
+
+/* Por que existe */
+.porque{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px}
+.porque .texto p{max-width:58ch}
+.necessidades{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.necessidades li{display:grid;grid-template-columns:14px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--linha)}
+.necessidades li:last-child{border-bottom:1px solid var(--linha)}
+.necessidades .cor{width:14px;height:14px;border-radius:4px;margin-top:9px}
+.necessidades b{font:600 18px/1.3 var(--f-tit);display:block;margin-bottom:4px}
+.necessidades span{color:var(--suave)}
+.nao-substitui{margin-top:36px;padding:26px 28px;border-radius:var(--r);background:var(--tinta);color:#fff;font:500 22px/1.4 var(--f-tit)}
+.nao-substitui small{display:block;margin-top:8px;font:400 17px/1.55 var(--f-txt);color:#c9d3e4}
+@media (max-width:900px){.porque{grid-template-columns:1fr;gap:40px}}
+
+/* Ciclo */
+.ciclo{margin:56px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;counter-reset:passo}
+.ciclo li{counter-increment:passo;background:var(--branco);border-radius:var(--r);padding:20px 18px 22px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--tinta)}
+.ciclo li:nth-child(7n+2){border-color:var(--roxo)}.ciclo li:nth-child(7n+3){border-color:var(--verde)}.ciclo li:nth-child(7n+4){border-color:var(--laranja)}
+.ciclo li:nth-child(7n+6){border-color:var(--roxo)}.ciclo li:nth-child(7n+7){border-color:var(--verde)}
+.ciclo li::before{content:counter(passo);font:700 15px var(--f-tit);color:var(--suave)}
+.ciclo b{font:600 18px/1.2 var(--f-tit)}
+.ciclo span{font-size:15.5px;line-height:1.5;color:var(--suave)}
+.caravanas{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;max-width:860px}
+.caravanas .ic{width:56px;height:56px;border-radius:16px;background:var(--laranja)}
+.caravanas p{margin:0}
+@media (max-width:1100px){.ciclo{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.ciclo{grid-template-columns:1fr 1fr}.caravanas{grid-template-columns:1fr}.caravanas .ic{display:none}}
+
+/* Frentes: tamanhos diferentes conforme o peso de cada uma */
+.frentes{margin-top:52px;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.fr{border-radius:var(--r);padding:32px;background:var(--papel)}
+.fr h3{font-size:24px;font-weight:600;margin-bottom:12px}
+.fr p{margin:0;color:var(--suave)}
+.fr.leis{grid-column:1/8;grid-row:span 2;background:var(--tinta);color:#fff}
+.fr.leis p,.fr.leis li{color:#d5ddeb}
+.fr.leis ul{margin:18px 0 0;padding:0;list-style:none;columns:2;column-gap:28px;font-size:16.5px;line-height:1.5}
+.fr.leis li{break-inside:avoid;padding:0 0 12px 18px;position:relative}
+.fr.leis li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--laranja)}
+.fr.leis blockquote{margin:22px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.2);font:500 19px/1.45 var(--f-tit);color:#fff}
+.fr.pesq{grid-column:8/13;border-left:8px solid var(--roxo)}
+.fr.form{grid-column:8/13;border-left:8px solid var(--verde)}
+.fr.dial{grid-column:1/7;border-left:8px solid var(--laranja)}
+.fr.inter{grid-column:7/13;border-left:8px solid var(--tinta)}
+@media (max-width:900px){.frentes{grid-template-columns:1fr}.fr.leis,.fr.pesq,.fr.form,.fr.dial,.fr.inter{grid-column:auto;grid-row:auto}.fr.leis ul{columns:1}.fr{padding:26px}}
+.linha-aed{margin-top:26px;font-size:17px;color:var(--suave);max-width:70ch}
+
+/* Setores */
+.setores{display:flex;flex-wrap:wrap;gap:10px 12px;margin:36px 0 26px;padding:0;list-style:none}
+.setores li{font:600 clamp(22px,2.6vw,32px)/1 var(--f-tit);padding:14px 22px;border-radius:999px;background:var(--branco);border:2px solid var(--linha)}
+.setores li:nth-child(4n+1){border-color:var(--tinta)}.setores li:nth-child(4n+2){border-color:var(--roxo)}.setores li:nth-child(4n+3){border-color:var(--verde)}.setores li:nth-child(4n){border-color:var(--laranja)}
+.temas{max-width:66ch;color:var(--suave)}
+
+/* Imprensa */
+.imprensa{background:var(--tinta);color:#fff}
+.imprensa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.imprensa .titulo-sec{color:#fff}
+.imprensa .lede{color:#c9d3e4}
+.oferta{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.oferta li{background:rgba(255,255,255,.07);border-radius:14px;padding:18px 20px;font-size:17.5px;color:#dfe6f1}
+.oferta b{display:block;font:600 18px/1.3 var(--f-tit);color:#fff;margin-bottom:2px}
+.citacao{margin:34px 0 0;padding-left:20px;border-left:6px solid var(--laranja);font:italic 400 21px/1.5 var(--f-txt);color:#fff}
+.citacao cite{display:block;margin-top:10px;font:500 14px var(--f-tit);font-style:normal;color:#a9b6cc}
+.imprensa .acoes{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){.imprensa .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* Compromissos */
+.comp{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:44px;padding:0;list-style:none;counter-reset:c}
+.comp li{padding:20px 0;border-top:1px solid var(--linha);font-size:18px}
+.comp li b{font:600 18px/1.35 var(--f-tit);display:block}
+@media (max-width:800px){.comp{grid-template-columns:1fr}}
+
+/* Começa agora */
+.agora{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px;padding:0;list-style:none}
+.agora li{background:var(--papel);border-radius:var(--r);padding:24px 22px;font:500 17.5px/1.4 var(--f-tit)}
+.agora li::before{content:"";display:block;width:34px;height:10px;border-radius:5px;margin-bottom:18px;background:var(--tinta)}
+.agora li:nth-child(2)::before{background:var(--roxo)}.agora li:nth-child(3)::before{background:var(--verde)}.agora li:nth-child(4)::before{background:var(--laranja)}
+@media (max-width:1000px){.agora{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.agora{grid-template-columns:1fr}}
+
+/* Participe */
+.caminhos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.cam{background:var(--branco);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.cam h3{font-size:21px;font-weight:600}
+.cam p{margin:0;color:var(--suave);font-size:17px;flex:1}
+.cam .btn{min-height:46px;padding:12px 18px;font-size:15px}
+@media (max-width:1000px){.caminhos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.caminhos{grid-template-columns:1fr}}
+.radar{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font:500 17px var(--f-tit)}
+.radar a{color:var(--laranja-txt)}
+
+/* Rodapé */
+.rodape{background:var(--tinta);color:#c9d3e4;padding:64px 0 40px;font-size:16px}
+.rodape .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.rodape img{width:240px;margin-bottom:18px}
+.rodape h2{font:600 15px var(--f-tit);color:#fff;margin:0 0 12px}
+.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rodape a{color:#fff;text-decoration:none}
+.rodape a:hover{color:var(--laranja)}
+.rodape .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:22px;margin-top:20px;font-size:14px;overflow-wrap:anywhere}
+@media (max-width:800px){.rodape .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#topo" aria-label="Instituto Diálogos Estruturantes, início"><img src="assets/idedis-cor.png" alt="IDEDIS, Instituto Diálogos Estruturantes, Desenvolvimento e Integração Setorial" width="1400" height="311"></a>
+    <nav aria-label="Seções">
+      <a href="#por-que" data-cta="menu-por-que">Por que existimos</a>
+      <a href="#como" data-cta="menu-como">Como trabalhamos</a>
+      <a href="#imprensa" data-cta="menu-imprensa">Imprensa</a>
+      <a href="#participe" data-cta="menu-participe">Participe</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <h1>Conhecimento aplicado para os setores que estruturam o Brasil.</h1>
+      <p class="sub">O Instituto estuda como leis, tributos e regulação funcionam na prática e coloca esse conhecimento à disposição de empresas, entidades, universidades, poder público e imprensa.</p>
+      <div class="acoes">
+        <a class="btn btn-tinta" href="#como" data-cta="hero-conhecer">Conheça o Instituto</a>
+        <a class="btn btn-linha" href="#participe" data-cta="hero-participar">Quero participar</a>
+      </div>
+      <p class="lancado">Apresentado em 11 de dezembro de 2026, no II Prêmio Melhores do Ano Diálogos Estruturantes.</p>
+    </div>
+    <div class="blocos" aria-hidden="true">
+      <div class="bl a">Ouvir o setor</div>
+      <div class="bl b">Estudar o problema</div>
+      <div class="bl c">Propor caminhos</div>
+      <div class="bl d"></div>
+      <div class="bl e">Formar pessoas</div>
+      <div class="bl f"></div>
+      <div class="bl g">Acompanhar os resultados</div>
+    </div>
+  </div>
+</section>
+
+<section class="s s-branca" id="por-que" aria-labelledby="h-porque">
+  <div class="wrap porque">
+    <div class="texto">
+      <h2 class="titulo-sec" id="h-porque">Uma regra pode parecer adequada no papel e produzir efeitos muito diferentes na prática.</h2>
+      <p class="lede">Entender uma norma exige saber por que ela foi criada, como evoluiu, que problema pretendia resolver e o que representa para investimentos, contratos, custos e operações.</p>
+      <p>Esse conhecimento costuma ficar dividido entre o texto da lei, a análise acadêmica, a decisão empresarial e a experiência de quem opera. O Instituto Diálogos Estruturantes para o Desenvolvimento e a Integração Setorial existe para reunir essas partes, de forma contínua, plural e conectada aos setores.</p>
+    </div>
+    <div>
+      <ul class="necessidades">
+        <li><i class="cor" style="background:var(--tinta)"></i><div><b>Empresas e entidades</b><span>lidam com regras complexas, muitas vezes formuladas sem avaliação suficiente de seus efeitos concretos.</span></div></li>
+        <li><i class="cor" style="background:var(--roxo)"></i><div><b>Pesquisadores</b><span>precisam de problemas reais, dados e interlocução com os setores.</span></div></li>
+        <li><i class="cor" style="background:var(--verde)"></i><div><b>Poder público e Legislativo</b><span>precisam de análises qualificadas para decidir.</span></div></li>
+        <li><i class="cor" style="background:var(--laranja)"></i><div><b>Imprensa e sociedade</b><span>precisam de informação compreensível e sustentada por evidências.</span></div></li>
+      </ul>
+      <p class="nao-substitui">O Instituto conecta esses espaços. Não substitui nenhum deles.
+        <small>Entidades de classe, universidades, órgãos públicos e veículos de comunicação seguem com seus papéis. O Instituto oferece método, dados e um lugar de encontro.</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="como" aria-labelledby="h-como">
+  <div class="wrap">
+    <h2 class="titulo-sec" id="h-como">Um trabalho que não termina no relatório.</h2>
+    <p class="lede">Cada tema percorre o mesmo ciclo: da escuta de quem vive o problema ao acompanhamento do que acontece depois que a decisão é tomada.</p>
+    <ol class="ciclo">
+      <li><b>Ouvir o setor</b><span>Empresas, entidades e usuários afetados, nos estados e nas cadeias produtivas.</span></li>
+      <li><b>Estudar o problema</b><span>Trajetória histórica, dados e experiências de outros países.</span></li>
+      <li><b>Compreender a norma</b><span>Por que foi criada, como evoluiu e como interage com outras regras.</span></li>
+      <li><b>Avaliar impactos</b><span>Efeitos econômicos, jurídicos e operacionais de cada alternativa.</span></li>
+      <li><b>Propor caminhos</b><span>Notas técnicas e propostas, com premissas, riscos e limites explícitos.</span></li>
+      <li><b>Formar profissionais</b><span>Cursos e programas para equipes, entidades, universidades e órgãos públicos.</span></li>
+      <li><b>Acompanhar os resultados</b><span>Comparar objetivos, implementação e efeitos observados.</span></li>
+    </ol>
+    <div class="caravanas">
+      <div class="ic" aria-hidden="true"></div>
+      <p><b style="font-family:var(--f-tit)">As caravanas levam esse ciclo aos estados.</b> Não são eventos itinerantes: combinam escuta regional, formação e identificação de problemas, que depois alimentam estudos e programas de formação.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s s-branca" aria-labelledby="h-frentes">
+  <div class="wrap">
+    <h2 class="titulo-sec" id="h-frentes">Cinco frentes, um mesmo percurso.</h2>
+    <div class="frentes">
+      <article class="fr leis">
+        <h3>Contribuição técnica para leis, regulamentos e políticas públicas</h3>
+        <p>Uma das frentes centrais do Instituto, sempre com fundamentos, efeitos esperados e limites à vista.</p>
+        <ul>
+          <li>História legislativa e regulatória do tema</li>
+          <li>Objetivos que justificaram a norma</li>
+          <li>Como a regra funciona na realidade presente</li>
+          <li>Consulta a empresas, entidades, pesquisadores e usuários</li>
+          <li>Impactos econômicos e operacionais das alternativas</li>
+          <li>Direito comparado e experiências internacionais</li>
+          <li>Notas técnicas, audiências e consultas públicas</li>
+          <li>Sugestões de redação, com fundamentos, riscos e limites</li>
+          <li>Avaliação posterior dos resultados da norma</li>
+        </ul>
+        <blockquote>A pergunta não é só o que a norma diz. É qual problema ela procura resolver, o que acontece quando encontra a realidade e quais efeitos produz.</blockquote>
+      </article>
+      <article class="fr pesq"><h3>Pesquisa aplicada</h3><p>Pesquisas científicas e aplicadas, estudos técnicos, artigos e relatórios, próprios e em parceria com universidades.</p></article>
+      <article class="fr form"><h3>Formação</h3><p>Cursos, capacitações, seminários e programas para profissionais dos setores, entidades, universidades e órgãos públicos.</p></article>
+      <article class="fr dial"><h3>Diálogo público</h3><p>Encontros, eventos e caravanas que reúnem quem normalmente trabalha separado. A revista, o portal e os podcasts Diálogos Estruturantes levam o conhecimento a mais gente.</p></article>
+      <article class="fr inter"><h3>Cooperação internacional</h3><p>Em duas direções: conhecer experiências de outros países e avaliar como se adaptam ao Brasil, e compartilhar lá fora soluções desenvolvidas aqui.</p></article>
+    </div>
+    <p class="linha-aed">A análise econômica do Direito é uma das linhas de trabalho, ao lado de outras especialidades necessárias para compreender os desafios dos setores e seus efeitos na sociedade e na atividade econômica.</p>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="h-setores">
+  <div class="wrap">
+    <h2 class="titulo-sec" id="h-setores">Onde o Instituto atua.</h2>
+    <ul class="setores">
+      <li>Infraestrutura</li><li>Agronegócio</li><li>Portos</li><li>Aeroportos</li><li>Ferrovias</li><li>Rodovias</li><li>Telecomunicações</li>
+    </ul>
+    <p class="temas">A pergunta que atravessa todos eles: como leis, tributos e regulação afetam custos, investimentos, contratos, produtividade, concorrência, emprego, preços, financiamento e a prestação de serviços. A integração entre as atividades define as próximas agendas.</p>
+  </div>
+</section>
+
+<section class="s imprensa" id="imprensa" aria-labelledby="h-imprensa">
+  <div class="wrap">
+    <div>
+      <h2 class="titulo-sec" id="h-imprensa">Para a imprensa, uma fonte. Não um concorrente.</h2>
+      <p class="lede">O Instituto não disputa a notícia. Quer contribuir para a cobertura dos grandes temas nacionais com o que ela precisa e nem sempre encontra a tempo: dados confiáveis, contexto e especialistas.</p>
+      <blockquote class="citacao">“Queremos construir uma relação de parceria permanente com jornalistas e veículos de comunicação.”<cite>Discurso de apresentação do Instituto, 11 de dezembro de 2026</cite></blockquote>
+    </div>
+    <div>
+      <ul class="oferta">
+        <li><b>Pesquisas e dados</b>Com método, fontes e limitações declarados.</li>
+        <li><b>Especialistas para entrevistas</b>Em tributação, regulação, infraestrutura e economia dos setores.</li>
+        <li><b>Explicadores</b>Temas legislativos, econômicos e regulatórios em linguagem clara.</li>
+        <li><b>Estudos completos</b>Para quem precisa ir além do resumo.</li>
+      </ul>
+      <p style="margin-top:22px;color:#c9d3e4;font-size:17px">A revista, o portal e os podcasts Diálogos Estruturantes são canais de difusão do conhecimento do Instituto e estão abertos para servir de fonte a jornalistas e veículos.</p>
+      <div class="acoes">
+        <a class="btn btn-claro" href="mailto:contato@dialogosestruturantes.com.br?subject=Imprensa%20%7C%20Cadastro%20de%20jornalista" data-cta="imprensa-cadastro">Sou jornalista: quero receber estudos e pautas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s s-branca" aria-labelledby="h-comp">
+  <div class="wrap">
+    <h2 class="titulo-sec" id="h-comp">Compromissos que não se negociam.</h2>
+    <p class="lede">Independência se demonstra com regras claras. Estas valem para todo estudo, evento e parceria do Instituto.</p>
+    <ul class="comp">
+      <li><b>Método e evidências.</b>Toda análise declara premissas, fontes e incertezas. Quando os dados não permitem precisão, isso é dito.</li>
+      <li><b>Origem dos recursos à vista.</b>Quem financiou e eventuais conflitos de interesse são sempre informados.</li>
+      <li><b>Conclusões não se compram.</b>Financiadores e parceiros não controlam conclusões nem vetam resultados.</li>
+      <li><b>Independência de verdade.</b>Estudo condicionado ao interesse de quem pagou não é apresentado como independente.</li>
+      <li><b>Sem partido.</b>O Instituto não tem vínculo com partidos ou candidaturas.</li>
+      <li><b>Cada um no seu papel.</b>O Instituto não fala em nome dos setores nem substitui as entidades de classe.</li>
+      <li><b>Rótulos claros.</b>Pesquisa, opinião e conteúdo jornalístico são sempre identificados como tal.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="h-agora">
+  <div class="wrap">
+    <h2 class="titulo-sec" id="h-agora">O que começa agora.</h2>
+    <ul class="agora">
+      <li>Primeiro conjunto de pesquisas aplicadas</li>
+      <li>Caravanas-piloto pelos estados</li>
+      <li>Encontros com entidades, empresas e universidades</li>
+      <li>Notas e explicadores sobre temas legislativos e regulatórios</li>
+      <li>Revista, portal e podcasts como canais de difusão</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s s-branca" id="participe" aria-labelledby="h-part">
+  <div class="wrap">
+    <h2 class="titulo-sec" id="h-part">Faça parte do Instituto.</h2>
+    <p class="lede">Escolha o caminho que tem a ver com você. A equipe responde pelo e-mail contato@dialogosestruturantes.com.br.</p>
+    <div class="caminhos">
+      <div class="cam"><h3>Empresas e entidades</h3><p>Estudos, diagnósticos e projetos em parceria, com transparência sobre método e financiamento.</p><a class="btn btn-tinta" href="mailto:contato@dialogosestruturantes.com.br?subject=Parceria%20%7C%20Empresa%20ou%20entidade" data-cta="participe-parceria">Propor uma parceria</a></div>
+      <div class="cam"><h3>Universidades e pesquisadores</h3><p>Uma agenda de pesquisa conectada a problemas reais e à interlocução com os setores.</p><a class="btn btn-tinta" href="mailto:contato@dialogosestruturantes.com.br?subject=Pesquisa%20%7C%20Universidade%20ou%20pesquisador" data-cta="participe-pesquisa">Propor uma pesquisa</a></div>
+      <div class="cam"><h3>Poder público e reguladores</h3><p>Notas técnicas, análises de impacto e participação em audiências e consultas públicas.</p><a class="btn btn-tinta" href="mailto:contato@dialogosestruturantes.com.br?subject=Contribui%C3%A7%C3%A3o%20t%C3%A9cnica%20%7C%20Poder%20p%C3%BAblico" data-cta="participe-poder-publico">Solicitar contribuição técnica</a></div>
+      <div class="cam"><h3>Imprensa</h3><p>Pesquisas, dados e especialistas para apoiar sua apuração.</p><a class="btn btn-tinta" href="mailto:contato@dialogosestruturantes.com.br?subject=Imprensa%20%7C%20Cadastro%20de%20jornalista" data-cta="participe-imprensa">Cadastrar-me como jornalista</a></div>
+    </div>
+    <p class="radar">Quer acompanhar os estudos? <a href="https://dialogosestruturantes.com.br/newsletter/" data-cta="participe-radar">Receba o Radar Diálogos Estruturantes</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <img src="assets/idedis-branco.png" alt="IDEDIS, Instituto Diálogos Estruturantes" width="1400" height="311" loading="lazy">
+      <p>Pesquisa aplicada, formação e diálogo para aprimorar os setores estruturantes do Brasil e qualificar as decisões que afetam o desenvolvimento do país.</p>
+    </div>
+    <div>
+      <h2>Canais de difusão</h2>
+      <ul>
+        <li><a href="https://dialogosestruturantes.com.br/" data-cta="rodape-portal">Portal Diálogos Estruturantes</a></li>
+        <li><a href="https://dialogosestruturantes.com.br/revista/" data-cta="rodape-revista">Revista</a></li>
+        <li><a href="https://dialogosestruturantes.com.br/podcast/" data-cta="rodape-podcast">Podcast</a></li>
+        <li><a href="https://www.youtube.com/@DialogosEstruturantes" target="_blank" rel="noopener" data-cta="rodape-youtube">YouTube</a></li>
+        <li><a href="https://www.instagram.com/dialogos.estruturantes/" target="_blank" rel="noopener" data-cta="rodape-instagram">Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Fale com o Instituto</h2>
+      <ul>
+        <li><a href="mailto:contato@dialogosestruturantes.com.br" data-cta="rodape-email">contato@dialogosestruturantes.com.br</a></li>
+        <li>Brasília, DF</li>
+      </ul>
+    </div>
+    <p class="base">© 2026 Instituto Diálogos Estruturantes para o Desenvolvimento e a Integração Setorial (IDEDIS)</p>
+  </div>
+</footer>
+<script>
+// Medição: cada clique em botão ou link marcado vira um evento cta_click no dataLayer (GTM).
+window.dataLayer = window.dataLayer || [];
+document.addEventListener('click', function(e){
+  var a = e.target.closest('[data-cta]'); if (!a) return;
+  window.dataLayer.push({event:'cta_click', componente:'lp-instituto', posicao:a.getAttribute('data-cta'), versao_layout:'a', destino:a.getAttribute('href')||''});
+});
+</script>
+</body>
+</html>
