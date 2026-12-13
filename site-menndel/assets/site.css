@@ -270,9 +270,9 @@ details p{color:var(--muted);margin:12px 0 0}
 @media (max-width:900px){.strip{gap:12px}.strip .fr{height:300px}.strip-ctl{display:none}}
 @media (max-width:640px){.strip{--pad:20px}.strip .fr{height:260px}.dissolve-img .cap,.band .cap{display:none}}
 
-/* CTA com a fachada da sede ao fundo (monocromática em azul) */
-.cta,.cta-photo{position:relative;background-color:#0B2238;background-image:linear-gradient(90deg,rgba(3,10,18,.94) 0%,rgba(6,20,36,.82) 48%,rgba(8,30,52,.55) 100%),url(fotos/fachada-1400.webp);background-size:cover,cover;background-position:center,right 78%;background-repeat:no-repeat;background-blend-mode:normal,luminosity}
-@media (max-width:900px){.cta,.cta-photo{background-image:linear-gradient(180deg,rgba(3,10,18,.9),rgba(6,20,36,.8)),url(fotos/fachada-900.webp);background-position:center,72% 78%}}
+/* CTA final com a sala de reuniões principal ao fundo */
+.cta,.cta-photo{position:relative;background-color:#030A12;background-image:linear-gradient(90deg,rgba(3,10,18,.94) 0%,rgba(3,10,18,.78) 40%,rgba(3,10,18,.3) 100%),url(fotos/sala-reuniao-acervo-ampla-2000.webp);background-size:cover,cover;background-position:center,center 55%;background-repeat:no-repeat}
+@media (max-width:900px){.cta,.cta-photo{background-image:linear-gradient(180deg,rgba(3,10,18,.88),rgba(3,10,18,.7)),url(fotos/sala-reuniao-acervo-ampla-1200.webp);background-position:center,65% center}}
 
 /* foto vertical ao lado de texto longo */
 .side-pic{margin:44px 0 0;position:sticky;top:32px}
