@@ -322,3 +322,29 @@ details p{color:var(--muted);margin:12px 0 0}
 .strip-lg .fr{height:clamp(300px,34vw,480px)}
 .strip-lg figure{scroll-snap-align:start}
 @media (max-width:640px){.strip-lg .fr{height:260px}}
+
+/* ===== BLOG ===== */
+.bcard{overflow:hidden}
+.bcard .bimg{margin:-32px -30px 20px;aspect-ratio:16/9;overflow:hidden;background:#0B2238}
+.bcard .bimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bcard:hover .bimg img{transform:scale(1.04)}
+.bcard h3{font-size:21px}
+.bcard p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bcard[hidden]{display:none}
+.bhero{margin:0 0 32px;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#0B2238}
+.bhero img{width:100%;height:100%;object-fit:cover;display:block}
+.post-body h2{font-size:clamp(24px,2.4vw,30px);margin:44px 0 10px}
+.post-body h3{font-size:22px;margin:32px 0 8px}
+.post-body h4{font-size:18px;margin:26px 0 6px}
+.post-body ul,.post-body ol{margin:0 0 18px;padding-left:22px}
+.post-body li{font-size:18px;line-height:1.75;color:rgba(255,255,255,.86);margin:6px 0}
+.post-body li p{margin:0}
+.post-body strong{color:#fff}
+.post-body blockquote{margin:28px 0;padding:6px 0 6px 24px;border-left:3px solid var(--orange)}
+.post-body blockquote p{font-style:italic}
+.post-body a{color:var(--orange);text-decoration:underline}
+.share a{color:#fff;text-decoration:underline}
+.bth{aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:#0B2238}
+.bth img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.post-aside{position:static!important}}
+button.btn-ghost{background:transparent;cursor:pointer;font-family:inherit}
