@@ -219,15 +219,17 @@ a{color:inherit;text-decoration:none}a:hover{color:#ED8444}
   </section>
 
   <!-- FOOTER -->
-  <footer style="background: #09243D; color: rgba(255,255,255,0.74); font-size: 14px">
-    <div style="max-width: 1320px; margin: 0 auto; padding: 64px 40px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px">
-      <div><img src="assets/logo-white.png" alt="Menndel &amp; Melo" style="width: 130px; height: auto; display: block"><p style="margin: 22px 0 0; line-height: 1.7">Boutique tributária com sede em Brasília e atuação nacional e internacional.</p></div>
-      <div style="line-height: 2"><p style="margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ED8444">O escritório</p><a href="#">Sobre nós</a><br><a href="#">Manifesto</a><br><a href="#">Código de ética</a><br><a href="#">Trabalhe conosco</a></div>
-      <div style="line-height: 2"><p style="margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ED8444">Soluções</p><a href="#">Recuperação de créditos</a><br><a href="#">Reforma Tributária</a><br><a href="#">Contencioso tributário</a><br><a href="#">Transação tributária</a></div>
-      <div style="line-height: 2"><p style="margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ED8444">Fale conosco</p>Sucesso do Cliente (61) 99335-7105<br>escritorio@menndel.com<br>Lago Sul, Brasília — DF<br><a href="#">Instagram</a> · <a href="#">LinkedIn</a> · <a href="#">YouTube</a></div>
-    </div>
-    <div style="max-width: 1320px; margin: 0 auto; padding: 22px 40px 34px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: rgba(255,255,255,0.74)">© 2026 Menndel &amp; Melo Advocacia · CNPJ 24.929.857/0001-59 · Política de privacidade</div>
-  </footer>
+  <footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><img src="assets/logo-white.png" alt="Menndel &amp; Melo" style="width:130px"><p>Boutique tributária com sede em Brasília e atuação nacional e internacional. Atendimento em português, inglês e espanhol.</p>
+<div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div></div>
+<div><h4>O escritório</h4><a href="quem-somos.html">Quem somos</a><a href="reconhecimentos.html">Reconhecimentos</a><a href="clientes-e-depoimentos.html">Depoimentos</a><a href="codigo-de-etica.html">Código de ética</a><a href="https://carreiras.menndel.com">Carreira</a></div>
+<div><h4>Soluções</h4><a href="solucao-recuperacao-de-creditos.html">Recuperação de créditos</a><a href="solucoes.html#reforma">Reforma Tributária</a><a href="solucoes.html#contencioso">Contencioso tributário</a><a href="solucoes.html#passivo">Transação tributária</a><a href="solucoes.html#consultoria">Consultoria</a></div>
+<div><h4>Conteúdos</h4><a href="reforma-tributaria.html">Notícias da Reforma</a><a href="materiais-gratuitos.html">Materiais gratuitos</a><a href="apresentacoes.html">Apresentações</a><a href="artigos.html">Artigos</a><a href="obras-e-midia.html">Obras e na mídia</a></div>
+<div><h4>Fale conosco</h4><p style="margin:0;line-height:2">Jurídico (61) 99288-4739<br>Comercial (61) 94758-1726<br>Sucesso do Cliente (61) 99335-7105<br>escritorio@menndel.com<br>Lago Sul, Brasília — DF</p><a href="seja-parceiro.html" class="link" style="display:inline-block;line-height:1.4;margin-top:10px;color:#fff">Seja parceiro</a></div>
+</div>
+<div class="bottom"><span>© 2026 Menndel &amp; Melo Advocacia · CNPJ 24.929.857/0001-59</span><span><a href="privacidade.html" style="display:inline">Política de privacidade e cookies</a></span></div>
+</div></footer>
 </div>
 <script>
 
@@ -260,7 +262,7 @@ var cur=GROUPS[0].id;
 function render(){
   var g=GROUPS.find(function(x){return x.id===cur;});
   document.getElementById('tabs').innerHTML=GROUPS.map(function(x){var on=x.id===cur;return '<button type="button" role="tab" aria-selected="'+on+'" data-id="'+x.id+'" style="'+TAB+(on?'background: #FFFFFF; color: #030A12; border: 1px solid #FFFFFF;':'background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3);')+'">'+x.label+'</button>';}).join('');
-  document.getElementById('items').innerHTML=g.items.map(function(it){it={tag:g.label,name:it.name,desc:it.desc};return `<a class="sol" href="#" style="display: flex; flex-direction: column; padding: 34px 32px 30px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); border-radius: 6px; border-top: 2px solid #ED8444; min-height: 270px; box-sizing: border-box">
+  document.getElementById('items').innerHTML=g.items.map(function(it){it={tag:g.label,name:it.name,desc:it.desc};return `<a class="sol" href="${g.label==='Recuperação de créditos'?'solucao-recuperacao-de-creditos.html':'solucoes.html'}" style="display: flex; flex-direction: column; padding: 34px 32px 30px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); border-radius: 6px; border-top: 2px solid #ED8444; min-height: 270px; box-sizing: border-box">
             <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ED8444">${it.tag}</span>
             <span style="margin-top: 16px; font-family: Impact, Anton, 'Arial Narrow Bold', sans-serif; font-size: 27px; line-height: 1.1; text-transform: uppercase; color: #FFFFFF">${it.name}</span>
             <span style="margin-top: 12px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.74)">${it.desc}</span>
