@@ -364,3 +364,7 @@ button.btn-ghost{background:transparent;cursor:pointer;font-family:inherit}
 .authors img,.authors .ini{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 16%;flex:none;background:#0B2238}
 .authors .ini{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;border:1px solid rgba(255,255,255,.25)}
 .authors b{display:block;color:#fff}.authors span{font-size:13px;color:var(--orange);font-weight:700}
+.social a{display:inline-flex;align-items:center;justify-content:center}
+.social a svg{display:block}
+.authors b a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.authors b a:hover{border-color:var(--orange)}
