@@ -66,6 +66,7 @@
   });
   var btn=wa.querySelector('.wa-btn'); btn.removeAttribute('onclick');
   btn.addEventListener('click',function(){var open=wa.classList.toggle('open');if(open){step1();dl({event:'whatsapp_widget_open'});}});
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-open-wa]');if(!t)return;e.preventDefault();wa.classList.add('open');area='comercial';step2();dl({event:'whatsapp_widget_open',origin:'botao_pagina'});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')wa.classList.remove('open');});
   step1();
 })();
