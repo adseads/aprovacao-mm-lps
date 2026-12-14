@@ -1,0 +1,16 @@
+FEED AUTOMÁTICO DO INSTAGRAM NA HOME
+====================================
+O carrossel da home lê um arquivo com os últimos posts. Este serviço (worker.js) busca os posts no
+Instagram a cada hora e renova sozinho o token de acesso. Quem publicar no @menndel.melo aparece no
+site em até 1 hora, sem ninguém mexer no site.
+
+O que é preciso (uma vez só):
+1. A conta @menndel.melo precisa ser profissional (Empresa ou Criador de conteúdo).
+2. Criar um app no Meta for Developers com o produto "API do Instagram" e gerar um token de longa
+   duração para a conta (quem administra o Instagram faz o login e autoriza).
+3. No Cloudflare (o mesmo das LPs): criar um Worker com este arquivo, um namespace KV ligado como
+   IG_KV com a chave "token" (o token do passo 2), a variável ALLOWED_ORIGIN=https://menndel.com e
+   uma tarefa agendada (Cron Trigger) semanal, por exemplo "0 6 * * 1".
+4. No site, apontar o carrossel para o Worker: window.MM_IG_FEED = 'https://<worker>/instagram.json'.
+
+Eventos medidos no GTM: instagram_post_click (posição do post e link).
