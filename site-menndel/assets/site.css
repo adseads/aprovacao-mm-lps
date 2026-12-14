@@ -420,3 +420,12 @@ button.btn-ghost{background:transparent;cursor:pointer;font-family:inherit}
   .hhero-img img{filter:saturate(.9) brightness(.6);-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);mask-image:linear-gradient(to bottom,#000 30%,transparent 100%)}
   .hhero-in{padding:96px 20px 72px;min-height:0}
 }
+/* Quem escreveu: grade simétrica, foto em cima e primeiro nome embaixo */
+.awho ul{display:grid;gap:14px;margin:16px 0 0;padding:0;list-style:none}
+.awho li,.awho li>a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#fff;min-width:0}
+.awho .aface{width:100%;height:auto;aspect-ratio:1/1;max-width:78px;border-radius:8px}
+.awho li b{font-size:13px;font-weight:700;line-height:1.2}
+.awho li>a:hover .aface{border-color:var(--orange)}
+.awho li>a:hover b{color:var(--orange)}
+.awho li>a{width:100%}
+.awho .aface{width:62px!important;height:62px!important;max-width:none;aspect-ratio:auto}
