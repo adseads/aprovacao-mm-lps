@@ -1,3 +1,15 @@
+# Endereços limpos das soluções (reescrita interna, a URL continua limpa)
+/solucoes/recuperacao-de-creditos  /solucao-recuperacao-de-creditos.html  200
+/solucoes/contribuicoes-sistema-s  /solucao-contribuicoes-sistema-s.html  200
+/solucoes/creditos-administrativos  /solucao-creditos-administrativos.html  200
+/solucoes/creditos-judiciais  /solucao-creditos-judiciais.html  200
+/solucoes/credito-cbs-estoques  /solucao-credito-cbs-estoques.html  200
+/solucoes/programa-adequacao-tributaria  /solucao-programa-adequacao-tributaria.html  200
+/solucoes/mandado-de-seguranca  /solucao-mandado-de-seguranca.html  200
+/solucoes/acoes-judiciais-tributarias  /solucao-acoes-judiciais-tributarias.html  200
+/solucoes/transacao-tributaria  /solucao-transacao-tributaria.html  200
+/solucoes/consultoria-tributaria  /solucao-consultoria-tributaria.html  200
+
 # Endereços antigos do Framer -> novos (301). Confirmar o prefixo antigo (/blog/) antes de publicar.
 /blog/reforma-tributaria-na-infraestrutura  /blog/reforma-tributaria/reforma-tributaria-infraestrutura-o-que-muda  301
 /blog/receita-federal-da-mais-seguranca-ao-contribuinte-na-retencao-previdenciaria  /blog/recuperacao-de-creditos/retencao-previdenciaria-receita-federal  301

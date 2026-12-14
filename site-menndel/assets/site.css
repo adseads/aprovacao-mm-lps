@@ -497,3 +497,31 @@ a.mcard:hover{border-color:rgba(237,132,68,.6);transform:translateY(-3px)}
 @media (max-width:960px){.books{grid-template-columns:1fr 1fr}.mgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.books{grid-template-columns:1fr;max-width:340px}.mgrid{grid-template-columns:1fr}}
 @media (max-width:860px){.ev-filters{align-items:stretch}.ev-filters .chips{max-width:100%;min-width:0;width:100%}}
+/* Páginas de solução individuais */
+.sol-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+.sol-chips li{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 13px;border:1px solid rgba(237,132,68,.5);border-radius:999px;color:#fff;background:rgba(237,132,68,.08)}
+.sol-check{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sol-check li{position:relative;padding-left:30px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.86)}
+.sol-check li:before{content:'';position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid var(--orange);box-sizing:border-box}
+.sol-check li:after{content:'';position:absolute;left:5px;top:8px;width:6px;height:3px;border-left:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(-45deg)}
+.sol-sinais{padding:34px 32px}
+.sol-sinais .tag{display:block;margin-bottom:20px}
+.sol-nao{margin-top:22px;padding:16px 18px;border-left:3px solid rgba(255,255,255,.25);background:rgba(255,255,255,.03);font-size:14px;line-height:1.65;color:rgba(255,255,255,.72)}
+.sol-nao b{color:#fff}
+.sol-nota{margin:30px 0 0;font-size:15px;font-weight:700;color:var(--orange)}
+.sol-req{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:52px;padding-top:36px;border-top:1px solid rgba(255,255,255,.1)}
+.sol-cards .card p{margin-bottom:0}
+.sol-rel{display:flex;flex-direction:column;text-decoration:none;color:#fff}
+.sol-rel .more{margin-top:auto;padding-top:16px;font-weight:800;font-size:14px;color:var(--orange)}
+.sol-rel:hover{border-color:rgba(237,132,68,.6)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.sol-req,.g2{grid-template-columns:1fr;gap:28px}}
+/* Soluções: "Qual é o meu caso?" */
+.sit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sit a{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:24px 24px 22px;min-height:150px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:6px;text-decoration:none;color:#fff;transition:border-color .25s,transform .25s}
+.sit a:hover{border-color:rgba(237,132,68,.6);transform:translateY(-3px)}
+.sit-q{font-size:16px;line-height:1.5;font-style:italic;color:rgba(255,255,255,.88)}
+.sit-a{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+.sit-a b{margin-left:4px}
+@media (max-width:960px){.sit{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.sit{grid-template-columns:1fr}}
