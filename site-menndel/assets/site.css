@@ -368,3 +368,24 @@ button.btn-ghost{background:transparent;cursor:pointer;font-family:inherit}
 .social a svg{display:block}
 .authors b a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
 .authors b a:hover{border-color:var(--orange)}
+/* WhatsApp com pré-cadastro */
+.wa-box{width:min(340px,calc(100vw - 32px))!important;border-radius:14px!important}
+.wa-box .wa-h{display:flex;align-items:center;gap:8px;margin:0;padding:16px 18px;background:var(--navy);color:#fff;font-weight:700;font-size:15px}
+.wa-back{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:0 6px 0 0}
+.wa-opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #E5E5E5;padding:14px 18px;cursor:pointer;font-family:inherit;color:var(--navy)}
+.wa-opt:first-of-type{border-top:0}
+.wa-opt:hover{background:#F4F6F8}
+.wa-opt b{display:block;font-size:15px}.wa-opt span{display:block;font-size:12px;color:#4F5B66;margin-top:2px}
+.wa-form{padding:14px 18px 16px;display:grid;gap:10px;color:var(--navy)}
+.wa-form label{display:grid;gap:4px;font-size:12px;font-weight:700}
+.wa-form input:not([type=checkbox]){font:inherit;font-size:14px;font-weight:400;padding:10px 12px;border:1px solid #C9D1D9;border-radius:6px;color:var(--navy);background:#fff}
+.wa-form fieldset{border:0;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.wa-form legend{font-size:12px;font-weight:700;margin-bottom:4px;padding:0}
+.wa-form .ck{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px}
+.wa-form .ck input{width:17px;height:17px;accent-color:#25D366}
+.wa-send{background:#25D366;color:#063;border:0;border-radius:6px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#03251A}
+.wa-form small{font-size:11px;color:#4F5B66;line-height:1.4}.wa-form small a{text-decoration:underline}
+.wa-err{margin:0;color:#B42318;font-size:12px;font-weight:700}
+.wa-ok{padding:16px 18px;font-size:14px;color:var(--navy);line-height:1.5}.wa-ok a{text-decoration:underline}
+.wa-box{max-height:calc(100vh - 110px);overflow:auto}
+.wa-form small a{display:inline!important;padding:0!important;border:0!important;font-size:11px!important;font-weight:400!important}
