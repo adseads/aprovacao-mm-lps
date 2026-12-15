@@ -9,7 +9,7 @@ function dt_bloco_manchete( $manchete, $classe = 'manchete' ) {
 	}
 	$ed = dt_ed( $manchete );
 	return sprintf(
-		'<a href="%s" data-componente="manchete" data-posicao="1" data-conteudo-id="%s"><div class="foto">%s%s</div><div class="txt"><h1 class="h-manchete t">%s</h1><p class="fina">%s</p><span class="assina">%s</span>%s</div></a>',
+		'<a href="%s" data-componente="manchete" data-posicao="1" data-conteudo-id="%s"><div class="foto">%s</div><div class="txt">%s<h1 class="h-manchete t">%s</h1><p class="fina">%s</p><span class="assina">%s</span>%s</div></a>',
 		esc_url( get_permalink( $manchete ) ), esc_attr( $manchete->post_name ), dt_img( $manchete, 'dt-capa', '', true ), dt_selo( $ed ),
 		esc_html( get_the_title( $manchete ) ), esc_html( dt_linha_fina( $manchete ) ), esc_html( dt_nomes_autores( $manchete ) ), dt_meta_card( $manchete, false )
 	);

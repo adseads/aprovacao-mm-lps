@@ -1127,3 +1127,7 @@ body .doc nav .lateral-idedis a.idedis{display:flex}
 .doc .texto,.doc > div{min-width:0;overflow-wrap:anywhere}
 .doc .texto table{display:block;max-width:100%;overflow-x:auto}
 .pub-selo-ex{right:10px}
+
+/* Manchete: a retranca sai de cima da foto e fica acima do título, para não cobrir rostos (15/12) */
+.manchete .txt .selo,.manchete2 .txt .selo{position:static;margin:0 0 12px;font-size:13px;padding:8px 16px 8px 12px}
+.manchete .txt .selo svg,.manchete2 .txt .selo svg{width:18px;height:18px}

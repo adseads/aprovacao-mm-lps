@@ -39,28 +39,11 @@ echo dt_ad_topo(); // phpcs:ignore
 	</div>
 	<div class="grade-setores">
 		<?php
-		// Cada matéria aparece em um setor só e nunca repete o que já está na home (manchete, Últimas, Opinião).
-		// Distribui em rodadas (uma matéria por setor a cada rodada), começando pelos setores com menos matérias,
-		// para nenhum setor ficar vazio. Em cada escolha, prefere a matéria cuja editoria principal é aquele setor.
-		$cand = array();
+		// Cada setor mostra as 3 publicações mais recentes daquela editoria, da mais nova para a mais antiga,
+		// mesmo que alguma já esteja na manchete ou em Últimas (pedido de 15/12/2026).
+		$por_setor = array();
 		foreach ( $editorias as $slug => $t ) {
-			$cand[ $slug ] = get_posts( array( 'numberposts' => 12, 'cat' => $t->term_id, 'post__not_in' => $usados, 'ignore_sticky_posts' => true ) );
-		}
-		$ordem_setores = array_keys( $cand );
-		usort( $ordem_setores, function ( $a, $b ) use ( $cand ) { return count( $cand[ $a ] ) <=> count( $cand[ $b ] ); } );
-		$usados_setor = array();
-		$por_setor = array_fill_keys( array_keys( $editorias ), array() );
-		for ( $rodada = 0; $rodada < 3; $rodada++ ) {
-			foreach ( $ordem_setores as $slug ) {
-				$livres = array_values( array_filter( $cand[ $slug ], function ( $c ) use ( $usados_setor ) { return ! isset( $usados_setor[ $c->ID ] ); } ) );
-				if ( ! $livres ) continue;
-				$escolha = $livres[0];
-				foreach ( $livres as $c ) {
-					if ( dt_ed( $c ) === $slug ) { $escolha = $c; break; }
-				}
-				$por_setor[ $slug ][] = $escolha;
-				$usados_setor[ $escolha->ID ] = true;
-			}
+			$por_setor[ $slug ] = get_posts( array( 'numberposts' => 3, 'cat' => $t->term_id, 'ignore_sticky_posts' => true, 'orderby' => 'date', 'order' => 'DESC' ) );
 		}
 		foreach ( $editorias as $slug => $t ) :
 			$posts = $por_setor[ $slug ];
