@@ -534,3 +534,21 @@ a.mcard:hover{border-color:rgba(237,132,68,.6);transform:translateY(-3px)}
 .sol-resumo dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);padding-top:2px}
 .sol-resumo dd{margin:0;font-size:15px;line-height:1.5;font-weight:600;color:#fff}
 @media (max-width:900px){.sol-oque-grid{grid-template-columns:1fr;gap:36px}.sol-resumo{position:static}.sol-resumo dl>div{grid-template-columns:1fr;gap:4px}}
+/* Políticas internas */
+.pol{display:flex;flex-direction:column}
+.pol .btn-ghost{margin-top:auto;align-self:flex-start}
+.pol p{margin-bottom:22px}
+/* Home: mídia em carrossel contínuo */
+.mq-wrap{overflow:hidden;margin:0 -40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;gap:20px;width:max-content;padding:0 40px;animation:mq-roll 70s linear infinite}
+.mq-wrap:hover .mq-track,.mq-wrap:focus-within .mq-track{animation-play-state:paused}
+.mq-card{flex:none;width:300px;display:flex;flex-direction:column;padding:26px 26px 22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:#fff;text-decoration:none;transition:border-color .25s}
+.mq-card:hover{border-color:rgba(237,132,68,.6)}
+.mq-out{font-family:Impact,Anton,'Arial Narrow Bold',sans-serif;font-size:22px;text-transform:uppercase}
+.mq-t{margin-top:12px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.74)}
+.mq-d{margin-top:auto;padding-top:16px;font-size:12px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.04em}
+@keyframes mq-roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq-wrap{overflow-x:auto}}
+@media (max-width:640px){.mq-wrap{margin:0 -20px}.mq-track{padding:0 20px;animation-duration:55s}.mq-card{width:260px}}
+.mq-track{gap:0;padding:0}.mq-card{margin-right:20px}
+@media (max-width:640px){.mq-track{padding:0}}
