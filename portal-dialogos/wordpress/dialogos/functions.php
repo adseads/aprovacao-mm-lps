@@ -6,10 +6,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DT_VERSAO', '0.6.2' );
+define( 'DT_VERSAO', '0.6.3' );
 define( 'DT_URI', get_template_directory_uri() );
 
 require_once get_template_directory() . '/inc/ajudantes.php';
+require_once get_theme_file_path( 'inc/compartilhar.php' );
 require_once get_template_directory() . '/inc/anuncios.php';
 
 add_action( 'after_setup_theme', function () {
