@@ -10,6 +10,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'wp_ajax_dp_newsletter', 'dp_newsletter_inscrever' );
 add_action( 'wp_ajax_nopriv_dp_newsletter', 'dp_newsletter_inscrever' );
 
+/**
+ * Setores de interesse que a pessoa marca na inscrição (chave => nome).
+ * Os principais são fixos; editorias novas de setor entram sozinhas. Editorias que não são setor ficam de fora.
+ */
+function dp_setores_interesse() {
+	$setores = array(
+		'infraestrutura' => 'Infraestrutura',
+		'portos'         => 'Portos',
+		'agro'           => 'Agro',
+		'regulatorio'    => 'Regulatório',
+		'tributario'     => 'Tributário',
+		'juridico'       => 'Jurídico e Judiciário',
+	);
+	$ja_cobertas = array( 'infra', 'infraestrutura', 'portos', 'agro', 'regulacao', 'regulatorio', 'radar-tributario', 'tributos', 'tributario', 'no-judiciario', 'no-direito', 'direito', 'juridico' );
+	$nao_setor   = array( 'uncategorized', 'sem-categoria', 'na-midia', 'revista', 'eventos', 'podcast', 'opiniao', 'artigos', 'entrevistas', 'videos' );
+	foreach ( get_categories( array( 'hide_empty' => false, 'parent' => 0 ) ) as $c ) {
+		if ( in_array( $c->slug, $ja_cobertas, true ) || in_array( $c->slug, $nao_setor, true ) ) {
+			continue;
+		}
+		$setores[ sanitize_key( $c->slug ) ] = $c->name;
+	}
+	return apply_filters( 'dp_setores_interesse', $setores );
+}
+
 function dp_newsletter_inscrever() {
 	check_ajax_referer( 'dp_newsletter', 'nonce' );
 	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
@@ -20,7 +44,9 @@ function dp_newsletter_inscrever() {
 		wp_send_json_success( array( 'msg' => 'Pronto.' ) );
 	}
 	$nome   = isset( $_POST['nome'] ) ? sanitize_text_field( wp_unslash( $_POST['nome'] ) ) : '';
-	$temas  = isset( $_POST['temas'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['temas'] ) ) : array();
+	// Setores de interesse: não mudam o conteúdo da newsletter (que é geral); servem para segmentar a base por setor.
+	$brutos = isset( $_POST['setores'] ) ? (array) wp_unslash( $_POST['setores'] ) : ( isset( $_POST['temas'] ) ? (array) wp_unslash( $_POST['temas'] ) : array() );
+	$temas  = array_values( array_intersect( array_map( 'sanitize_key', $brutos ), array_keys( dp_setores_interesse() ) ) );
 	$origem = isset( $_POST['posicao'] ) ? sanitize_text_field( wp_unslash( $_POST['posicao'] ) ) : '';
 	$c      = dp_config();
 
@@ -51,9 +77,10 @@ function dp_rd_enviar( $email, $nome, $temas, $origem ) {
 	if ( ! $c['rd_api_key'] ) {
 		return 'sem-chave';
 	}
+	// newsletter-portal = base da newsletter; setor-<nome> = base de cada setor (para segmentar campanhas, convites e materiais).
 	$tags = array( 'newsletter-portal' );
 	foreach ( (array) $temas as $t ) {
-		$tags[] = 'newsletter-' . sanitize_title( $t );
+		$tags[] = 'setor-' . sanitize_title( $t );
 	}
 	$payload = array_filter( array(
 		'conversion_identifier' => $c['rd_identificador'] ?: 'newsletter-portal',
@@ -89,7 +116,7 @@ function dp_brevo_enviar( $email, $nome, $temas, $origem ) {
 			'includeListIds' => array( (int) $c['brevo_lista_id'] ),
 			'templateId'     => (int) $c['brevo_template_id'],
 			'redirectionUrl' => $pagina_ok,
-			'attributes'     => array_filter( array( 'NOME' => $nome, 'TEMAS' => implode( ', ', $temas ), 'ORIGEM' => $origem ) ),
+			'attributes'     => array_filter( array( 'NOME' => $nome, 'TEMAS' => implode( ', ', array_intersect_key( dp_setores_interesse(), array_flip( (array) $temas ) ) ), 'ORIGEM' => $origem ) ),
 		) ),
 	) );
 	$codigo = is_wp_error( $resp ) ? 0 : wp_remote_retrieve_response_code( $resp );
@@ -140,7 +167,7 @@ add_action( 'admin_menu', function () {
 			printf( '<div class="notice notice-info"><p>Enviados ao RD agora: %d. Falhas: %d.</p></div>', absint( $_GET['reenviados'] ), absint( $_GET['falhas'] ?? 0 ) );
 		}
 		printf( '<p><a class="button" href="%s">Baixar CSV</a> <a class="button button-primary" href="%s">Enviar ao RD as inscrições pendentes</a></p>', esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=dp_inscritos_csv' ), 'dp_csv' ) ), esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=dp_reenviar_rd' ), 'dp_reenviar_rd' ) ) );
-		echo '<table class="widefat striped"><thead><tr><th>E-mail</th><th>Nome</th><th>Assuntos</th><th>Origem</th><th>Situação</th><th>Data</th></tr></thead><tbody>';
+		echo '<table class="widefat striped"><thead><tr><th>E-mail</th><th>Nome</th><th>Setores de interesse</th><th>Origem</th><th>Situação</th><th>Data</th></tr></thead><tbody>';
 		foreach ( array_reverse( $lista ) as $i ) {
 			printf( '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $i['email'] ), esc_html( $i['nome'] ), esc_html( implode( ', ', (array) $i['temas'] ) ), esc_html( $i['origem'] ), esc_html( dp_situacao_texto( $i['situacao'] ) ), esc_html( $i['data'] ) );
 		}

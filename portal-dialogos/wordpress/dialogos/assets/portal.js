@@ -47,7 +47,7 @@
       f.querySelectorAll('button').forEach(function(b){ b.disabled = true; });
       fetch(CFG.ajax, {method:'POST', body:dados, credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(r){
         if (out) out.textContent = (r.data && r.data.msg) || 'Pronto. Confira seu e-mail para confirmar a inscrição.';
-        if (r.success) { ev('minuta_inscricao', {posicao:f.dataset.posicao}); f.querySelectorAll('input').forEach(function(x){ x.disabled = true; }); }
+        if (r.success) { ev('minuta_inscricao', {posicao:f.dataset.posicao, setores:dados.getAll('setores[]').join(',')}); f.querySelectorAll('input').forEach(function(x){ x.disabled = true; }); }
         else f.querySelectorAll('button').forEach(function(b){ b.disabled = false; });
       }).catch(function(){ if (out) out.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.'; f.querySelectorAll('button').forEach(function(b){ b.disabled = false; }); });
     });

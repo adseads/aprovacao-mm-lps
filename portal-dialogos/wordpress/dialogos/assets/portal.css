@@ -1131,3 +1131,7 @@ body .doc nav .lateral-idedis a.idedis{display:flex}
 /* Manchete: a retranca sai de cima da foto e fica acima do título, para não cobrir rostos (15/12) */
 .manchete .txt .selo,.manchete2 .txt .selo{position:static;margin:0 0 12px;font-size:13px;padding:8px 16px 8px 12px}
 .manchete .txt .selo svg,.manchete2 .txt .selo svg{width:18px;height:18px}
+
+/* 0.6.4 newsletter: setores de interesse */
+body.pg-newsletter .opcional{font-weight:400;color:var(--cinza,#5b6472);font-size:.9em}
+body.pg-newsletter .ajuda-setores{font-size:13.5px;line-height:1.45;color:var(--cinza,#5b6472);margin:2px 0 10px}
