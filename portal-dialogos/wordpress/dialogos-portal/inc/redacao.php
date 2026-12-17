@@ -332,6 +332,7 @@ function dp_red_tela_editor( $id ) {
 	$tags   = $id ? implode( ', ', wp_get_post_tags( $id, array( 'fields' => 'names' ) ) ) : '';
 	$thumb  = $id ? (int) get_post_thumbnail_id( $id ) : 0;
 	$autor  = $p ? (int) $p->post_author : get_current_user_id();
+	$galeria = $id ? dp_galeria_ids( $id ) : array();
 	$pode_publicar = current_user_can( 'publish_posts' );
 	$status = $p ? $p->post_status : 'draft';
 	$modelos = array( 'materia' => 'Matéria', 'materia_video' => 'Matéria com vídeo', 'explicador' => 'Entenda (explicador)', 'opiniao' => 'Opinião (artigo)', 'parceiro' => 'Conteúdo de parceiro' );
@@ -455,11 +456,26 @@ function dp_red_tela_editor( $id ) {
 					<label class="red-campo"><span>Descrição da foto <small>(texto alternativo, para quem usa leitor de tela)</small></span>
 						<input type="text" name="foto_alt" maxlength="200" value="<?php echo esc_attr( $thumb ? (string) get_post_meta( $thumb, '_wp_attachment_image_alt', true ) : '' ); ?>" placeholder="O que aparece na foto"></label>
 				</section>
+				<section class="red-caixa" id="red-caixa-galeria">
+					<h2>Galeria de fotos <small>(até <?php echo (int) DP_GALERIA_MAX; ?> fotos)</small></h2>
+					<p class="red-dica">Para eventos e coberturas. A galeria aparece no fim do texto. Para colocá-la em outro ponto, escreva <b>[galeria]</b> numa linha sozinha dentro do texto.</p>
+					<ul class="red-galeria" id="red-galeria"><?php foreach ( $galeria as $gid ) : $mini = wp_get_attachment_image_url( $gid, 'thumbnail' ); if ( ! $mini ) continue; ?>
+						<li draggable="true" data-id="<?php echo (int) $gid; ?>"><img src="<?php echo esc_url( $mini ); ?>" alt=""><button type="button" class="red-gal-tirar" aria-label="Tirar esta foto da galeria">×</button></li>
+					<?php endforeach; ?></ul>
+					<input type="hidden" name="galeria" id="red-galeria-ids" value="<?php echo esc_attr( implode( ',', $galeria ) ); ?>">
+					<p class="red-gal-acoes"><button type="button" class="red-bt sec" id="red-galeria-bt">Adicionar fotos</button>
+						<span class="red-gal-conta" id="red-galeria-conta"></span>
+						<button type="button" class="red-link-perigo" id="red-galeria-limpar">Tirar todas</button></p>
+					<label class="red-campo"><span>Crédito das fotos <small>(aparece abaixo da galeria)</small></span>
+						<input type="text" name="galeria_credito" maxlength="160" value="<?php echo esc_attr( $m( 'dp_galeria_credito' ) ); ?>" placeholder="Fotos: Nome/Agência"></label>
+					<p class="red-dica">Dá para escolher várias fotos de uma vez (segure Ctrl ou Shift, ou arraste os arquivos para a janela). Arraste as miniaturas para mudar a ordem. A legenda de cada foto é o campo <b>Legenda</b> que aparece à direita quando você clica na foto, na janela de envio.</p>
+				</section>
 			</aside>
 		</div>
 	</form>
 	<script>
 	(function(){
+		var mudou=false;
 		var sel=document.getElementById('red-modelo');
 		function mostrar(){document.querySelectorAll('.cond').forEach(function(el){el.hidden=el.getAttribute('data-modelo')!==sel.value;});}
 		sel.addEventListener('change',mostrar);mostrar();
@@ -471,7 +487,30 @@ function dp_red_tela_editor( $id ) {
 			frame.open();
 		});
 		tirar.addEventListener('click',function(){campo.value='0';area.innerHTML='<span>Nenhuma foto escolhida</span>';tirar.hidden=true;});
-		var mudou=false, f=document.getElementById('red-form');
+		// Galeria de fotos
+		var MAX=<?php echo (int) DP_GALERIA_MAX; ?>, lista=document.getElementById('red-galeria'), gIds=document.getElementById('red-galeria-ids'), gConta=document.getElementById('red-galeria-conta'), gBt=document.getElementById('red-galeria-bt'), gLimpar=document.getElementById('red-galeria-limpar'), gFrame, arrastando=null;
+		function gAtualizar(){var ids=[].map.call(lista.children,function(li){return li.getAttribute('data-id');});gIds.value=ids.join(',');gConta.textContent=ids.length?ids.length+' de '+MAX+' fotos':'Nenhuma foto na galeria';gLimpar.hidden=!ids.length;gBt.disabled=ids.length>=MAX;gBt.textContent=ids.length>=MAX?'Limite de '+MAX+' fotos':'Adicionar fotos';mudou=true;}
+		function gItem(id,url){var li=document.createElement('li');li.draggable=true;li.setAttribute('data-id',id);var i=document.createElement('img');i.src=url;i.alt='';li.appendChild(i);var b=document.createElement('button');b.type='button';b.className='red-gal-tirar';b.setAttribute('aria-label','Tirar esta foto da galeria');b.textContent='×';li.appendChild(b);return li;}
+		gBt.addEventListener('click',function(){
+			if(!window.wp||!wp.media){alert('O envio de fotos ainda está carregando. Tente de novo em alguns segundos.');return;}
+			if(!gFrame){gFrame=wp.media({title:'Fotos da galeria (até '+MAX+')',button:{text:'Adicionar à galeria'},library:{type:'image'},multiple:'add'});
+				gFrame.on('open',function(){gFrame.state().get('selection').reset();});
+				gFrame.on('select',function(){
+					var ja={};[].forEach.call(lista.children,function(li){ja[li.getAttribute('data-id')]=1;});
+					var sobra=MAX-lista.children.length, fora=0;
+					gFrame.state().get('selection').each(function(m){var a=m.toJSON();if(ja[a.id])return;if(sobra<=0){fora++;return;}var u=(a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail.url:a.url);lista.appendChild(gItem(a.id,u));ja[a.id]=1;sobra--;});
+					gAtualizar();
+					if(fora)alert('A galeria aceita até '+MAX+' fotos. '+fora+(fora>1?' fotos ficaram':' foto ficou')+' de fora.');
+				});}
+			gFrame.open();
+		});
+		lista.addEventListener('click',function(e){var b=e.target.closest('.red-gal-tirar');if(b){b.parentNode.remove();gAtualizar();}});
+		gLimpar.addEventListener('click',function(){if(confirm('Tirar todas as fotos da galeria? As fotos continuam guardadas na biblioteca.')){lista.innerHTML='';gAtualizar();}});
+		lista.addEventListener('dragstart',function(e){arrastando=e.target.closest('li');if(arrastando){arrastando.classList.add('arrastando');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','');}catch(x){}}});
+		lista.addEventListener('dragend',function(){if(arrastando)arrastando.classList.remove('arrastando');arrastando=null;gAtualizar();});
+		lista.addEventListener('dragover',function(e){if(!arrastando)return;e.preventDefault();var alvo=e.target.closest('li');if(!alvo||alvo===arrastando)return;var r=alvo.getBoundingClientRect();var depois=(e.clientX-r.left)>r.width/2;lista.insertBefore(arrastando,depois?alvo.nextSibling:alvo);});
+		gAtualizar();mudou=false;
+		var f=document.getElementById('red-form');
 		f.addEventListener('input',function(){mudou=true;});
 		f.addEventListener('submit',function(){mudou=false;});
 		window.addEventListener('beforeunload',function(e){if(mudou||(window.tinymce&&tinymce.get('red_texto')&&tinymce.get('red_texto').isDirty())){e.preventDefault();e.returnValue='';}});
@@ -587,6 +626,12 @@ function dp_red_salvar() {
 		delete_post_thumbnail( $id );
 	}
 
+	if ( isset( $_POST['galeria'] ) ) {
+		$galeria = array_slice( array_values( array_unique( array_filter( array_map( 'absint', explode( ',', (string) wp_unslash( $_POST['galeria'] ) ) ), 'wp_attachment_is_image' ) ) ), 0, DP_GALERIA_MAX );
+		update_post_meta( $id, 'dp_galeria', implode( ',', $galeria ) );
+		update_post_meta( $id, 'dp_galeria_credito', sanitize_text_field( wp_unslash( $_POST['galeria_credito'] ?? '' ) ) );
+	}
+
 	$modelos = array( 'materia', 'materia_video', 'explicador', 'opiniao', 'parceiro' );
 	$modelo  = in_array( $_POST['modelo'] ?? '', $modelos, true ) ? sanitize_key( $_POST['modelo'] ) : 'materia';
 	$meta = array(
@@ -678,6 +723,14 @@ body.red{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.5 "Publ
 .red-checks label{font-weight:400;color:var(--tinta)}
 .red-foto{background:var(--fundo);min-height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;color:var(--suave);font-size:14px}
 .red-foto img{width:100%;height:auto;display:block}
+.red-galeria{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.red-galeria li{position:relative;aspect-ratio:1;background:var(--fundo);cursor:grab;border-radius:3px;overflow:hidden}
+.red-galeria li.arrastando{opacity:.35}
+.red-galeria img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.red-gal-tirar{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,5,76,.85);color:#fff;font-size:15px;line-height:22px;padding:0;cursor:pointer}
+.red-gal-tirar:hover,.red-gal-tirar:focus-visible{background:var(--laranja)}
+.red-gal-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.red-gal-conta{font-size:13px;color:var(--suave)}
 .red-link{color:#1b5ec2;margin-left:auto}
 .red-check-manchete{display:flex;gap:10px;align-items:flex-start;background:#fff6f1;border:1px solid #f1cdb9;padding:10px 12px;margin:0 0 14px;cursor:pointer}
 .red-check-manchete input{margin-top:3px;width:18px;height:18px;accent-color:#d95924}

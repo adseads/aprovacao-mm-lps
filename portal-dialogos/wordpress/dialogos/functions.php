@@ -11,6 +11,7 @@ define( 'DT_URI', get_template_directory_uri() );
 
 require_once get_template_directory() . '/inc/ajudantes.php';
 require_once get_theme_file_path( 'inc/compartilhar.php' );
+require_once get_theme_file_path( 'inc/galeria.php' );
 require_once get_template_directory() . '/inc/anuncios.php';
 
 add_action( 'after_setup_theme', function () {

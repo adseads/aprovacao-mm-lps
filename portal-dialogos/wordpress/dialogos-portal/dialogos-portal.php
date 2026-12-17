@@ -19,6 +19,7 @@ define( 'DP_URL', plugin_dir_url( __FILE__ ) );
 
 require_once DP_DIR . 'inc/config.php';
 require_once DP_DIR . 'inc/conteudos.php';
+require_once DP_DIR . 'inc/galeria.php';
 require_once DP_DIR . 'inc/campos.php';
 require_once DP_DIR . 'inc/rastreamento.php';
 require_once DP_DIR . 'inc/newsletter.php';

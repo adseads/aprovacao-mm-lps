@@ -37,6 +37,7 @@ if ( $modelo === 'explicador' ) {
 if ( $modelo !== 'parceiro' ) {
 	$conteudo = dt_conteudo_com_anuncios( $conteudo );
 }
+$conteudo = dt_conteudo_com_galeria( $conteudo, $post_id );
 
 $meta = function () use ( $leitura, $modelo ) {
 	$atualizado = get_the_modified_time( 'U' ) - get_the_time( 'U' ) > 600 ? ' | Atualizado em ' . get_the_modified_date( 'd/m' ) . ' às ' . get_the_modified_time( 'H\hi' ) : '';
