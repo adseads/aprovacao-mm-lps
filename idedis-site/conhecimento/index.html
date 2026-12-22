@@ -25,58 +25,57 @@
 <header class="cab">
   <div class="cx">
     <a class="marca" href="../" aria-label="IDEDIS, página inicial"><img src="../assets/img/idedis-completa-colorida.png" alt="IDEDIS, Instituto Diálogos Estruturantes, Desenvolvimento e Integração Setorial" width="1200" height="336"></a>
-    <nav class="menu" aria-label="Menu principal"><a href="../instituto/">O Instituto</a><a href="../areas/">Áreas de atuação</a><a href="../pesquisa/">Pesquisa</a><a href="../conhecimento/" aria-current="page">Biblioteca</a><a href="../formacao/">Formação</a><a href="../eventos/">Eventos</a><a href="../articulacao/">Articulação</a></nav>
+    <nav class="menu" aria-label="Menu principal"><a href="../instituto/">O Instituto</a><a href="../areas/">Áreas de atuação</a><a href="../pesquisa/">Pesquisa</a><a href="../conhecimento/" aria-current="page">Biblioteca</a><div class="sub"><button type="button" class="" aria-haspopup="true" onclick="location.href='../cursos/'">Cursos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="sub-lista"><a href="../cursos/gratuitos/">Cursos gratuitos<small>Minicursos online</small></a><a href="../cursos/pagos/">Cursos pagos<small>Capacitação e extensão</small></a></div></div><a href="../eventos/">Eventos</a><a href="../parcerias/">Parcerias</a><a class="portal" href="https://dialogosestruturantes.com.br/" data-ev="outbound_dialogos">Portal <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></nav>
     <div class="cab-acoes">
       <button class="bt-ico" type="button" data-abrir-busca aria-label="Buscar no site"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <a class="bt cta-cab" href="../contato/">Contato</a>
       <button class="bt-ico abrir-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <nav class="menu-movel" id="menu-movel" aria-label="Menu"><a href="../instituto/">O Instituto</a><a href="../areas/">Áreas de atuação</a><a href="../pesquisa/">Pesquisa</a><a href="../conhecimento/" aria-current="page">Biblioteca</a><a href="../formacao/">Formação</a><a href="../eventos/">Eventos</a><a href="../articulacao/">Articulação</a><div class="sub"><a href="../imprensa/">Imprensa</a><a href="../dialogos-estruturantes/">Diálogos Estruturantes</a><a href="../contato/">Contato</a></div></nav>
+  <nav class="menu-movel" id="menu-movel" aria-label="Menu"><a href="../instituto/">O Instituto</a><a href="../areas/">Áreas de atuação</a><a href="../pesquisa/">Pesquisa</a><a href="../conhecimento/" aria-current="page">Biblioteca</a><a href="../cursos/">Cursos</a><a href="../cursos/gratuitos/" class="filho">Cursos gratuitos</a><a href="../cursos/pagos/" class="filho">Cursos pagos</a><a href="../eventos/">Eventos</a><a href="../parcerias/">Parcerias</a><a href="https://dialogosestruturantes.com.br/" data-ev="outbound_dialogos">Portal Diálogos Estruturantes ↗</a><div class="sub"><a href="../imprensa/">Imprensa</a><a href="../dialogos-estruturantes/">Revista, podcast e Radar</a><a href="../contato/">Contato</a></div></nav>
 </header>
 <div class="busca" id="busca" hidden role="dialog" aria-modal="true" aria-label="Buscar no site">
   <div class="busca-cx">
     <button class="bt-ico busca-fechar" type="button" aria-label="Fechar busca">×</button>
     <label for="campo-busca">O que você procura?</label>
-    <input id="campo-busca" type="search" autocomplete="off" placeholder="Ex.: portos, glossário, pesquisa">
+    <input id="campo-busca" type="search" autocomplete="off" placeholder="Ex.: portos, glossário, cursos">
     <ul aria-live="polite"></ul>
   </div>
 </div>
 <main id="conteudo">
-<section class="pg-cab"><div class="cx"><div><p class="trilha"><a href="../">Início</a> / Biblioteca de Conhecimento</p><h1>Biblioteca de Conhecimento</h1><p class="intro">Guias, glossário e materiais gratuitos para entender como normas, pesquisas e setores se relacionam. Cada material tem página própria para ler no celular, com o PDF como complemento.</p></div><figure><img src="../assets/img/documento.jpg" alt="Mãos segurando documento impresso" width="1600" height="1067"></figure></div></section>
+<section class="pg-cab"><div class="cx"><div><p class="trilha"><a href="../">Início</a> / Biblioteca de Conhecimento</p><h1>Biblioteca de Conhecimento</h1><p class="intro">Guias, glossário e materiais gratuitos para entender como normas, pesquisas e setores se relacionam.</p></div><figure class="org b"><div class="img"><img src="../assets/img/documento.jpg" alt="Mãos segurando documento impresso" loading="lazy"></div></figure></div></section>
 <section class="secao">
   <div class="cx">
     <div class="filtros" data-filtro="tipo" role="group" aria-label="Filtrar por formato"><span>Formato:</span><button class="chip" type="button" data-valor="" aria-pressed="true">Todos</button><button class="chip" type="button" data-valor="guia" aria-pressed="false">Guias</button><button class="chip" type="button" data-valor="glossario" aria-pressed="false">Glossário</button><button class="chip" type="button" data-valor="formulario" aria-pressed="false">Formulários</button></div>
-    <div class="grade g2"><a class="cartao com-foto material azul" href="../conhecimento/da-norma-a-realidade/" data-item data-tipo="guia" data-setor="">
-  <div class="capa"><img src="../assets/img/rodovias.jpg" alt="" loading="lazy"><b>Guia</b></div>
-  <div class="corpo"><h3>Da norma à realidade</h3><p>Seis etapas para acompanhar o caminho de uma norma até a operação, com o caso da Lei nº 14.157/2021 e a implantação do Free Flow na Rio-Santos.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a><a class="cartao com-foto material verde" href="../conhecimento/glossario/" data-item data-tipo="glossario" data-setor="">
-  <div class="capa"><img src="../assets/img/documento.jpg" alt="" loading="lazy"><b>Glossário</b></div>
-  <div class="corpo"><h3>Glossário do desenvolvimento brasileiro</h3><p>Oito verbetes para entender termos que aparecem no debate sobre desenvolvimento: concessão, regulação, produtividade, integração regional, logística, investimento, pesquisa aplicada e análise econômica do Direito.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a><a class="cartao com-foto material roxo" href="../conhecimento/como-interpretar-uma-pesquisa/" data-item data-tipo="guia" data-setor="">
-  <div class="capa"><img src="../assets/img/pesquisa.jpg" alt="" loading="lazy"><b>Guia</b></div>
-  <div class="corpo"><h3>Como interpretar uma pesquisa ou estudo técnico?</h3><p>Seis critérios para ler uma pesquisa ou estudo técnico, com exercícios que comparam o PNL 2035 e a PAM 2023.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a><a class="cartao com-foto material marinho" href="../conhecimento/do-problema-a-pesquisa/" data-item data-tipo="formulario" data-setor="">
-  <div class="capa"><img src="../assets/img/portos-navio.jpg" alt="" loading="lazy"><b>Guia com formulário</b></div>
-  <div class="corpo"><h3>Do problema à pesquisa</h3><p>Oito etapas para transformar um problema em pergunta de pesquisa, com o estudo Logística dos Transportes 2024 do IBGE, divulgado pela ANETRAMS. Inclui formulário em PDF para preencher no seu computador.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a></div>
-    <p class="sem-resultado" id="sem-resultado" hidden>Nenhum material com esses filtros. Escolha “Todos” para ver a Biblioteca completa.</p>
-    <p class="pendente"><b>Pendente:</b> materiais em revisão; os downloads ficam desativados até a aprovação final. Classificar cada material por setor e linha de pesquisa para ativar os filtros por setor e por linha.</p>
+    <div class="mats"><a class="mat azul" href="../conhecimento/da-norma-a-realidade/" data-item data-tipo="guia"><div class="thumb"><img src="../assets/img/infraestrutura.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Guia</span><h3>Da norma à realidade</h3><p>Seis etapas, do texto da norma à operação, com o caso do Free Flow na Rio-Santos.</p><span class="mais">Receber o material</span></div></a><a class="mat verde" href="../conhecimento/glossario/" data-item data-tipo="glossario"><div class="thumb"><img src="../assets/img/documento.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Glossário</span><h3>Glossário do desenvolvimento brasileiro</h3><p>Oito verbetes, de concessão a análise econômica do Direito, com exemplos e fontes.</p><span class="mais">Receber o material</span></div></a><a class="mat roxo" href="../conhecimento/como-interpretar-uma-pesquisa/" data-item data-tipo="guia"><div class="thumb"><img src="../assets/img/pesquisa.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Guia</span><h3>Como interpretar uma pesquisa ou estudo técnico?</h3><p>Seis critérios e exercícios para ler estudos, comparando o PNL 2035 e a PAM 2023.</p><span class="mais">Receber o material</span></div></a><a class="mat marinho" href="../conhecimento/do-problema-a-pesquisa/" data-item data-tipo="formulario"><div class="thumb"><img src="../assets/img/portos-navio.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Guia com formulário</span><h3>Do problema à pesquisa</h3><p>Oito etapas para chegar à pergunta de pesquisa, com formulário em PDF para preencher.</p><span class="mais">Receber o material</span></div></a></div>
+    <p class="sem-resultado" id="sem-resultado" hidden>Nenhum material com esse filtro. Escolha “Todos” para ver a Biblioteca completa.</p>
+    <p class="pendente"><b>Pendente:</b> PDFs aprovados. Classificar cada material por setor e linha de pesquisa para ativar esses filtros.</p>
   </div>
 </section>
 <section class="secao papel">
-  <div class="cx dupla">
+  <div class="cx dupla" style="align-items:start">
     <div>
-      <h2>Acesso livre</h2>
-      <p class="intro">O conteúdo essencial e os PDFs gratuitos autorizados ficam disponíveis sem cadastro.</p>
-      <p>Para receber avisos de novos materiais, você poderá deixar seu contato de forma voluntária, separado do acesso aos materiais.</p>
-      <p class="pendente"><b>Pendente:</b> formulário voluntário de avisos e política de dados, após definir o CRM ou a newsletter.</p>
+      <h2>Receba os próximos materiais</h2>
+      <p class="intro">Cadastre-se para receber os novos guias e materiais do Instituto assim que forem publicados.</p>
+      <div class="beneficios">
+        <div class="beneficio"><span class="ico verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20V5"/></svg></span><p>Guias e glossários gratuitos</p></div>
+        <div class="beneficio"><span class="ico roxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><p>Aviso de novos materiais</p></div>
+        <div class="beneficio"><span class="ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><p>Conteúdo do seu setor</p></div>
+      </div>
     </div>
-    <div>
-      <h2>Sugira uma questão</h2>
-      <p>Tem uma pergunta sobre normas, setores ou pesquisa que gostaria de ver explicada? Envie sua sugestão ao Instituto.</p>
-      <div class="acoes"><a class="bt sec" href="../contato/">Enviar sugestão</a></div>
-    </div>
+    <form class="form destaque" data-form="novos-materiais" data-ev="generate_lead" novalidate>
+  <h2 style="font-size:24px">Quero receber os materiais</h2>
+  <p class="apoio">Leva menos de um minuto.</p>
+  
+  <label>Nome<input name="nome" autocomplete="name" required></label>
+  <div class="linha2"><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+  <div class="linha2"><label>Empresa<input name="empresa" autocomplete="organization"></label><label>Cargo<input name="cargo" autocomplete="organization-title"></label></div>
+  <label>Setor em que atua<select name="setor" required><option value="">Escolha uma opção</option><option>Agronegócio</option><option>Infraestrutura</option><option>Rodovias</option><option>Ferrovias</option><option>Portos</option><option>Aeroportos</option><option>Telecomunicações</option><option>Outro</option></select></label>
+  <label class="consent"><input type="checkbox" required> Concordo em receber comunicações do IDEDIS e com o uso dos meus dados conforme a política de privacidade. Posso cancelar quando quiser.</label>
+  <button class="bt verde largo" type="submit">Cadastrar</button>
+  <p class="form-msg" role="status" hidden></p>
+  <p class="pendente"><b>Pendente:</b> integração do formulário com o RD Station (conversão por material/curso, tags de setor) e eventos de conversão no GTM.</p>
+</form>
   </div>
 </section>
 </main>
@@ -89,30 +88,15 @@
       </div>
       <div>
         <h2>Instituto</h2>
-        <ul>
-          <li><a href="../instituto/">O Instituto</a></li>
-          <li><a href="../areas/">Áreas de atuação</a></li>
-          <li><a href="../pesquisa/">Pesquisa</a></li>
-          <li><a href="../articulacao/">Articulação</a></li>
-        </ul>
+        <ul><li><a href="../instituto/">O Instituto</a></li><li><a href="../areas/">Áreas de atuação</a></li><li><a href="../pesquisa/">Pesquisa</a></li><li><a href="../parcerias/">Parcerias</a></li></ul>
       </div>
       <div>
         <h2>Conhecimento</h2>
-        <ul>
-          <li><a href="../conhecimento/">Biblioteca de Conhecimento</a></li>
-          <li><a href="../formacao/">Formação</a></li>
-          <li><a href="../eventos/">Eventos</a></li>
-          <li><a href="../dialogos-estruturantes/">Diálogos Estruturantes</a></li>
-        </ul>
+        <ul><li><a href="../conhecimento/">Biblioteca de Conhecimento</a></li><li><a href="../cursos/">Cursos</a></li><li><a href="../eventos/">Eventos</a></li><li><a href="../dialogos-estruturantes/">Revista, podcast e Radar</a></li></ul>
       </div>
       <div>
         <h2>Fale com o Instituto</h2>
-        <ul>
-          <li><a href="../contato/">Contato</a></li>
-          <li><a href="../imprensa/">Imprensa</a></li>
-          <li><a href="https://www.instagram.com/idedisoficial/" rel="noopener">Instagram @idedisoficial</a></li>
-          <li><a href="https://dialogosestruturantes.com.br/" rel="noopener">Portal Diálogos Estruturantes</a></li>
-        </ul>
+        <ul><li><a href="../contato/">Contato</a></li><li><a href="../imprensa/">Imprensa</a></li><li><a href="https://www.instagram.com/idedisoficial/" rel="noopener">Instagram @idedisoficial</a></li><li><a href="https://dialogosestruturantes.com.br/" rel="noopener">Portal Diálogos Estruturantes</a></li></ul>
       </div>
     </div>
     <div class="base">

@@ -25,20 +25,20 @@
 <header class="cab">
   <div class="cx">
     <a class="marca" href="" aria-label="IDEDIS, página inicial"><img src="assets/img/idedis-completa-colorida.png" alt="IDEDIS, Instituto Diálogos Estruturantes, Desenvolvimento e Integração Setorial" width="1200" height="336"></a>
-    <nav class="menu" aria-label="Menu principal"><a href="instituto/">O Instituto</a><a href="areas/">Áreas de atuação</a><a href="pesquisa/">Pesquisa</a><a href="conhecimento/">Biblioteca</a><a href="formacao/">Formação</a><a href="eventos/">Eventos</a><a href="articulacao/">Articulação</a></nav>
+    <nav class="menu" aria-label="Menu principal"><a href="instituto/">O Instituto</a><a href="areas/">Áreas de atuação</a><a href="pesquisa/">Pesquisa</a><a href="conhecimento/">Biblioteca</a><div class="sub"><button type="button" class="" aria-haspopup="true" onclick="location.href='cursos/'">Cursos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="sub-lista"><a href="cursos/gratuitos/">Cursos gratuitos<small>Minicursos online</small></a><a href="cursos/pagos/">Cursos pagos<small>Capacitação e extensão</small></a></div></div><a href="eventos/">Eventos</a><a href="parcerias/">Parcerias</a><a class="portal" href="https://dialogosestruturantes.com.br/" data-ev="outbound_dialogos">Portal <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></nav>
     <div class="cab-acoes">
       <button class="bt-ico" type="button" data-abrir-busca aria-label="Buscar no site"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <a class="bt cta-cab" href="contato/">Contato</a>
       <button class="bt-ico abrir-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <nav class="menu-movel" id="menu-movel" aria-label="Menu"><a href="instituto/">O Instituto</a><a href="areas/">Áreas de atuação</a><a href="pesquisa/">Pesquisa</a><a href="conhecimento/">Biblioteca</a><a href="formacao/">Formação</a><a href="eventos/">Eventos</a><a href="articulacao/">Articulação</a><div class="sub"><a href="imprensa/">Imprensa</a><a href="dialogos-estruturantes/">Diálogos Estruturantes</a><a href="contato/">Contato</a></div></nav>
+  <nav class="menu-movel" id="menu-movel" aria-label="Menu"><a href="instituto/">O Instituto</a><a href="areas/">Áreas de atuação</a><a href="pesquisa/">Pesquisa</a><a href="conhecimento/">Biblioteca</a><a href="cursos/">Cursos</a><a href="cursos/gratuitos/" class="filho">Cursos gratuitos</a><a href="cursos/pagos/" class="filho">Cursos pagos</a><a href="eventos/">Eventos</a><a href="parcerias/">Parcerias</a><a href="https://dialogosestruturantes.com.br/" data-ev="outbound_dialogos">Portal Diálogos Estruturantes ↗</a><div class="sub"><a href="imprensa/">Imprensa</a><a href="dialogos-estruturantes/">Revista, podcast e Radar</a><a href="contato/">Contato</a></div></nav>
 </header>
 <div class="busca" id="busca" hidden role="dialog" aria-modal="true" aria-label="Buscar no site">
   <div class="busca-cx">
     <button class="bt-ico busca-fechar" type="button" aria-label="Fechar busca">×</button>
     <label for="campo-busca">O que você procura?</label>
-    <input id="campo-busca" type="search" autocomplete="off" placeholder="Ex.: portos, glossário, pesquisa">
+    <input id="campo-busca" type="search" autocomplete="off" placeholder="Ex.: portos, glossário, cursos">
     <ul aria-live="polite"></ul>
   </div>
 </div>
@@ -51,14 +51,13 @@
       <p class="intro">O IDEDIS aproxima pesquisa aplicada, formação e articulação institucional para compreender questões que impactam os setores estruturantes.</p>
       <div class="acoes"><a class="bt" href="conhecimento/">Explore o conhecimento</a><a class="bt sec" href="instituto/">Conheça o Instituto</a></div>
     </div>
-    <div class="mosaico" aria-label="Imagens do Instituto e dos setores">
+    <div class="mosaico">
       <figure class="m-foto"><img src="assets/img/premio-telao.jpg" alt="Palco do II Prêmio Melhores do Ano Diálogos Estruturantes com a marca do IDEDIS no telão" width="1600" height="1067"></figure>
       <div class="m-roxo" aria-hidden="true"></div>
-      <figure class="m-a"><img src="assets/img/portos.jpg" alt="Terminal portuário" loading="lazy"></figure>
-      <figure class="m-b"><img src="assets/img/agro.jpg" alt="Lavoura" loading="lazy"></figure>
-      <div class="m-verde" aria-hidden="true"></div>
-      <div class="m-laranja" aria-hidden="true"></div>
+      <div class="m-azul" aria-hidden="true"></div>
       <p class="m-marinho">Apresentação do Instituto no II Prêmio Melhores do Ano, 11/12/2026</p>
+      <div class="m-laranja" aria-hidden="true"></div>
+      <div class="m-verde" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -69,83 +68,64 @@
       <h2>O que é o IDEDIS</h2>
       <p class="intro">O Instituto Diálogos Estruturantes para o Desenvolvimento e a Integração Setorial é uma instituição privada, técnica e multidisciplinar dedicada à pesquisa aplicada, à formação e à articulação institucional. Busca compreender os desafios dos setores estruturantes e contribuir, com diferentes perspectivas e evidências, para decisões públicas e privadas mais bem fundamentadas.</p>
       <p>A experiência de Menndel Macedo com tributação, regulação, economia e infraestrutura motivou a aproximação entre o texto das normas, a pesquisa, a decisão empresarial e a realidade operacional.</p>
-      <div class="acoes"><a class="link-seta" href="instituto/">Conheça nossa atuação</a></div>
+      <div class="acoes"><a class="bt sec" href="instituto/">Conheça nossa atuação</a></div>
     </div>
-    <figure><img src="assets/img/premio-homenageados.jpg" alt="Homenageados reunidos no palco do II Prêmio Melhores do Ano Diálogos Estruturantes" loading="lazy" width="1600" height="1006"><figcaption>II Prêmio Melhores do Ano Diálogos Estruturantes, em que o Instituto foi apresentado ao público.</figcaption></figure>
+    <div><div class="video" data-src=""><span class="roxo" aria-hidden="true"></span><button class="capa-video" type="button" aria-label="Assistir ao vídeo de apresentação do IDEDIS"><span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="#051F40"><path d="M7 4.5v15l12-7.5z"/></svg></span><b>Conheça o IDEDIS</b><span>Vídeo de apresentação do Instituto</span></button></div><p class="pendente"><b>Pendente:</b> arquivo do vídeo de apresentação (MP4) ou link do YouTube.</p></div>
   </div>
 </section>
 
 <section class="secao">
   <div class="cx">
     <div class="topo-secao"><div><h2>Conhecimento para compreender decisões</h2><p class="intro">Guias e glossário gratuitos para entender como normas, pesquisas e setores se relacionam.</p></div><a class="link-seta" href="conhecimento/">Acesse a Biblioteca</a></div>
-    <div class="grade g4"><a class="cartao com-foto material azul" href="conhecimento/da-norma-a-realidade/" data-item data-tipo="guia" data-setor="">
-  <div class="capa"><img src="assets/img/rodovias.jpg" alt="" loading="lazy"><b>Guia</b></div>
-  <div class="corpo"><h3>Da norma à realidade</h3><p>Seis etapas para acompanhar o caminho de uma norma até a operação, com o caso da Lei nº 14.157/2021 e a implantação do Free Flow na Rio-Santos.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a><a class="cartao com-foto material verde" href="conhecimento/glossario/" data-item data-tipo="glossario" data-setor="">
-  <div class="capa"><img src="assets/img/documento.jpg" alt="" loading="lazy"><b>Glossário</b></div>
-  <div class="corpo"><h3>Glossário do desenvolvimento brasileiro</h3><p>Oito verbetes para entender termos que aparecem no debate sobre desenvolvimento: concessão, regulação, produtividade, integração regional, logística, investimento, pesquisa aplicada e análise econômica do Direito.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a><a class="cartao com-foto material roxo" href="conhecimento/como-interpretar-uma-pesquisa/" data-item data-tipo="guia" data-setor="">
-  <div class="capa"><img src="assets/img/pesquisa.jpg" alt="" loading="lazy"><b>Guia</b></div>
-  <div class="corpo"><h3>Como interpretar uma pesquisa ou estudo técnico?</h3><p>Seis critérios para ler uma pesquisa ou estudo técnico, com exercícios que comparam o PNL 2035 e a PAM 2023.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a><a class="cartao com-foto material marinho" href="conhecimento/do-problema-a-pesquisa/" data-item data-tipo="formulario" data-setor="">
-  <div class="capa"><img src="assets/img/portos-navio.jpg" alt="" loading="lazy"><b>Guia com formulário</b></div>
-  <div class="corpo"><h3>Do problema à pesquisa</h3><p>Oito etapas para transformar um problema em pergunta de pesquisa, com o estudo Logística dos Transportes 2024 do IBGE, divulgado pela ANETRAMS. Inclui formulário em PDF para preencher no seu computador.</p><div class="etiquetas"></div><span class="mais">Ver o material</span></div>
-</a></div>
-    <p class="pendente"><b>Pendente:</b> os quatro materiais estão em revisão. Publicar e liberar os downloads somente após a aprovação final.</p>
+    <div class="mats"><a class="mat azul" href="conhecimento/da-norma-a-realidade/" data-item data-tipo="guia"><div class="thumb"><img src="assets/img/infraestrutura.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Guia</span><h3>Da norma à realidade</h3><p>Seis etapas, do texto da norma à operação, com o caso do Free Flow na Rio-Santos.</p><span class="mais">Receber o material</span></div></a><a class="mat verde" href="conhecimento/glossario/" data-item data-tipo="glossario"><div class="thumb"><img src="assets/img/documento.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Glossário</span><h3>Glossário do desenvolvimento brasileiro</h3><p>Oito verbetes, de concessão a análise econômica do Direito, com exemplos e fontes.</p><span class="mais">Receber o material</span></div></a><a class="mat roxo" href="conhecimento/como-interpretar-uma-pesquisa/" data-item data-tipo="guia"><div class="thumb"><img src="assets/img/pesquisa.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Guia</span><h3>Como interpretar uma pesquisa ou estudo técnico?</h3><p>Seis critérios e exercícios para ler estudos, comparando o PNL 2035 e a PAM 2023.</p><span class="mais">Receber o material</span></div></a><a class="mat marinho" href="conhecimento/do-problema-a-pesquisa/" data-item data-tipo="formulario"><div class="thumb"><img src="assets/img/portos-navio.jpg" alt="" loading="lazy"></div><div><span class="etq tipo">Guia com formulário</span><h3>Do problema à pesquisa</h3><p>Oito etapas para chegar à pergunta de pesquisa, com formulário em PDF para preencher.</p><span class="mais">Receber o material</span></div></a></div>
   </div>
 </section>
 
 <section class="secao papel">
   <div class="cx">
-    <div class="topo-secao"><div><h2>Setores que se conectam</h2><p class="intro">Infraestrutura, rodovias, ferrovias, portos, aeroportos, agronegócio e telecomunicações. Logística e integração setorial articulam essas atividades.</p></div><a class="link-seta" href="areas/">Ver as áreas de atuação</a></div>
-    <div class="setores"><a class="setor grande" href="areas/#agronegocio"><img src="assets/img/agro-campo.jpg" alt="" loading="lazy"><div class="txt"><h3>Agronegócio</h3><p>Como produção, rendimento, transporte e acesso a mercados se relacionam?</p></div></a><a class="setor" href="areas/#infraestrutura"><img src="assets/img/infraestrutura.jpg" alt="" loading="lazy"><div class="txt"><h3>Infraestrutura</h3><p>Como projetos, contratos e normas chegam à operação?</p></div></a><a class="setor" href="areas/#rodovias"><img src="assets/img/rodovias.jpg" alt="" loading="lazy"><div class="txt"><h3>Rodovias</h3><p>Como a infraestrutura e os serviços rodoviários se conectam ao transporte de pessoas e cargas?</p></div></a><a class="setor" href="areas/#ferrovias"><img src="assets/img/ferrovias.jpg" alt="" loading="lazy"><div class="txt"><h3>Ferrovias</h3><p>Como as conexões ferroviárias integram territórios e cadeias produtivas?</p></div></a><a class="setor" href="areas/#portos"><img src="assets/img/portos.jpg" alt="" loading="lazy"><div class="txt"><h3>Portos</h3><p>Como os terminais e a movimentação de cargas se conectam ao comércio e à logística?</p></div></a><a class="setor sem-foto roxo" href="areas/#aeroportos"><div class="txt"><h3>Aeroportos</h3><p>Como conectividade, serviços e regulação se relacionam com o desenvolvimento regional?</p></div></a><a class="setor" href="areas/#telecomunicacoes"><img src="assets/img/telecom.jpg" alt="" loading="lazy"><div class="txt"><h3>Telecomunicações</h3><p>Como conectividade e infraestrutura digital afetam a integração econômica?</p></div></a></div>
+    <div class="topo-secao"><div><h2>Setores que se conectam</h2><p class="intro">Logística e integração setorial articulam as atividades dos setores estruturantes.</p></div></div>
+    <div class="setores"><a class="setor" href="areas/#agronegocio"><div class="img"><img src="assets/img/agro-campo.jpg" alt="" loading="lazy"></div><h3>Agronegócio</h3><p>Como produção, rendimento, transporte e acesso a mercados se relacionam?</p></a><a class="setor" href="areas/#infraestrutura"><div class="img"><img src="assets/img/ponte.jpg" alt="" loading="lazy"></div><h3>Infraestrutura</h3><p>Como projetos, contratos e normas chegam à operação?</p></a><a class="setor" href="areas/#rodovias"><div class="img"><img src="assets/img/rodovias.jpg" alt="" loading="lazy"></div><h3>Rodovias</h3><p>Como a infraestrutura e os serviços rodoviários se conectam ao transporte de pessoas e cargas?</p></a><a class="setor" href="areas/#ferrovias"><div class="img"><img src="assets/img/ferrovias.jpg" alt="" loading="lazy"></div><h3>Ferrovias</h3><p>Como as conexões ferroviárias integram territórios e cadeias produtivas?</p></a><a class="setor" href="areas/#portos"><div class="img"><img src="assets/img/portos.jpg" alt="" loading="lazy"></div><h3>Portos</h3><p>Como os terminais e a movimentação de cargas se conectam ao comércio e à logística?</p></a><a class="setor" href="areas/#aeroportos"><div class="img cor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l7 2 2 7z"/><path d="m10 13 4-4"/></svg></div><h3>Aeroportos</h3><p>Como conectividade, serviços e regulação se relacionam com o desenvolvimento regional?</p></a><a class="setor" href="areas/#telecomunicacoes"><div class="img"><img src="assets/img/telecom.jpg" alt="" loading="lazy"></div><h3>Telecomunicações</h3><p>Como conectividade e infraestrutura digital afetam a integração econômica?</p></a><a class="setor-mais" href="areas/"><b>Infraestrutura, produção e integração</b><span>Ver todas as áreas</span></a></div>
   </div>
 </section>
 
 <section class="secao escura">
   <div class="cx">
     <div class="topo-secao"><div><h2>Da escuta à aplicação</h2><p class="intro">O ciclo de trabalho proposto pelo Instituto parte da escuta dos setores e chega ao acompanhamento dos resultados.</p></div><a class="link-seta" href="pesquisa/">Conheça a pesquisa</a></div>
-    <ol class="ciclo"><li>Ouvir o setor</li><li>Estudar o problema</li><li>Compreender a norma</li><li>Avaliar impactos</li><li>Propor caminhos</li><li>Formar profissionais</li><li>Acompanhar resultados</li></ol>
+    <div style="margin-top:44px"><ol class="trilha-ciclo"><li><span class="no">1</span><b>Ouvir o setor</b></li><li><span class="no">2</span><b>Estudar o problema</b></li><li><span class="no">3</span><b>Compreender a norma</b></li><li><span class="no">4</span><b>Avaliar impactos</b></li><li><span class="no">5</span><b>Propor caminhos</b></li><li><span class="no">6</span><b>Formar profissionais</b></li><li><span class="no">7</span><b>Acompanhar resultados</b></li></ol></div>
   </div>
 </section>
 
 <section class="secao">
   <div class="cx">
     <div class="topo-secao"><div><h2>Nossas frentes de atuação</h2><p class="intro">Seis frentes que se complementam, da pesquisa à difusão do conhecimento.</p></div></div>
-    <div class="grade g3"><a class="cartao frente azul" href="pesquisa/"><h3>Pesquisas</h3><p>Investigações sobre problemas reais, estudos aplicados e científicos, notas e diagnósticos técnicos.</p><span class="mais">Saiba mais</span></a><a class="cartao frente roxo" href="formacao/"><h3>Cursos online gratuitos</h3><p>Acesso à formação e aprofundamento de questões concretas.</p><span class="mais">Saiba mais</span></a><a class="cartao frente roxo" href="formacao/"><h3>Cursos de capacitação</h3><p>Formação profissional e programas de extensão.</p><span class="mais">Saiba mais</span></a><a class="cartao frente verde" href="articulacao/"><h3>Parcerias institucionais e convênios</h3><p>Cooperação com academia, empresas, entidades e poder público.</p><span class="mais">Saiba mais</span></a><a class="cartao frente verde" href="eventos/"><h3>Eventos</h3><p>Caravanas, Mesas Diálogos, premiações e demais encontros.</p><div class="etiquetas"><span class="etq status">Primeiro encontro realizado em 11/12/2026</span></div><span class="mais">Saiba mais</span></a><a class="cartao frente azul" href="dialogos-estruturantes/"><h3>Portal Diálogos Estruturantes</h3><p>Revista, podcasts, Radar Diálogos e coberturas como instrumentos de difusão.</p><div class="etiquetas"><span class="etq status">No ar</span></div><span class="mais">Saiba mais</span></a></div>
-    <p class="pendente"><b>Pendente:</b> confirmar o status público de cada frente antes do lançamento. Só Portal e Eventos têm algo já realizado ou no ar.</p>
+    <div class="frentes"><a class="cartao" href="pesquisa/"><span class="ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><h3>Pesquisas</h3><p>Investigações sobre problemas reais, estudos aplicados e científicos, notas e diagnósticos técnicos.</p><span class="mais">Saiba mais</span></a><a class="cartao" href="cursos/gratuitos/"><span class="ico verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><h3>Cursos gratuitos</h3><p>Minicursos online para aprofundar questões concretas.</p><span class="mais">Saiba mais</span></a><a class="cartao" href="cursos/pagos/"><span class="ico roxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><h3>Cursos de capacitação</h3><p>Formação profissional e programas de extensão.</p><span class="mais">Saiba mais</span></a><a class="cartao" href="parcerias/"><span class="ico verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span><h3>Parcerias e convênios</h3><p>Cooperação com academia, empresas, entidades e poder público.</p><span class="mais">Saiba mais</span></a><a class="cartao" href="eventos/"><span class="ico roxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Eventos</h3><p>Caravanas, Mesas Diálogos, premiações e demais encontros.</p><div class="etiquetas"><span class="etq status">Primeiro encontro realizado em 11/12/2026</span></div><span class="mais">Saiba mais</span></a><a class="cartao" href="https://dialogosestruturantes.com.br/" data-ev="outbound_dialogos"><span class="ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Portal Diálogos Estruturantes</h3><p>Revista, podcasts, Radar Diálogos e coberturas como instrumentos de difusão.</p><div class="etiquetas"><span class="etq status">No ar</span></div><span class="mais">Saiba mais</span></a></div>
   </div>
 </section>
 
 <section class="secao papel">
-  <div class="cx dupla inv">
-    <div>
-      <h2>Formação e eventos</h2>
-      <p class="intro">Minicursos online gratuitos para aprofundar questões concretas, cursos de capacitação para profissionais e encontros como Caravanas, Mesas Diálogos e premiações.</p>
-      <p>No momento, não há cursos nem eventos com inscrições abertas.</p>
-      <div class="acoes"><a class="bt sec" href="formacao/">Formação</a><a class="bt sec" href="eventos/">Eventos</a></div>
-      <p class="pendente"><b>Pendente:</b> quando houver curso ou evento confirmado, ele entra aqui com data, formato e inscrição oficial. Manifestação de interesse só com fluxo de cadastro ativo.</p>
+  <div class="cx">
+    <div class="topo-secao"><div><h2>Cursos do Instituto</h2><p class="intro">Formação para compreender questões concretas dos setores estruturantes.</p></div></div>
+    <div class="grade g2">
+      <a class="curso-tipo gratis" href="cursos/gratuitos/"><span class="etq">Gratuito</span><h3>Minicursos online</h3><p>Aprofunde questões concretas dos setores, online e sem custo.</p><span class="mais">Fazer minha pré-inscrição</span></a>
+      <a class="curso-tipo pago" href="cursos/pagos/"><span class="etq">Capacitação</span><h3>Cursos de capacitação e extensão</h3><p>Formação profissional para quem atua nos setores estruturantes.</p><span class="mais">Entrar na lista de interesse</span></a>
     </div>
-    <figure><img src="assets/img/predio.jpg" alt="Edifício institucional moderno com espelho d'água" loading="lazy"></figure>
   </div>
 </section>
 
 <section class="secao">
   <div class="cx">
-    <div class="topo-secao"><div><h2>Conhecimento que circula</h2><p class="intro">A Revista Diálogos Estruturantes, os podcasts, o Radar Diálogos e o Portal são instrumentos de difusão do trabalho do Instituto.</p></div><a class="link-seta" href="dialogos-estruturantes/">Diálogos Estruturantes</a></div>
-    <div class="canais"><a class="cartao com-foto" href="https://dialogosestruturantes.com.br/revista/" rel="noopener" data-ev="outbound_dialogos"><div class="foto"><img src="assets/img/revista.jpg" alt="Capa da 6ª edição da Revista Diálogos Estruturantes" loading="lazy"></div><div class="corpo"><h3>Revista</h3><p>Edições da Revista Diálogos Estruturantes.</p><span class="mais">Ler as edições</span></div></a><a class="cartao com-foto" href="https://dialogosestruturantes.com.br/podcast/" rel="noopener" data-ev="outbound_dialogos"><div class="foto"><img src="assets/img/podcast.jpg" alt="Gravação de episódio do podcast Diálogos Estruturantes em estúdio" loading="lazy"></div><div class="corpo"><h3>Podcast</h3><p>Episódios com especialistas e lideranças dos setores.</p><span class="mais">Ouvir os episódios</span></div></a><a class="cartao com-foto" href="https://dialogosestruturantes.com.br/newsletter/" rel="noopener" data-ev="outbound_dialogos"><div class="foto"><img src="assets/img/documento.jpg" alt="" loading="lazy"></div><div class="corpo"><h3>Radar Diálogos</h3><p>A newsletter do Portal, com o resumo de todos os setores.</p><span class="mais">Conhecer a newsletter</span></div></a><a class="cartao com-foto" href="https://dialogosestruturantes.com.br/" rel="noopener" data-ev="outbound_dialogos"><div class="foto"><img src="assets/img/cidade.jpg" alt="" loading="lazy"></div><div class="corpo"><h3>Portal</h3><p>Matérias, coberturas e análises sobre os setores estruturantes.</p><span class="mais">Ir para o Portal</span></div></a></div>
-    <div class="portal-ultimas"><h3>Mais recentes no Portal</h3>
-<ul class="portal-lista" data-portal-ultimas><li><a href="https://dialogosestruturantes.com.br/">Carregando as matérias mais recentes do Portal…<small>dialogosestruturantes.com.br</small></a></li></ul></div>
+    <div class="topo-secao"><div><h2>Conhecimento que circula</h2><p class="intro">A Revista Diálogos Estruturantes, os podcasts, o Radar Diálogos e o Portal são instrumentos de difusão do trabalho do Instituto.</p></div><a class="link-seta" href="https://dialogosestruturantes.com.br/" data-ev="outbound_dialogos">Ir para o Portal</a></div>
+    <div class="canais"><a class="canal" href="https://dialogosestruturantes.com.br/revista/" rel="noopener" data-ev="outbound_dialogos"><div class="img"><img src="assets/img/revista.jpg" alt="Capa da 6ª edição da Revista Diálogos Estruturantes" loading="lazy"></div><h3>Revista</h3><p>Edições da Revista Diálogos Estruturantes.</p><span class="mais">Ler as edições</span></a><a class="canal" href="https://dialogosestruturantes.com.br/podcast/" rel="noopener" data-ev="outbound_dialogos"><div class="img"><img src="assets/img/podcast.jpg" alt="Gravação de episódio do podcast Diálogos Estruturantes em estúdio" loading="lazy"></div><h3>Podcast</h3><p>Episódios com especialistas e lideranças dos setores.</p><span class="mais">Ouvir os episódios</span></a><a class="canal" href="https://dialogosestruturantes.com.br/newsletter/" rel="noopener" data-ev="outbound_dialogos"><div class="img"><img src="assets/img/documento.jpg" alt="" loading="lazy"></div><h3>Radar Diálogos</h3><p>A newsletter do Portal, com o resumo de todos os setores.</p><span class="mais">Assinar o Radar</span></a><a class="canal" href="https://dialogosestruturantes.com.br/" rel="noopener" data-ev="outbound_dialogos"><div class="img"><img src="assets/img/cidade.jpg" alt="" loading="lazy"></div><h3>Portal</h3><p>Matérias, coberturas e análises sobre os setores estruturantes.</p><span class="mais">Ir para o Portal</span></a></div>
+    <div class="portal-ultimas"><h3>Mais recentes no Portal</h3><ul class="portal-lista" data-portal-ultimas><li><a href="https://dialogosestruturantes.com.br/">Carregando as matérias mais recentes do Portal…<small>dialogosestruturantes.com.br</small></a></li></ul></div>
   </div>
 </section>
 
 <section class="secao escura">
   <div class="cx">
     <p class="citacao">A produção de conhecimento se fortalece com a troca entre setores, instituições e pessoas.</p>
-    <div class="acoes"><a class="bt" href="articulacao/" data-ev="partnership_interest">Converse com o Instituto</a></div>
+    <div class="acoes"><a class="bt" href="parcerias/" data-ev="partnership_interest">Seja parceiro do Instituto</a><a class="bt sec" href="contato/">Fale com o Instituto</a></div>
   </div>
 </section>
-
 </main>
 <footer class="rod">
   <div class="cx">
@@ -156,30 +136,15 @@
       </div>
       <div>
         <h2>Instituto</h2>
-        <ul>
-          <li><a href="instituto/">O Instituto</a></li>
-          <li><a href="areas/">Áreas de atuação</a></li>
-          <li><a href="pesquisa/">Pesquisa</a></li>
-          <li><a href="articulacao/">Articulação</a></li>
-        </ul>
+        <ul><li><a href="instituto/">O Instituto</a></li><li><a href="areas/">Áreas de atuação</a></li><li><a href="pesquisa/">Pesquisa</a></li><li><a href="parcerias/">Parcerias</a></li></ul>
       </div>
       <div>
         <h2>Conhecimento</h2>
-        <ul>
-          <li><a href="conhecimento/">Biblioteca de Conhecimento</a></li>
-          <li><a href="formacao/">Formação</a></li>
-          <li><a href="eventos/">Eventos</a></li>
-          <li><a href="dialogos-estruturantes/">Diálogos Estruturantes</a></li>
-        </ul>
+        <ul><li><a href="conhecimento/">Biblioteca de Conhecimento</a></li><li><a href="cursos/">Cursos</a></li><li><a href="eventos/">Eventos</a></li><li><a href="dialogos-estruturantes/">Revista, podcast e Radar</a></li></ul>
       </div>
       <div>
         <h2>Fale com o Instituto</h2>
-        <ul>
-          <li><a href="contato/">Contato</a></li>
-          <li><a href="imprensa/">Imprensa</a></li>
-          <li><a href="https://www.instagram.com/idedisoficial/" rel="noopener">Instagram @idedisoficial</a></li>
-          <li><a href="https://dialogosestruturantes.com.br/" rel="noopener">Portal Diálogos Estruturantes</a></li>
-        </ul>
+        <ul><li><a href="contato/">Contato</a></li><li><a href="imprensa/">Imprensa</a></li><li><a href="https://www.instagram.com/idedisoficial/" rel="noopener">Instagram @idedisoficial</a></li><li><a href="https://dialogosestruturantes.com.br/" rel="noopener">Portal Diálogos Estruturantes</a></li></ul>
       </div>
     </div>
     <div class="base">

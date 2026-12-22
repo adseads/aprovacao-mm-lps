@@ -58,6 +58,20 @@
     });
   }
 
+
+  // Vídeo de apresentação: carrega só quando a pessoa clica (MP4 ou YouTube)
+  document.querySelectorAll('.video').forEach(function (v) {
+    var bt = v.querySelector('.capa-video'); if (!bt) return;
+    bt.addEventListener('click', function () {
+      var src = v.dataset.src || '';
+      if (!src) { var a = v.querySelector('.capa-video span'); if (a) a.textContent = 'O vídeo de apresentação será inserido aqui.'; return; }
+      var yt = src.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/), el;
+      if (yt) { el = document.createElement('iframe'); el.src = 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0'; el.allow = 'autoplay; encrypted-media; picture-in-picture'; el.allowFullscreen = true; el.title = 'Vídeo de apresentação do IDEDIS'; }
+      else { el = document.createElement('video'); el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true; }
+      v.appendChild(el); ev('video_play', {video: 'apresentacao_idedis'});
+    });
+  });
+
   // Formulários: ainda sem envio (CRM/e-mail a definir). Nunca simula envio.
   document.querySelectorAll('form[data-form]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
